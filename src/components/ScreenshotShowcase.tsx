@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Smartphone } from "lucide-react";
-import { CoolReveal } from "@/components/CoolReveal";
 
 interface AppScreenshot {
   id: string;
@@ -28,13 +27,13 @@ const APP_SCREENSHOTS: AppScreenshot[] = [
 const MARQUEE_ITEMS = [...APP_SCREENSHOTS, ...APP_SCREENSHOTS, ...APP_SCREENSHOTS];
 const CARD_WIDTH = 228;
 const CARD_GAP = 28;
-const STEP_PX = CARD_WIDTH + CARD_GAP;
+const STEP_PX = CARD_WIDTH + CARD_GAP; // 256px per card
 const SET_WIDTH = APP_SCREENSHOTS.length * STEP_PX;
 const SPEED_PX_PER_SEC = 52;
 
 export function ScreenshotShowcase({ className = "" }: { className?: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const offsetRef = useRef<number>(SET_WIDTH);
+  const offsetRef = useRef<number>(SET_WIDTH); // Start at middle set for seamless backward/forward stepping
   const targetOffsetRef = useRef<number | null>(null);
   const isPausedRef = useRef<boolean>(false);
   const isArrowHoveredRef = useRef<boolean>(false);
@@ -44,6 +43,7 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
     let rafId: number;
 
     const wrapOffset = (val: number) => {
+      // Keep offset cleanly within [SET_WIDTH, SET_WIDTH * 2)
       let wrapped = val;
       while (wrapped >= SET_WIDTH * 2) wrapped -= SET_WIDTH;
       while (wrapped < SET_WIDTH) wrapped += SET_WIDTH;
@@ -56,6 +56,7 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
       lastTimeRef.current = now;
 
       if (targetOffsetRef.current !== null) {
+        // Smoothly ease toward arrow-stepped target
         const diff = targetOffsetRef.current - offsetRef.current;
         if (Math.abs(diff) < 0.8) {
           offsetRef.current = wrapOffset(targetOffsetRef.current);
@@ -64,6 +65,7 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
           offsetRef.current += diff * Math.min(1, dt * 10);
         }
       } else if (!isPausedRef.current && !isArrowHoveredRef.current) {
+        // Continuous right-to-left movement
         offsetRef.current = wrapOffset(offsetRef.current + SPEED_PX_PER_SEC * dt);
       }
 
@@ -90,52 +92,49 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
       style={{ paddingLeft: 0, paddingRight: 0 }}
       aria-label="App Screenshots Showcase"
     >
-      {/* Header Row with Cool Light Circular Arrow Buttons */}
+      {/* Header Row with Chunky Circular Arrow Buttons */}
       <div className="np-container" style={{ paddingLeft: "24px", paddingRight: "24px", marginBottom: "8px" }}>
-        <CoolReveal>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "flex-end",
-              justifyContent: "space-between",
-              gap: "16px",
-            }}
-          >
-            <div>
-              <span className="np-pill np-pill--sky" style={{ marginBottom: "14px" }}>
-                <Smartphone size={14} strokeWidth={2.2} />
-                Inside The App
-              </span>
-              <h2 className="np-title">
-                See it in <span className="cool-gradient-text">action.</span>
-              </h2>
-            </div>
-
-            <div
-              style={{ display: "flex", alignItems: "center", gap: "12px" }}
-              onMouseEnter={() => { isArrowHoveredRef.current = true; }}
-              onMouseLeave={() => { isArrowHoveredRef.current = false; }}
-            >
-              <button
-                type="button"
-                onClick={() => handleStep("prev")}
-                aria-label="Previous screenshot"
-                className="np-btn np-btn--white np-btn-icon"
-              >
-                <ChevronLeft size={20} strokeWidth={2.2} />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleStep("next")}
-                aria-label="Next screenshot"
-                className="np-btn np-btn-icon"
-              >
-                <ChevronRight size={20} strokeWidth={2.2} />
-              </button>
-            </div>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
+            gap: "16px",
+          }}
+        >
+          <div>
+            <span className="np-pill np-pill--sky" style={{ marginBottom: "14px" }}>
+              <Smartphone size={14} strokeWidth={2.4} />
+              Inside The App
+            </span>
+            <h2 className="np-title">See it in action.</h2>
           </div>
-        </CoolReveal>
+
+          {/* Chunky Neo-Brutalist Circular Arrow Buttons */}
+          <div
+            style={{ display: "flex", alignItems: "center", gap: "12px" }}
+            onMouseEnter={() => { isArrowHoveredRef.current = true; }}
+            onMouseLeave={() => { isArrowHoveredRef.current = false; }}
+          >
+            <button
+              type="button"
+              onClick={() => handleStep("prev")}
+              aria-label="Previous screenshot"
+              className="np-btn np-btn--white np-btn-icon"
+            >
+              <ChevronLeft size={20} strokeWidth={2.5} />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleStep("next")}
+              aria-label="Next screenshot"
+              className="np-btn np-btn-icon"
+            >
+              <ChevronRight size={20} strokeWidth={2.5} />
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Edge-to-Edge rAF Marquee Viewport */}

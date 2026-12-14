@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, Clock, Calendar, ArrowRight, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import type { BlogPostMeta } from "@/lib/blog";
-import { CoolReveal } from "@/components/CoolReveal";
 
 const POSTS_PER_PAGE = 12;
 
@@ -77,22 +76,20 @@ export function BlogIndexClient({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "36px" }}>
       {/* Search & Category Filter Bar */}
-      <div className="np-card np-card--glass" style={{ padding: "22px" }}>
+      <div className="np-card np-card--white" style={{ padding: "22px" }}>
         <div
           style={{
             display: "flex",
             alignItems: "center",
             gap: "12px",
-            border: "1px solid rgba(255, 255, 255, 0.92)",
-            outline: "1px solid rgba(147, 197, 253, 0.42)",
+            border: "1px solid rgba(120, 149, 117, 0.5)",
             borderRadius: "9999px",
             padding: "10px 18px",
-            background: "rgba(255, 255, 255, 0.84)",
-            boxShadow: "0 4px 14px -4px rgba(37, 99, 235, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9)",
+            backgroundColor: "#F7F8EE",
             marginBottom: "18px",
           }}
         >
-          <Search size={18} strokeWidth={2.2} style={{ flexShrink: 0, color: "#2563EB" }} />
+          <Search size={18} strokeWidth={2.2} style={{ flexShrink: 0, color: "#789575" }} />
           <input
             type="search"
             value={query}
@@ -106,7 +103,7 @@ export function BlogIndexClient({
               background: "transparent",
               fontSize: "0.96rem",
               fontWeight: 500,
-              color: "#0F172A",
+              color: "#1F291E",
             }}
           />
         </div>
@@ -150,41 +147,39 @@ export function BlogIndexClient({
               gap: "20px",
             }}
           >
-            {featuredPosts.map((post, idx) => (
-              <CoolReveal key={post.slug} delayMs={idx * 60}>
-                <Link
-                  href={`/blog/${post.slug}`}
-                  className={`np-card np-card--interactive ${CATEGORY_TONES[post.category] || "np-card--yellow"}`}
-                  style={{
-                    padding: "24px",
-                    height: "100%",
-                    textDecoration: "none",
-                    color: "#0F172A",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    gap: "16px",
-                  }}
-                >
-                  <div>
-                    <span className="np-pill np-pill--white" style={{ padding: "4px 10px", fontSize: "0.72rem", marginBottom: "12px" }}>
-                      {post.category}
-                    </span>
-                    <h2 style={{ fontSize: "1.2rem", fontWeight: 700, lineHeight: 1.32, margin: "0 0 8px 0", color: "#0F172A" }}>
-                      {post.title}
-                    </h2>
-                    <p style={{ fontSize: "0.9rem", fontWeight: 400, lineHeight: 1.6, color: "#475569", margin: 0 }}>
-                      {post.description}
-                    </p>
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "0.8rem", fontWeight: 700, color: "#4F46E5" }}>
-                    <span style={{ color: "#64748B" }}>{post.readingTime}</span>
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                      Read Guide <ArrowRight size={14} strokeWidth={2.3} />
-                    </span>
-                  </div>
-                </Link>
-              </CoolReveal>
+            {featuredPosts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className={`np-card np-card--interactive ${CATEGORY_TONES[post.category] || "np-card--yellow"}`}
+                style={{
+                  padding: "24px",
+                  textDecoration: "none",
+                  color: "#1F291E",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: "16px",
+                }}
+              >
+                <div>
+                  <span className="np-pill np-pill--white" style={{ padding: "4px 10px", fontSize: "0.72rem", marginBottom: "12px" }}>
+                    {post.category}
+                  </span>
+                  <h2 style={{ fontSize: "1.2rem", fontWeight: 700, lineHeight: 1.32, margin: "0 0 8px 0", color: "#1F291E" }}>
+                    {post.title}
+                  </h2>
+                  <p style={{ fontSize: "0.9rem", fontWeight: 400, lineHeight: 1.6, color: "#4A5848", margin: 0 }}>
+                    {post.description}
+                  </p>
+                </div>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "0.8rem", fontWeight: 700 }}>
+                  <span>{post.readingTime}</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                    Read Guide <ArrowRight size={14} strokeWidth={2.5} />
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -192,10 +187,10 @@ export function BlogIndexClient({
 
       {/* Results Count */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "#475569" }}>
+        <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "#4A5848" }}>
           Showing {paginatedPosts.length} of {filteredPosts.length} articles
         </span>
-        <span style={{ fontSize: "0.86rem", fontWeight: 600, color: "#64748B" }}>
+        <span style={{ fontSize: "0.86rem", fontWeight: 600, color: "#4A5848" }}>
           Page {safePage} of {totalPages}
         </span>
       </div>
@@ -226,51 +221,49 @@ export function BlogIndexClient({
             gap: "20px",
           }}
         >
-          {paginatedPosts.map((post, idx) => (
-            <CoolReveal key={post.slug} delayMs={idx * 45}>
-              <Link
-                href={`/blog/${post.slug}`}
-                className="np-card np-card--interactive np-card--white"
-                style={{
-                  padding: "22px",
-                  height: "100%",
-                  textDecoration: "none",
-                  color: "#0F172A",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  gap: "14px",
-                }}
-              >
-                <div>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
-                    <span className="np-pill np-pill--sky" style={{ padding: "3px 10px", fontSize: "0.7rem" }}>
-                      {post.category}
-                    </span>
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "0.76rem", fontWeight: 500, color: "#64748B" }}>
-                      <Clock size={13} strokeWidth={2.2} />
-                      {post.readingTime}
-                    </span>
-                  </div>
-                  <h2 style={{ fontSize: "1.12rem", fontWeight: 700, lineHeight: 1.35, margin: "0 0 8px 0", color: "#0F172A" }}>
-                    {post.title}
-                  </h2>
-                  <p style={{ fontSize: "0.88rem", fontWeight: 400, lineHeight: 1.6, color: "#475569", margin: 0 }}>
-                    {post.description}
-                  </p>
+          {paginatedPosts.map((post) => (
+            <Link
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              className="np-card np-card--interactive np-card--white"
+              style={{
+                padding: "22px",
+                textDecoration: "none",
+                color: "#1F291E",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: "14px",
+              }}
+            >
+              <div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
+                  <span className="np-pill np-pill--sky" style={{ padding: "3px 10px", fontSize: "0.7rem" }}>
+                    {post.category}
+                  </span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "0.76rem", fontWeight: 500, color: "#4A5848" }}>
+                    <Clock size={13} strokeWidth={2.2} />
+                    {post.readingTime}
+                  </span>
                 </div>
+                <h2 style={{ fontSize: "1.12rem", fontWeight: 700, lineHeight: 1.35, margin: "0 0 8px 0", color: "#1F291E" }}>
+                  {post.title}
+                </h2>
+                <p style={{ fontSize: "0.88rem", fontWeight: 400, lineHeight: 1.6, color: "#4A5848", margin: 0 }}>
+                  {post.description}
+                </p>
+              </div>
 
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "10px", borderTop: "1px solid rgba(15, 23, 42, 0.08)", fontSize: "0.78rem", fontWeight: 600, color: "#64748B" }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                    <Calendar size={13} strokeWidth={2.2} />
-                    {post.date}
-                  </span>
-                  <span style={{ color: "#4F46E5", display: "inline-flex", alignItems: "center", gap: "4px", fontWeight: 700 }}>
-                    Read <ArrowRight size={13} strokeWidth={2.3} />
-                  </span>
-                </div>
-              </Link>
-            </CoolReveal>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "10px", borderTop: "1px solid rgba(120,149,117,0.28)", fontSize: "0.78rem", fontWeight: 600, color: "#4A5848" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                  <Calendar size={13} strokeWidth={2.2} />
+                  {post.date}
+                </span>
+                <span style={{ color: "#627E5F", display: "inline-flex", alignItems: "center", gap: "4px", fontWeight: 700 }}>
+                  Read <ArrowRight size={13} strokeWidth={2.5} />
+                </span>
+              </div>
+            </Link>
           ))}
         </div>
       )}

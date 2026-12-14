@@ -16,7 +16,7 @@ import {
   SITE_URL,
 } from "@/lib/site-config";
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 export default async function Home() {
   const apkSummary = await getLatestApkSummary();
@@ -113,10 +113,10 @@ export default async function Home() {
         <StorySection />
       </div>
 
-      {/* STAGE 2: LIQUID GLASS / FROSTED GLASSMORPHISM HOMEPAGE STREAM */}
-      {/* Immediately follows DVD section in normal document flow, strictly scoped inside .liquid-glass-scope */}
+      {/* STAGE 2: PALE SAGE IVORY & MUTED FOREST SAGE HOMEPAGE STREAM */}
+      {/* Immediately follows DVD section in normal document flow, strictly scoped inside .sage-redesign-scope */}
       <div
-        className="homepage-content-stream liquid-glass-scope"
+        className="homepage-content-stream sage-redesign-scope neo-pastel-scope"
         style={{
           position: "relative",
           zIndex: 20,

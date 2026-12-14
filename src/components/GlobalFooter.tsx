@@ -5,14 +5,11 @@ import Link from "next/link";
 export function GlobalFooter() {
   return (
     <footer
-      className="liquid-glass-scope"
+      className="sage-redesign-scope neo-pastel-scope"
       role="contentinfo"
       style={{
-        background: "linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(240, 248, 255, 0.78) 100%)",
-        backdropFilter: "blur(20px) saturate(165%)",
-        WebkitBackdropFilter: "blur(20px) saturate(165%)",
-        borderTop: "1px solid rgba(255, 255, 255, 0.85)",
-        boxShadow: "inset 0 1px 0 rgba(147, 197, 253, 0.3)",
+        backgroundColor: "#E5E8CE",
+        borderTop: "1px solid rgba(120, 149, 117, 0.45)",
         padding: "28px 24px",
         width: "100%",
       }}
@@ -28,12 +25,11 @@ export function GlobalFooter() {
         }}
       >
         <p
-          suppressHydrationWarning
           style={{
             margin: 0,
             fontSize: "0.9rem",
             fontWeight: 600,
-            color: "#1E293B",
+            color: "#1F291E",
           }}
         >
           © {new Date().getFullYear()} Ryno Music. All rights reserved.

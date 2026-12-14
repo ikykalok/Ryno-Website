@@ -8,7 +8,6 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { SiteNav } from "@/components/SiteNav";
 import { mdxComponents } from "@/components/blog/MdxComponents";
 import { FaqAccordion } from "@/components/blog/FaqAccordion";
-import { ReadingProgressBar } from "@/components/blog/ReadingProgressBar";
 import {
   getAllPostSlugs,
   getPostBySlug,
@@ -155,7 +154,7 @@ export default async function BlogPostPage({
     <>
       <SiteNav />
       <main
-        className="liquid-glass-scope cool-ambient-wrap"
+        className="sage-redesign-scope neo-pastel-scope"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -164,7 +163,6 @@ export default async function BlogPostPage({
           paddingRight: "20px",
         }}
       >
-        <ReadingProgressBar />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostJsonLd) }}
@@ -182,29 +180,29 @@ export default async function BlogPostPage({
               marginBottom: "22px",
               fontSize: "0.86rem",
               fontWeight: 600,
-              color: "#64748B",
+              color: "#4A5848",
             }}
           >
-            <Link href="/" className="cool-link" style={{ color: "#0F172A" }}>
+            <Link href="/" style={{ color: "#1F291E", textDecoration: "none" }}>
               Home
             </Link>
-            <ChevronRight size={14} strokeWidth={2.2} />
-            <Link href="/blog" className="cool-link" style={{ color: "#0F172A" }}>
+            <ChevronRight size={14} strokeWidth={2.5} />
+            <Link href="/blog" style={{ color: "#1F291E", textDecoration: "none" }}>
               Blog
             </Link>
-            <ChevronRight size={14} strokeWidth={2.2} />
+            <ChevronRight size={14} strokeWidth={2.5} />
             <span>{post.category}</span>
           </nav>
 
           {/* Article Header Card */}
           <header
-            className="np-card np-card--major np-card--glass cool-dot-grid"
+            className="np-card np-card--major"
             style={{ padding: "clamp(24px, 4vw, 44px)", marginBottom: "32px" }}
           >
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginBottom: "16px" }}>
-              <span className="np-pill np-pill--sky">{post.category}</span>
+              <span className="np-pill np-pill--white">{post.category}</span>
               <span className="np-pill np-pill--mint">
-                <Clock size={13} strokeWidth={2.2} />
+                <Clock size={13} strokeWidth={2.4} />
                 {post.readingTime}
               </span>
             </div>
@@ -224,19 +222,19 @@ export default async function BlogPostPage({
                 gap: "18px",
                 fontSize: "0.88rem",
                 fontWeight: 600,
-                color: "#0F172A",
+                color: "#1F291E",
               }}
             >
               <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
-                <User size={15} strokeWidth={2.2} style={{ color: "#4F46E5" }} />
+                <User size={15} strokeWidth={2.4} />
                 {post.author}
               </span>
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#475569" }}>
-                <Calendar size={15} strokeWidth={2.2} style={{ color: "#4F46E5" }} />
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <Calendar size={15} strokeWidth={2.4} />
                 Published {post.date}
               </span>
               {post.updatedAt && post.updatedAt !== post.date && (
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#64748B" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#4A5848" }}>
                   Updated {post.updatedAt}
                 </span>
               )}
@@ -281,10 +279,10 @@ export default async function BlogPostPage({
                 }}
               >
                 <div style={{ maxWidth: "460px" }}>
-                  <h3 style={{ fontSize: "1.15rem", fontWeight: 700, margin: "0 0 6px 0", color: "#0F172A" }}>
+                  <h3 style={{ fontSize: "1.15rem", fontWeight: 700, margin: "0 0 6px 0", color: "#1F291E" }}>
                     Listen ad-free with Ryno Music
                   </h3>
-                  <p style={{ fontSize: "0.9rem", fontWeight: 400, margin: 0, color: "#475569" }}>
+                  <p style={{ fontSize: "0.9rem", fontWeight: 400, margin: 0, color: "#4A5848" }}>
                     Open-source Android music player with offline playback, synced lyrics, and zero trackers.
                   </p>
                 </div>
@@ -294,7 +292,7 @@ export default async function BlogPostPage({
                   className="np-btn"
                   style={{ padding: "11px 22px", fontSize: "0.92rem" }}
                 >
-                  <Download size={16} strokeWidth={2.2} className="btn-icon-bounce" />
+                  <Download size={16} strokeWidth={2.4} />
                   Download App
                 </a>
               </div>
@@ -304,11 +302,11 @@ export default async function BlogPostPage({
             <aside style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
               {post.headings.length > 0 && (
                 <div
-                  className="np-card np-card--glass np-card--sky"
+                  className="np-card np-card--sky"
                   style={{ padding: "20px", position: "sticky", top: "100px" }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 700, fontSize: "0.95rem", marginBottom: "12px", color: "#0F172A" }}>
-                    <List size={16} strokeWidth={2.2} style={{ color: "#4F46E5" }} />
+                  <div style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 800, fontSize: "0.95rem", marginBottom: "12px" }}>
+                    <List size={16} strokeWidth={2.4} />
                     On This Page
                   </div>
                   <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -318,13 +316,13 @@ export default async function BlogPostPage({
                         <li key={h.id}>
                           <a
                             href={`#${h.id}`}
-                            className="cool-link"
                             style={{
                               fontSize: "0.86rem",
-                              fontWeight: 600,
-                              color: "#475569",
+                              fontWeight: 500,
+                              color: "#1F291E",
+                              textDecoration: "none",
                               lineHeight: 1.4,
-                              display: "inline-block",
+                              display: "block",
                             }}
                           >
                             {h.text}
@@ -345,7 +343,7 @@ export default async function BlogPostPage({
           {/* Related Posts */}
           {related.length > 0 && (
             <section style={{ marginTop: "48px" }} aria-label="Related Articles">
-              <h2 style={{ fontSize: "1.5rem", fontWeight: 700, marginBottom: "18px", color: "#0F172A" }}>
+              <h2 style={{ fontSize: "1.5rem", fontWeight: 700, marginBottom: "18px", color: "#1F291E" }}>
                 Related Guides
               </h2>
               <div
@@ -360,7 +358,7 @@ export default async function BlogPostPage({
                     key={rel.slug}
                     href={`/blog/${rel.slug}`}
                     className="np-card np-card--interactive np-card--white"
-                    style={{ padding: "20px", textDecoration: "none", color: "#0F172A" }}
+                    style={{ padding: "20px", textDecoration: "none", color: "#1F291E" }}
                   >
                     <span className="np-pill np-pill--lavender" style={{ padding: "3px 10px", fontSize: "0.7rem", marginBottom: "10px" }}>
                       {rel.category}
@@ -368,7 +366,7 @@ export default async function BlogPostPage({
                     <h3 style={{ fontSize: "1.05rem", fontWeight: 700, lineHeight: 1.35, margin: "0 0 6px 0" }}>
                       {rel.title}
                     </h3>
-                    <span style={{ fontSize: "0.78rem", fontWeight: 500, color: "#64748B" }}>
+                    <span style={{ fontSize: "0.78rem", fontWeight: 500, color: "#4A5848" }}>
                       {rel.readingTime}
                     </span>
                   </Link>

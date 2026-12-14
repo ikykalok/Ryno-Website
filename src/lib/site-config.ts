@@ -3,7 +3,7 @@ export const SITE_NAME = "Ryno Music";
 export const APP_REPO_OWNER = "ikykalok";
 export const APP_REPO_NAME = "Ryno-App";
 export const LATEST_VERSION = "Latest";
-export const RELEASES_LATEST_URL = `https://github.com/${APP_REPO_OWNER}/${APP_REPO_NAME}/releases`;
+export const RELEASES_LATEST_URL = `https://github.com/${APP_REPO_OWNER}/${APP_REPO_NAME}/releases/latest`;
 export const APP_REPO_URL = `https://github.com/${APP_REPO_OWNER}/${APP_REPO_NAME}`;
 export const WEBSITE_REPO_URL = "https://github.com/ikykalok/Ryno-Website";
 

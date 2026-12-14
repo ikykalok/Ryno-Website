@@ -5,7 +5,6 @@ import { BlogIndexClient } from "@/components/blog/BlogIndexClient";
 import { getAllPostsMeta, getAllCategories } from "@/lib/blog";
 import { SITE_NAME, SITE_URL } from "@/lib/site-config";
 import { BookOpen, ArrowLeft } from "lucide-react";
-import { CoolReveal } from "@/components/CoolReveal";
 
 const BLOG_URL = `${SITE_URL}/blog`;
 
@@ -81,7 +80,7 @@ export default function BlogIndexPage() {
     <>
       <SiteNav />
       <main
-        className="liquid-glass-scope cool-ambient-wrap"
+        className="sky-atelier-scope"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -90,16 +89,6 @@ export default function BlogIndexPage() {
           paddingRight: "20px",
         }}
       >
-        <div
-          className="cool-orb cool-orb--sky"
-          aria-hidden="true"
-          style={{ width: "440px", height: "440px", top: "40px", right: "-120px" }}
-        />
-        <div
-          className="cool-orb cool-orb--indigo"
-          aria-hidden="true"
-          style={{ width: "380px", height: "380px", top: "240px", left: "-100px" }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(blogIndexJsonLd) }}
@@ -107,36 +96,33 @@ export default function BlogIndexPage() {
         <div className="np-container">
           <div style={{ marginBottom: "22px" }}>
             <Link href="/" className="np-btn np-btn--white" style={{ padding: "8px 16px", fontSize: "0.86rem" }}>
-              <ArrowLeft size={16} strokeWidth={2.2} />
+              <ArrowLeft size={16} strokeWidth={2.4} />
               Back to Home
             </Link>
           </div>
 
           {/* Blog Hero Banner */}
-          <CoolReveal>
-            <div
-              className="np-card np-card--major np-card--glass cool-dot-grid"
-              style={{
-                padding: "clamp(24px, 4vw, 44px)",
-                marginBottom: "32px",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "14px", flexWrap: "wrap" }}>
-                <span className="np-pill np-pill--sky">
-                  <BookOpen size={14} strokeWidth={2.2} />
-                  Ryno Music Editorial
-                </span>
-                <span className="np-pill np-pill--mint">{posts.length} Guides</span>
-              </div>
-              <h1 className="np-title" style={{ marginBottom: "12px" }}>
-                The Android Audio &amp;{" "}
-                <span className="cool-gradient-text">Offline Music Library</span>
-              </h1>
-              <p className="np-subtitle">
-                Step-by-step guides on offline Android playback, synced karaoke lyrics, Listen Together rooms, battery fixes, and VirusTotal APK verification.
-              </p>
+          <div
+            className="np-card np-card--major"
+            style={{
+              padding: "clamp(24px, 4vw, 44px)",
+              marginBottom: "32px",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "14px" }}>
+              <span className="np-pill np-pill--white">
+                <BookOpen size={14} strokeWidth={2.4} />
+                Ryno Music Editorial
+              </span>
+              <span className="np-pill np-pill--mint">{posts.length} Guides</span>
             </div>
-          </CoolReveal>
+            <h1 className="np-title" style={{ marginBottom: "10px" }}>
+              The Android Audio &amp; Offline Music Library
+            </h1>
+            <p className="np-subtitle">
+              Step-by-step guides on offline Android playback, synced karaoke lyrics, Listen Together rooms, battery fixes, and VirusTotal APK verification.
+            </p>
+          </div>
 
           <BlogIndexClient posts={posts} categories={categories} />
         </div>

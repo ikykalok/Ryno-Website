@@ -37,10 +37,10 @@ const NAV_HTML = `
       </div>
       <span class="avail-dot" aria-hidden="true"></span>
       <div class="nav-links" id="nav-links-group">
-        <a href="/#top" class="nav-link" data-home-hash="top">Home</a>
-        <a href="/#features" class="nav-link" data-home-hash="features">Explore</a>
-        <a href="/#about" class="nav-link" data-home-hash="about">About</a>
-        <a href="https://github.com/ikykalok/Ryno-App/releases" class="nav-cta" target="_blank" rel="noopener" data-download-apk>
+        <a href="#top" class="nav-link">Home</a>
+        <a href="#features" class="nav-link">Explore</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="https://github.com/ikykalok/Ryno-App/releases/latest" class="nav-cta" target="_blank" rel="noopener noreferrer" data-download-apk>
           <svg class="nav-cta-ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
@@ -74,10 +74,10 @@ const MENU_HTML = `
     <button class="menu-close" id="menu-close" aria-label="Close menu"></button>
     <nav>
       <ul class="menu-links">
-        <li><a href="/#top" class="menu-link" data-home-hash="top"><span class="num">01</span><span class="word">Home</span></a></li>
-        <li><a href="/#features" class="menu-link" data-home-hash="features"><span class="num">02</span><span class="word">Explore</span></a></li>
-        <li><a href="/#about" class="menu-link" data-home-hash="about"><span class="num">03</span><span class="word">About</span></a></li>
-        <li><a href="https://github.com/ikykalok/Ryno-App/releases" class="menu-link" target="_blank" rel="noopener" data-download-apk><span class="num">04</span><span class="word">Download App</span></a></li>
+        <li><a href="#top" class="menu-link"><span class="num">01</span><span class="word">Home</span></a></li>
+        <li><a href="#features" class="menu-link"><span class="num">02</span><span class="word">Explore</span></a></li>
+        <li><a href="#about" class="menu-link"><span class="num">03</span><span class="word">About</span></a></li>
+        <li><a href="https://github.com/ikykalok/Ryno-App/releases/latest" class="menu-link" target="_blank" rel="noopener noreferrer" data-download-apk><span class="num">04</span><span class="word">Download App</span></a></li>
       </ul>
     </nav>
     <p class="menu-footer">JAIPUR, IN</p>
@@ -1127,13 +1127,17 @@ customElements.define('site-footer', SiteFooter);
   const GITHUB_REPO = 'ikykalok/Ryno-App';
   const API_ENDPOINT = '/api/latest-apk';
   const GITHUB_FALLBACK_API = 'https://api.github.com/repos/' + GITHUB_REPO + '/releases?per_page=10';
-  const DEFAULT_FALLBACK_URL = 'https://github.com/' + GITHUB_REPO + '/releases';
+  const DEFAULT_FALLBACK_URL = 'https://github.com/' + GITHUB_REPO + '/releases/latest';
   const STORAGE_KEY = 'ryno_latest_release_info';
   let isFetching = false;
   let lastFetchTime = 0;
 
   function updateAllDownloadButtons(downloadUrl, releaseInfo) {
     if (!downloadUrl) return;
+
+    const isDirectApk =
+      (releaseInfo && releaseInfo.hasApk) ||
+      /\.apk(\?|$)/i.test(downloadUrl);
 
     const selectors = [
       'a.nav-cta',
@@ -1150,6 +1154,15 @@ customElements.define('site-footer', SiteFooter);
       const elements = document.querySelectorAll(selectors.join(','));
       elements.forEach(function (el) {
         el.setAttribute('href', downloadUrl);
+        if (isDirectApk) {
+          const fname = (releaseInfo && (releaseInfo.fileName || (releaseInfo.apk && releaseInfo.apk.name))) || '';
+          el.setAttribute('download', fname);
+          el.removeAttribute('target');
+        } else {
+          el.removeAttribute('download');
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener noreferrer');
+        }
         if (releaseInfo && releaseInfo.tag) {
           el.setAttribute('data-release-tag', releaseInfo.tag);
           el.setAttribute('title', 'Download Ryno Music ' + releaseInfo.tag);
@@ -1218,23 +1231,27 @@ customElements.define('site-footer', SiteFooter);
 
   function parseGithubReleases(data) {
     if (!Array.isArray(data) || data.length === 0) return null;
-    const stable = data.filter(function (r) {
-      return r && !r.draft && !r.prerelease;
+    const nonDraft = data.filter(function (r) {
+      return r && !r.draft;
     });
-    if (stable.length === 0) return null;
+    const stable = nonDraft.filter(function (r) {
+      return !r.prerelease;
+    });
+    const candidates = stable.length > 0 ? stable : nonDraft;
+    if (candidates.length === 0) return null;
 
-    stable.sort(function (a, b) {
+    candidates.sort(function (a, b) {
       return new Date(b.published_at).getTime() - new Date(a.published_at).getTime();
     });
 
-    let target = stable[0];
+    let target = candidates[0];
     let apkAsset = findBestApk(target.assets, target.tag_name);
 
     if (!apkAsset) {
-      for (let i = 1; i < stable.length; i++) {
-        const candidate = findBestApk(stable[i].assets, stable[i].tag_name);
+      for (let i = 1; i < candidates.length; i++) {
+        const candidate = findBestApk(candidates[i].assets, candidates[i].tag_name);
         if (candidate) {
-          target = stable[i];
+          target = candidates[i];
           apkAsset = candidate;
           break;
         }
@@ -1243,8 +1260,11 @@ customElements.define('site-footer', SiteFooter);
 
     const downloadUrl = apkAsset ? apkAsset.browser_download_url : (target.html_url || DEFAULT_FALLBACK_URL);
     return {
+      hasApk: Boolean(apkAsset && apkAsset.browser_download_url),
+      version: target.tag_name,
       tag: target.tag_name,
       name: target.name || ('Ryno Music ' + target.tag_name),
+      fileName: apkAsset ? apkAsset.name : null,
       body: target.body,
       publishedAt: target.published_at,
       htmlUrl: target.html_url,
