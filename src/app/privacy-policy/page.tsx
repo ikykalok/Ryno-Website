@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "@/components/SiteNav";
 import { Shield, HardDrive, Download, ArrowLeft, FileText } from "lucide-react";
-
 import { SITE_NAME, SITE_URL } from "@/lib/site-config";
+import { CoolReveal } from "@/components/CoolReveal";
 
 const PRIVACY_URL = `${SITE_URL}/privacy`;
 
@@ -37,19 +37,19 @@ const QUICK_GLANCE = [
     title: "Zero Invasive Tracking",
     desc: "No analytics SDKs, no ad networks, and no behavioral profiling.",
     tone: "np-card--mint",
-    icon: <Shield size={20} strokeWidth={2.2} />,
+    icon: <Shield size={20} strokeWidth={2.1} />,
   },
   {
     title: "Local Storage Only",
     desc: "Your playlists, favorites, and offline songs stay on your device.",
     tone: "np-card--sky",
-    icon: <HardDrive size={20} strokeWidth={2.2} />,
+    icon: <HardDrive size={20} strokeWidth={2.1} />,
   },
   {
     title: "Direct Official APK",
     desc: "Distributed straight from our verified GitHub Releases.",
-    tone: "np-card--peach",
-    icon: <Download size={20} strokeWidth={2.2} />,
+    tone: "np-card--lavender",
+    icon: <Download size={20} strokeWidth={2.1} />,
   },
 ];
 
@@ -114,7 +114,7 @@ export default function PrivacyPolicyPage() {
       />
       <SiteNav />
       <main
-        className="sky-atelier-scope"
+        className="neo-pastel-scope cool-ambient-wrap"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -123,37 +123,45 @@ export default function PrivacyPolicyPage() {
           paddingRight: "20px",
         }}
       >
+        <div
+          className="cool-orb cool-orb--indigo"
+          aria-hidden="true"
+          style={{ width: "400px", height: "400px", top: "40px", right: "-100px" }}
+        />
+
         <div className="np-container np-container--narrow">
           <div style={{ marginBottom: "24px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
             <Link href="/" className="np-btn np-btn--white" style={{ padding: "8px 16px", fontSize: "0.86rem" }}>
-              <ArrowLeft size={16} strokeWidth={2.4} />
+              <ArrowLeft size={16} strokeWidth={2.2} />
               Back to Home
             </Link>
-            <nav aria-label="Breadcrumb" style={{ fontSize: "0.84rem", fontWeight: 600, color: "#4A5848" }}>
-              <Link href="/" style={{ color: "#1F291E", textDecoration: "none" }}>Home</Link>
+            <nav aria-label="Breadcrumb" style={{ fontSize: "0.84rem", fontWeight: 600, color: "#64748B" }}>
+              <Link href="/" className="cool-link" style={{ color: "#0F172A" }}>Home</Link>
               <span style={{ margin: "0 8px" }}>/</span>
               <span>Privacy Policy</span>
             </nav>
           </div>
 
-          {/* Pastel Hero Banner */}
-          <div
-            className="np-card np-card--major np-card--lavender"
-            style={{ padding: "clamp(24px, 4vw, 44px)", marginBottom: "28px" }}
-          >
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", marginBottom: "18px" }}>
-              <div className="np-icon-box" aria-hidden="true">
-                <FileText size={22} strokeWidth={2.2} />
+          {/* Cool Lavender Hero Banner */}
+          <CoolReveal>
+            <div
+              className="np-card np-card--major np-card--lavender cool-dot-grid"
+              style={{ padding: "clamp(24px, 4vw, 44px)", marginBottom: "28px" }}
+            >
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", marginBottom: "18px" }}>
+                <div className="np-icon-box" aria-hidden="true">
+                  <FileText size={20} strokeWidth={2.1} />
+                </div>
+                <span className="np-pill np-pill--white">Last Updated: December 8, 2026</span>
               </div>
-              <span className="np-pill np-pill--white">Last Updated: December 8, 2026</span>
+              <h1 className="np-title" style={{ marginBottom: "12px" }}>
+                Privacy <span className="cool-gradient-text">Policy</span>
+              </h1>
+              <p className="np-subtitle">
+                Your music belongs to you. Ryno Music is designed from the ground up to respect your privacy with zero invasive tracking.
+              </p>
             </div>
-            <h1 className="np-title" style={{ marginBottom: "12px" }}>
-              Privacy Policy
-            </h1>
-            <p className="np-subtitle">
-              Your music belongs to you. Ryno Music is designed from the ground up to respect your privacy with zero invasive tracking.
-            </p>
-          </div>
+          </CoolReveal>
 
           {/* Quick-Glance Summary Strip */}
           <div
@@ -164,47 +172,49 @@ export default function PrivacyPolicyPage() {
               marginBottom: "32px",
             }}
           >
-            {QUICK_GLANCE.map((item) => (
-              <div
-                key={item.title}
-                className={`np-card ${item.tone}`}
-                style={{ padding: "20px", display: "flex", flexDirection: "column", gap: "12px" }}
-              >
-                <div className="np-icon-box" style={{ width: "40px", height: "40px" }}>
-                  {item.icon}
+            {QUICK_GLANCE.map((item, idx) => (
+              <CoolReveal key={item.title} delayMs={idx * 55}>
+                <div
+                  className={`np-card np-card--interactive ${item.tone}`}
+                  style={{ padding: "20px", height: "100%", display: "flex", flexDirection: "column", gap: "12px" }}
+                >
+                  <div className="np-icon-box" style={{ width: "40px", height: "40px" }}>
+                    {item.icon}
+                  </div>
+                  <div>
+                    <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: "0 0 4px 0", color: "#0F172A" }}>
+                      {item.title}
+                    </h2>
+                    <p style={{ fontSize: "0.88rem", fontWeight: 400, lineHeight: 1.55, margin: 0, color: "#475569" }}>
+                      {item.desc}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h2 style={{ fontSize: "1.02rem", fontWeight: 700, margin: "0 0 4px 0", color: "#1F291E" }}>
-                    {item.title}
-                  </h2>
-                  <p style={{ fontSize: "0.88rem", fontWeight: 400, lineHeight: 1.55, margin: 0, color: "#4A5848" }}>
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
+              </CoolReveal>
             ))}
           </div>
 
           {/* Numbered Policy Sections */}
           <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-            {POLICY_SECTIONS.map((sec) => (
-              <section
-                key={sec.num}
-                className="np-card np-card--white"
-                style={{ padding: "24px 28px" }}
-              >
-                <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "10px" }}>
-                  <span className="np-pill np-pill--yellow" style={{ padding: "4px 12px", fontSize: "0.75rem" }}>
-                    {sec.num}
-                  </span>
-                  <h2 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0, color: "#1F291E" }}>
-                    {sec.title}
-                  </h2>
-                </div>
-                <p style={{ fontSize: "0.96rem", fontWeight: 400, lineHeight: 1.68, margin: 0, color: "#4A5848" }}>
-                  {sec.body}
-                </p>
-              </section>
+            {POLICY_SECTIONS.map((sec, idx) => (
+              <CoolReveal key={sec.num} delayMs={idx * 45}>
+                <section
+                  className="np-card np-card--white np-card--interactive"
+                  style={{ padding: "24px 28px" }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "10px" }}>
+                    <span className="np-pill np-pill--yellow" style={{ padding: "4px 12px", fontSize: "0.75rem" }}>
+                      {sec.num}
+                    </span>
+                    <h2 style={{ fontSize: "1.18rem", fontWeight: 700, margin: 0, color: "#0F172A" }}>
+                      {sec.title}
+                    </h2>
+                  </div>
+                  <p style={{ fontSize: "0.96rem", fontWeight: 400, lineHeight: 1.68, margin: 0, color: "#475569" }}>
+                    {sec.body}
+                  </p>
+                </section>
+              </CoolReveal>
             ))}
           </div>
         </div>

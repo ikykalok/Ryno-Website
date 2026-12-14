@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { Plus } from "lucide-react";
 import type { BlogFaq } from "@/lib/blog";
 
 export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
@@ -10,7 +10,7 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
 
   return (
     <section style={{ marginTop: "42px" }} aria-label="Frequently Asked Questions">
-      <h2 style={{ fontSize: "1.48rem", fontWeight: 700, marginBottom: "18px", color: "#1F291E" }}>
+      <h2 style={{ fontSize: "1.48rem", fontWeight: 700, marginBottom: "18px", color: "#0F172A" }}>
         Frequently Asked Questions
       </h2>
       <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
@@ -19,10 +19,10 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
           return (
             <div
               key={idx}
-              className={`np-card ${isOpen ? "np-card--mint" : "np-card--white"}`}
+              className={`np-card ${isOpen ? "np-card--yellow" : "np-card--white"}`}
               style={{
                 overflow: "hidden",
-                borderColor: isOpen ? "#789575" : undefined,
+                borderColor: isOpen ? "rgba(99, 102, 241, 0.35)" : undefined,
               }}
             >
               <button
@@ -40,35 +40,42 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
                   border: "none",
                   cursor: "pointer",
                   textAlign: "left",
-                  color: "#1F291E",
+                  color: "#0F172A",
                 }}
               >
-                <span style={{ fontSize: "1rem", fontWeight: 600, lineHeight: 1.4 }}>
+                <span style={{ fontSize: "1rem", fontWeight: 700, lineHeight: 1.4 }}>
                   {faq.question}
                 </span>
                 <span
                   aria-hidden="true"
+                  className="cool-accordion-icon"
+                  data-open={isOpen ? "true" : "false"}
                   style={{
                     width: "30px",
                     height: "30px",
                     borderRadius: "9999px",
-                    border: "1px solid rgba(120, 149, 117, 0.55)",
-                    backgroundColor: isOpen ? "#789575" : "#F7F8EE",
-                    color: isOpen ? "#F7F8EE" : "#1F291E",
+                    border: "1px solid rgba(15, 23, 42, 0.12)",
+                    backgroundColor: isOpen ? "#4F46E5" : "#F8FAFC",
+                    color: isOpen ? "#FFFFFF" : "#0F172A",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
                   }}
                 >
-                  {isOpen ? <Minus size={14} strokeWidth={2.5} /> : <Plus size={14} strokeWidth={2.5} />}
+                  <Plus size={14} strokeWidth={2.4} />
                 </span>
               </button>
-              {isOpen && (
-                <div style={{ padding: "0 20px 18px 20px", fontSize: "0.94rem", fontWeight: 400, lineHeight: 1.68, color: "#4A5848" }}>
-                  {faq.answer}
+              <div
+                className="cool-accordion-body"
+                data-open={isOpen ? "true" : "false"}
+              >
+                <div className="cool-accordion-inner">
+                  <div style={{ padding: "0 20px 18px 20px", fontSize: "0.94rem", fontWeight: 400, lineHeight: 1.68, color: "#475569" }}>
+                    {faq.answer}
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           );
         })}

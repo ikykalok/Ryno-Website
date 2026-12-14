@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, Heart, Copy, Check, Coffee, Sparkles } from "lucide-react";
+import { Download, Heart, Copy, Check, Coffee, Sparkles, ArrowRight } from "lucide-react";
 import { RELEASES_LATEST_URL } from "@/lib/site-config";
+import { CoolReveal } from "@/components/CoolReveal";
 
 function GithubIcon() {
   return (
@@ -32,8 +33,9 @@ export function SupportSection({ className = "" }: { className?: string }) {
     fetch("/api/latest-apk")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (data?.downloadUrl) setDownloadUrl(data.downloadUrl);
-        if (typeof data?.hasApk === "boolean") setHasApk(data.hasApk);
+        if (!data) return;
+        if (typeof data.hasApk === "boolean") setHasApk(data.hasApk);
+        if (data.downloadUrl) setDownloadUrl(data.downloadUrl);
       })
       .catch(() => {});
   }, []);
@@ -59,132 +61,142 @@ export function SupportSection({ className = "" }: { className?: string }) {
     <section
       id="about"
       data-anchor="support"
-      className={`np-section ${className}`}
+      className={`np-section cool-ambient-wrap ${className}`}
       aria-label="About Alok and Support Ryno Music"
     >
       <div id="support" style={{ position: "relative", top: "-90px" }} aria-hidden="true" />
+      <div
+        className="cool-orb cool-orb--mint"
+        aria-hidden="true"
+        style={{ width: "360px", height: "360px", top: "0", right: "-80px" }}
+      />
       <div className="np-container">
         <div className="np-support-grid">
           {/* Card 1 (LEFT): About Alok */}
-          <div
-            className="np-card np-card--major np-card--lavender"
-            style={{
-              padding: "clamp(26px, 4vw, 40px)",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              gap: "24px",
-            }}
-          >
-            <div>
-              <span className="np-pill np-pill--white" style={{ marginBottom: "14px" }}>
-                <Sparkles size={14} strokeWidth={2.4} />
-                Built By A Student
-              </span>
-              <h2
-                className="np-title"
-                style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.35rem)", marginBottom: "12px" }}
-              >
-                Hi, I&apos;m Alok.
-              </h2>
-              <p className="np-subtitle" style={{ fontSize: "0.98rem" }}>
-                I&apos;m a student and independent Android developer building Ryno Music for listeners who want fast, ad-free playback, offline downloads, and open-source transparency without tracking SDKs.
-              </p>
-            </div>
+          <CoolReveal delayMs={40}>
+            <div
+              className="np-card np-card--major np-card--lavender np-card--interactive"
+              style={{
+                padding: "clamp(26px, 4vw, 40px)",
+                height: "100%",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: "24px",
+              }}
+            >
+              <div>
+                <span className="np-pill np-pill--lavender" style={{ marginBottom: "14px" }}>
+                  <Sparkles size={14} strokeWidth={2.2} />
+                  Built By A Student
+                </span>
+                <h2
+                  className="np-title"
+                  style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.35rem)", marginBottom: "12px" }}
+                >
+                  Hi, I&apos;m <span className="cool-gradient-text">Alok.</span>
+                </h2>
+                <p className="np-subtitle" style={{ fontSize: "0.98rem" }}>
+                  I&apos;m a student and independent Android developer building Ryno Music for listeners who want fast, ad-free playback, offline downloads, and open-source transparency without tracking SDKs.
+                </p>
+              </div>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center" }}>
-              <a
-                href="https://github.com/ikykalok"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="np-btn np-btn--white"
-                style={{ padding: "11px 20px", fontSize: "0.92rem" }}
-              >
-                <GithubIcon />
-                GitHub
-              </a>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center" }}>
+                <a
+                  href="https://github.com/ikykalok"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="np-btn np-btn--white"
+                  style={{ padding: "11px 20px", fontSize: "0.92rem" }}
+                >
+                  <GithubIcon />
+                  GitHub
+                </a>
 
-              <a
-                href="https://www.instagram.com/ikyk.alok?cnvx=aW5xdm51YTF4Yjh3"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="np-btn np-btn--mint"
-                style={{
-                  padding: "11px 20px",
-                  fontSize: "0.92rem",
-                }}
-              >
-                <InstagramIcon />
-                Instagram
-              </a>
+                <a
+                  href="https://www.instagram.com/ikyk.alok?cnvx=aW5xdm51YTF4Yjh3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="np-btn np-btn--lavender"
+                  style={{ padding: "11px 20px", fontSize: "0.92rem" }}
+                >
+                  <InstagramIcon />
+                  Instagram
+                </a>
+              </div>
             </div>
-          </div>
+          </CoolReveal>
 
           {/* Card 2 (RIGHT): Download & Support */}
-          <div
-            className="np-card np-card--major np-card--mint"
-            style={{
-              padding: "clamp(26px, 4vw, 40px)",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              gap: "24px",
-            }}
-          >
-            <div>
-              <span className="np-pill np-pill--white" style={{ marginBottom: "14px" }}>
-                <Heart size={14} strokeWidth={2.4} />
-                Ready To Listen?
-              </span>
-              <h2
-                className="np-title"
-                style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.35rem)", marginBottom: "12px" }}
-              >
-                Get Ryno Music on Android.
-              </h2>
-              <p className="np-subtitle" style={{ fontSize: "0.98rem" }}>
-                Download the latest verified APK release directly, or fuel independent open-source development.
-              </p>
+          <CoolReveal delayMs={120}>
+            <div
+              className="np-card np-card--major np-card--mint np-card--interactive"
+              style={{
+                padding: "clamp(26px, 4vw, 40px)",
+                height: "100%",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+                gap: "24px",
+              }}
+            >
+              <div>
+                <span className="np-pill np-pill--mint" style={{ marginBottom: "14px" }}>
+                  <Heart size={14} strokeWidth={2.2} />
+                  Ready To Listen?
+                </span>
+                <h2
+                  className="np-title"
+                  style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.35rem)", marginBottom: "12px" }}
+                >
+                  Get Ryno Music on <span className="cool-gradient-text">Android.</span>
+                </h2>
+                <p className="np-subtitle" style={{ fontSize: "0.98rem" }}>
+                  Download the latest verified APK release directly, or fuel independent open-source development.
+                </p>
+              </div>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center" }}>
+                <a
+                  href={downloadUrl}
+                  target={hasApk ? undefined : "_blank"}
+                  rel={hasApk ? undefined : "noopener noreferrer"}
+                  data-download-apk
+                  className="np-btn"
+                  style={{ padding: "12px 22px", fontSize: "0.94rem" }}
+                >
+                  <Download size={17} strokeWidth={2.2} className="btn-icon-bounce" />
+                  Download App
+                  <ArrowRight size={15} strokeWidth={2.2} className="btn-icon-slide" />
+                </a>
+
+                <a
+                  href="https://buymeacoffee.com/ikyk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="np-btn np-btn--sky"
+                  style={{ padding: "12px 20px", fontSize: "0.92rem" }}
+                >
+                  <Coffee size={17} strokeWidth={2.2} />
+                  Buy Me a Coffee
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyUpi}
+                  className="np-btn np-btn--white"
+                  style={{ padding: "11px 18px", fontSize: "0.88rem" }}
+                >
+                  {copied ? (
+                    <Check size={15} strokeWidth={2.5} style={{ color: "#059669" }} />
+                  ) : (
+                    <Copy size={15} strokeWidth={2.2} />
+                  )}
+                  {copied ? "UPI Copied!" : `Support (${upiId})`}
+                </button>
+              </div>
             </div>
-
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center" }}>
-              <a
-                href={downloadUrl}
-                target={hasApk ? undefined : "_blank"}
-                rel={hasApk ? undefined : "noopener noreferrer"}
-                data-download-apk
-                className="np-btn"
-                style={{ padding: "12px 22px", fontSize: "0.94rem" }}
-              >
-                <Download size={17} strokeWidth={2.2} />
-                Download App
-              </a>
-
-              <a
-                href="https://buymeacoffee.com/ikyk"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="np-btn np-btn--mint"
-                style={{
-                  padding: "12px 20px",
-                  fontSize: "0.92rem",
-                }}
-              >
-                <Coffee size={17} strokeWidth={2.4} />
-                Buy Me a Coffee
-              </a>
-
-              <button
-                type="button"
-                onClick={handleCopyUpi}
-                className="np-btn np-btn--white"
-                style={{ padding: "11px 18px", fontSize: "0.88rem" }}
-              >
-                {copied ? <Check size={15} strokeWidth={2.5} /> : <Copy size={15} strokeWidth={2.4} />}
-                {copied ? "UPI Copied!" : `Support (${upiId})`}
-              </button>
-            </div>
-          </div>
+          </CoolReveal>
         </div>
       </div>
     </section>

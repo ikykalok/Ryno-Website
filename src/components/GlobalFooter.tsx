@@ -8,8 +8,8 @@ export function GlobalFooter() {
       className="sage-redesign-scope neo-pastel-scope"
       role="contentinfo"
       style={{
-        backgroundColor: "#E5E8CE",
-        borderTop: "1px solid rgba(120, 149, 117, 0.45)",
+        backgroundColor: "#FFFFFF",
+        borderTop: "1px solid rgba(15, 23, 42, 0.08)",
         padding: "28px 24px",
         width: "100%",
       }}
@@ -29,7 +29,7 @@ export function GlobalFooter() {
             margin: 0,
             fontSize: "0.9rem",
             fontWeight: 600,
-            color: "#1F291E",
+            color: "#0F172A",
           }}
         >
           © {new Date().getFullYear()} Ryno Music. All rights reserved.

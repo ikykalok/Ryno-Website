@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "@/components/SiteNav";
 import { Scale, ArrowLeft } from "lucide-react";
-
 import { SITE_NAME, SITE_URL } from "@/lib/site-config";
+import { CoolReveal } from "@/components/CoolReveal";
 
 const TERMS_URL = `${SITE_URL}/terms`;
 
@@ -104,7 +104,7 @@ export default function TermsPage() {
       />
       <SiteNav />
       <main
-        className="sky-atelier-scope"
+        className="neo-pastel-scope cool-ambient-wrap"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -113,66 +113,75 @@ export default function TermsPage() {
           paddingRight: "20px",
         }}
       >
+        <div
+          className="cool-orb cool-orb--sky"
+          aria-hidden="true"
+          style={{ width: "400px", height: "400px", top: "40px", right: "-100px" }}
+        />
+
         <div className="np-container np-container--narrow">
           <div style={{ marginBottom: "24px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
             <Link href="/" className="np-btn np-btn--white" style={{ padding: "8px 16px", fontSize: "0.86rem" }}>
-              <ArrowLeft size={16} strokeWidth={2.4} />
+              <ArrowLeft size={16} strokeWidth={2.2} />
               Back to Home
             </Link>
-            <nav aria-label="Breadcrumb" style={{ fontSize: "0.84rem", fontWeight: 600, color: "#4A5848" }}>
-              <Link href="/" style={{ color: "#1F291E", textDecoration: "none" }}>Home</Link>
+            <nav aria-label="Breadcrumb" style={{ fontSize: "0.84rem", fontWeight: 600, color: "#64748B" }}>
+              <Link href="/" className="cool-link" style={{ color: "#0F172A" }}>Home</Link>
               <span style={{ margin: "0 8px" }}>/</span>
               <span>Terms &amp; Conditions</span>
             </nav>
           </div>
 
-          {/* Pastel Sky Blue Hero Banner */}
-          <div
-            className="np-card np-card--major np-card--sky"
-            style={{ padding: "clamp(24px, 4vw, 44px)", marginBottom: "28px" }}
-          >
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", marginBottom: "18px" }}>
-              <div className="np-icon-box" aria-hidden="true">
-                <Scale size={22} strokeWidth={2.2} />
+          {/* Cool Sky Hero Banner */}
+          <CoolReveal>
+            <div
+              className="np-card np-card--major np-card--sky cool-dot-grid"
+              style={{ padding: "clamp(24px, 4vw, 44px)", marginBottom: "28px" }}
+            >
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", marginBottom: "18px" }}>
+                <div className="np-icon-box" aria-hidden="true">
+                  <Scale size={20} strokeWidth={2.1} />
+                </div>
+                <span className="np-pill np-pill--white">Effective: December 8, 2026</span>
+                <span className="np-pill np-pill--yellow">Open Source</span>
               </div>
-              <span className="np-pill np-pill--white">Effective: December 8, 2026</span>
-              <span className="np-pill np-pill--yellow">Open Source</span>
+              <h1 className="np-title" style={{ marginBottom: "12px" }}>
+                Terms &amp; <span className="cool-gradient-text">Conditions</span>
+              </h1>
+              <p className="np-subtitle">
+                Clear, straightforward guidelines for using Ryno Music responsibly on Android.
+              </p>
             </div>
-            <h1 className="np-title" style={{ marginBottom: "12px" }}>
-              Terms &amp; Conditions
-            </h1>
-            <p className="np-subtitle">
-              Clear, straightforward guidelines for using Ryno Music responsibly on Android.
-            </p>
-          </div>
+          </CoolReveal>
 
           {/* Legal Cards */}
           <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-            {TERMS_SECTIONS.map((sec) => (
-              <section
-                key={sec.num}
-                className="np-card np-card--white"
-                style={{ padding: "24px 28px" }}
-              >
-                <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "10px" }}>
-                  <span className="np-pill np-pill--mint" style={{ padding: "4px 12px", fontSize: "0.75rem" }}>
-                    {sec.num}
-                  </span>
-                  <h2 style={{ fontSize: "1.2rem", fontWeight: 700, margin: 0, color: "#1F291E" }}>
-                    {sec.title}
-                  </h2>
-                </div>
-                <p style={{ fontSize: "0.96rem", fontWeight: 400, lineHeight: 1.68, margin: "0 0 14px 0", color: "#4A5848" }}>
-                  {sec.body}
-                </p>
-                <ul style={{ margin: 0, paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "6px" }}>
-                  {sec.bullets.map((b) => (
-                    <li key={b} style={{ fontSize: "0.92rem", fontWeight: 500, color: "#1F291E" }}>
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-              </section>
+            {TERMS_SECTIONS.map((sec, idx) => (
+              <CoolReveal key={sec.num} delayMs={idx * 45}>
+                <section
+                  className="np-card np-card--white np-card--interactive"
+                  style={{ padding: "24px 28px" }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "10px" }}>
+                    <span className="np-pill np-pill--mint" style={{ padding: "4px 12px", fontSize: "0.75rem" }}>
+                      {sec.num}
+                    </span>
+                    <h2 style={{ fontSize: "1.18rem", fontWeight: 700, margin: 0, color: "#0F172A" }}>
+                      {sec.title}
+                    </h2>
+                  </div>
+                  <p style={{ fontSize: "0.96rem", fontWeight: 400, lineHeight: 1.68, margin: "0 0 14px 0", color: "#475569" }}>
+                    {sec.body}
+                  </p>
+                  <ul style={{ margin: 0, paddingLeft: "20px", display: "flex", flexDirection: "column", gap: "6px" }}>
+                    {sec.bullets.map((b) => (
+                      <li key={b} style={{ fontSize: "0.92rem", fontWeight: 600, color: "#0F172A" }}>
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </CoolReveal>
             ))}
           </div>
         </div>

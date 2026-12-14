@@ -8,8 +8,8 @@ export const mdxComponents = {
       style={{
         fontSize: "clamp(1.45rem, 2.5vw, 1.85rem)",
         fontWeight: 700,
-        letterSpacing: "-0.02em",
-        color: "#1F291E",
+        letterSpacing: "-0.025em",
+        color: "#0F172A",
         marginTop: "38px",
         marginBottom: "14px",
         lineHeight: 1.25,
@@ -23,7 +23,7 @@ export const mdxComponents = {
       style={{
         fontSize: "clamp(1.15rem, 2vw, 1.35rem)",
         fontWeight: 700,
-        color: "#1F291E",
+        color: "#0F172A",
         marginTop: "26px",
         marginBottom: "10px",
         lineHeight: 1.3,
@@ -38,7 +38,7 @@ export const mdxComponents = {
         fontSize: "1.02rem",
         fontWeight: 400,
         lineHeight: 1.75,
-        color: "#4A5848",
+        color: "#475569",
         marginTop: 0,
         marginBottom: "18px",
       }}
@@ -56,7 +56,7 @@ export const mdxComponents = {
         gap: "8px",
         fontSize: "1rem",
         lineHeight: 1.68,
-        color: "#4A5848",
+        color: "#475569",
       }}
     />
   ),
@@ -72,7 +72,7 @@ export const mdxComponents = {
         gap: "8px",
         fontSize: "1rem",
         lineHeight: 1.68,
-        color: "#4A5848",
+        color: "#475569",
       }}
     />
   ),
@@ -82,11 +82,11 @@ export const mdxComponents = {
       style={{
         margin: "24px 0",
         padding: "18px 22px",
-        backgroundColor: "#EEF0DC",
-        border: "1px solid rgba(120, 149, 117, 0.45)",
-        borderLeft: "3px solid #789575",
+        backgroundColor: "#EEF2FF",
+        border: "1px solid rgba(99, 102, 241, 0.22)",
+        borderLeft: "3px solid #4F46E5",
         borderRadius: "14px",
-        color: "#1F291E",
+        color: "#0F172A",
         fontWeight: 500,
       }}
     />
@@ -98,8 +98,8 @@ export const mdxComponents = {
         style={{
           width: "100%",
           borderCollapse: "collapse",
-          backgroundColor: "#F7F8EE",
-          border: "1px solid rgba(120, 149, 117, 0.45)",
+          backgroundColor: "#FFFFFF",
+          border: "1px solid rgba(15, 23, 42, 0.1)",
           borderRadius: "14px",
           overflow: "hidden",
           fontSize: "0.92rem",
@@ -113,11 +113,11 @@ export const mdxComponents = {
       style={{
         textAlign: "left",
         padding: "12px 14px",
-        backgroundColor: "#D4DEC9",
-        borderBottom: "1px solid rgba(120, 149, 117, 0.45)",
-        borderRight: "1px solid rgba(120, 149, 117, 0.25)",
+        backgroundColor: "#EEF2FF",
+        borderBottom: "1px solid rgba(15, 23, 42, 0.1)",
+        borderRight: "1px solid rgba(15, 23, 42, 0.06)",
         fontWeight: 700,
-        color: "#1F291E",
+        color: "#0F172A",
       }}
     />
   ),
@@ -126,9 +126,9 @@ export const mdxComponents = {
       {...props}
       style={{
         padding: "11px 14px",
-        borderBottom: "1px solid rgba(120, 149, 117, 0.25)",
-        borderRight: "1px solid rgba(120, 149, 117, 0.18)",
-        color: "#4A5848",
+        borderBottom: "1px solid rgba(15, 23, 42, 0.06)",
+        borderRight: "1px solid rgba(15, 23, 42, 0.05)",
+        color: "#475569",
         fontWeight: 400,
       }}
     />
@@ -139,11 +139,10 @@ export const mdxComponents = {
         <Link
           href={href}
           {...rest}
+          className="cool-link"
           style={{
-            color: "#627E5F",
+            color: "#4F46E5",
             fontWeight: 600,
-            textDecoration: "underline",
-            textUnderlineOffset: "3px",
           }}
         >
           {children}
@@ -156,11 +155,10 @@ export const mdxComponents = {
         target="_blank"
         rel="noopener noreferrer"
         {...rest}
+        className="cool-link"
         style={{
-          color: "#627E5F",
+          color: "#4F46E5",
           fontWeight: 600,
-          textDecoration: "underline",
-          textUnderlineOffset: "3px",
         }}
       >
         {children}
@@ -172,12 +170,12 @@ export const mdxComponents = {
       {...props}
       className="np-mono"
       style={{
-        backgroundColor: "#E8EDDA",
-        border: "1px solid rgba(120, 149, 117, 0.35)",
+        backgroundColor: "#F1F5F9",
+        border: "1px solid rgba(15, 23, 42, 0.08)",
         borderRadius: "6px",
         padding: "2px 6px",
         fontSize: "0.86em",
-        color: "#1F291E",
+        color: "#0F172A",
       }}
     />
   ),
