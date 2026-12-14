@@ -130,7 +130,7 @@ export function SupportSection({ className = "" }: { className?: string }) {
           {/* Card 2 (RIGHT): Download & Support */}
           <CoolReveal delayMs={120}>
             <div
-              className="np-card np-card--major np-card--mint np-card--interactive"
+              className="np-card np-card--major np-card--sky np-card--interactive"
               style={{
                 padding: "clamp(26px, 4vw, 40px)",
                 height: "100%",
@@ -141,7 +141,7 @@ export function SupportSection({ className = "" }: { className?: string }) {
               }}
             >
               <div>
-                <span className="np-pill np-pill--mint" style={{ marginBottom: "14px" }}>
+                <span className="np-pill np-pill--sky" style={{ marginBottom: "14px" }}>
                   <Heart size={14} strokeWidth={2.2} />
                   Ready To Listen?
                 </span>

@@ -1,10 +1,23 @@
-import React from 'react';
+import React from "react";
 
-declare module 'react' {
+export interface LgNavbarElement extends HTMLElement {
+  tone?: string;
+  setCurrent: (index: number) => void;
+  refresh: () => void;
+}
+
+declare module "react" {
   namespace JSX {
     interface IntrinsicElements {
-      'site-nav': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
-      'site-footer': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
+      "site-nav": React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
+      "site-footer": React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
+      "lg-navbar": React.DetailedHTMLProps<
+        React.HTMLAttributes<LgNavbarElement> & {
+          tone?: "light" | "dark";
+          ref?: React.Ref<LgNavbarElement>;
+        },
+        LgNavbarElement
+      >;
     }
   }
 }
@@ -12,8 +25,15 @@ declare module 'react' {
 declare global {
   namespace JSX {
     interface IntrinsicElements {
-      'site-nav': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
-      'site-footer': React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
+      "site-nav": React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
+      "site-footer": React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement>;
+      "lg-navbar": React.DetailedHTMLProps<
+        React.HTMLAttributes<LgNavbarElement> & {
+          tone?: "light" | "dark";
+          ref?: React.Ref<LgNavbarElement>;
+        },
+        LgNavbarElement
+      >;
     }
   }
 }

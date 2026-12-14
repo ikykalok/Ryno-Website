@@ -103,8 +103,8 @@ export default function TermsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(termsJsonLd) }}
       />
       <SiteNav />
-      <main
-        className="neo-pastel-scope cool-ambient-wrap"
+      <div
+        className="lg-glass-scope neo-pastel-scope cool-ambient-wrap"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -185,7 +185,7 @@ export default function TermsPage() {
             ))}
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

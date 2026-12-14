@@ -6,8 +6,8 @@ export default function NotFound() {
   return (
     <>
       <SiteNav />
-      <main
-        className="neo-pastel-scope cool-ambient-wrap"
+      <div
+        className="lg-glass-scope neo-pastel-scope cool-ambient-wrap"
         style={{
           minHeight: "82vh",
           display: "flex",
@@ -52,7 +52,7 @@ export default function NotFound() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

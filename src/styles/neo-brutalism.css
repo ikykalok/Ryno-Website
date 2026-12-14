@@ -1,79 +1,88 @@
 /* ════════════════════════════════════════════════════════════════════════
-   RYNO MUSIC — PREMIUM COOL LIGHT EDITION DESIGN SYSTEM
-   Strictly scoped to .sage-redesign-scope / .neo-pastel-scope.
-   Never leaks to Loading Screen, Navigation Bar, Hero, or DVD Section.
+   RYNO MUSIC — LIQUID GLASS GLASSMORPHISM DESIGN SYSTEM
+   Strictly scoped to :is(.lg-glass-scope, .neo-pastel-scope).
+   Never leaks to Loading Screen, HeroSection, or DvdSection.
    ════════════════════════════════════════════════════════════════════════ */
 
-:is(.sage-redesign-scope, .neo-pastel-scope) {
-  --cool-canvas: #F8FAFC;
-  --cool-canvas-alt: #F4F7FB;
-  --cool-surface: #FFFFFF;
-  --cool-surface-mist: #F1F5F9;
-  --cool-surface-glass: rgba(255, 255, 255, 0.82);
+:is(.lg-glass-scope, .neo-pastel-scope) {
+  --lg-canvas: #F4F7FC;
+  --lg-canvas-alt: #EFF4FB;
+  --lg-glass-primary: rgba(255, 255, 255, 0.62);
+  --lg-glass-elevated: rgba(255, 255, 255, 0.76);
+  --lg-glass-ice: rgba(219, 234, 254, 0.55);
+  --lg-glass-lavender: rgba(237, 233, 254, 0.55);
+  --lg-glass-sky: rgba(224, 242, 254, 0.55);
+  --lg-glass-pearl: rgba(241, 245, 249, 0.62);
 
-  --cool-sky-bg: #E0F2FE;
-  --cool-sky: #0284C7;
-  --cool-sky-bright: #38BDF8;
-  --cool-indigo-bg: #EEF2FF;
-  --cool-indigo: #4F46E5;
-  --cool-indigo-bright: #6366F1;
-  --cool-mint-bg: #ECFDF5;
-  --cool-mint: #059669;
-  --cool-lavender-bg: #F5F3FF;
-  --cool-lavender: #7C3AED;
+  --lg-ink: #0F172A;
+  --lg-body: #334155;
+  --lg-muted: #64748B;
+  --lg-accent-blue: #3B82F6;
+  --lg-accent-indigo: #6366F1;
 
-  --cool-ink: #0F172A;
-  --cool-body: #475569;
-  --cool-muted: #64748B;
-
-  --cool-border: 1px solid rgba(15, 23, 42, 0.08);
-  --cool-border-hover: rgba(99, 102, 241, 0.35);
-  --cool-shadow-sm: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
-  --cool-shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.06), 0 2px 8px -2px rgba(15, 23, 42, 0.03);
-  --cool-shadow-hover: 0 20px 40px -15px rgba(59, 130, 246, 0.14), 0 8px 20px -6px rgba(15, 23, 42, 0.06);
+  --lg-border: 1px solid rgba(255, 255, 255, 0.78);
+  --lg-border-hover: rgba(147, 197, 253, 0.95);
+  --lg-shadow-glass:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 36px -10px rgba(30, 58, 138, 0.10),
+    0 4px 14px -4px rgba(99, 102, 241, 0.06);
+  --lg-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 20px 44px -12px rgba(30, 58, 138, 0.16),
+    0 8px 20px -6px rgba(99, 102, 241, 0.12);
 
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
-  background-color: var(--cool-canvas);
-  color: var(--cool-ink);
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--lg-canvas);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 10%, rgba(147, 197, 253, 0.28), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 85% 20%, rgba(165, 180, 252, 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 50% 85%, rgba(216, 180, 254, 0.20), transparent 70%);
+  color: var(--lg-ink);
+  font-family: 'Plus Jakarta Sans', 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: clip;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) *,
-:is(.sage-redesign-scope, .neo-pastel-scope) *::before,
-:is(.sage-redesign-scope, .neo-pastel-scope) *::after {
+:is(.lg-glass-scope, .neo-pastel-scope) *,
+:is(.lg-glass-scope, .neo-pastel-scope) *::before,
+:is(.lg-glass-scope, .neo-pastel-scope) *::after {
   box-sizing: border-box;
   font-family: inherit;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) code,
-:is(.sage-redesign-scope, .neo-pastel-scope) pre,
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-mono {
+:is(.lg-glass-scope, .neo-pastel-scope) code,
+:is(.lg-glass-scope, .neo-pastel-scope) pre,
+:is(.lg-glass-scope, .neo-pastel-scope) .np-mono {
   font-family: 'JetBrains Mono', monospace;
   font-variant-numeric: tabular-nums;
 }
 
+/* Scroll margin for fixed <lg-navbar> */
+#top, #features, #about, #support, #faq, #screenshots {
+  scroll-margin-top: 96px;
+}
+
 /* ─── Sections & Containers ───────────────────────────────────────────── */
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-section {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-section {
   position: relative;
   width: 100%;
-  background-color: var(--cool-canvas);
+  background: transparent;
   padding: 76px 24px;
   overflow-x: clip;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-section--alt {
-  background-color: var(--cool-canvas-alt);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-section--alt {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(224, 242, 254, 0.25) 50%, rgba(237, 233, 254, 0.22) 100%);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-section--first {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-section--first {
   padding-top: 88px;
+  background: linear-gradient(180deg, #fffdf9 0%, #F4F7FC 18%);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-container {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-container {
   position: relative;
   z-index: 2;
   max-width: 1200px;
@@ -82,59 +91,59 @@
   padding: 4px;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-container--narrow {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-container--narrow {
   max-width: 920px;
 }
 
-/* ─── Ambient Cool Light Orbs & Architectural Dot Grid ────────────────── */
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-ambient-wrap {
+/* ─── Ambient Serene Orbs & Subtle Grid ───────────────────────────────── */
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-ambient-wrap {
   position: relative;
   overflow: hidden;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-orb {
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(64px);
+  filter: blur(72px);
   pointer-events: none;
   z-index: 0;
   will-change: transform;
-  opacity: 0.55;
+  opacity: 0.7;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-orb--sky {
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(224, 242, 254, 0) 70%);
-  animation: coolOrbFloatA 16s ease-in-out infinite alternate;
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-orb--sky {
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.45) 0%, rgba(224, 242, 254, 0) 70%);
+  animation: lgOrbFloatA 16s ease-in-out infinite alternate;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-orb--indigo {
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(238, 242, 255, 0) 70%);
-  animation: coolOrbFloatB 20s ease-in-out infinite alternate;
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-orb--indigo {
+  background: radial-gradient(circle, rgba(165, 180, 252, 0.4) 0%, rgba(238, 242, 255, 0) 70%);
+  animation: lgOrbFloatB 20s ease-in-out infinite alternate;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-orb--mint {
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.18) 0%, rgba(236, 253, 245, 0) 70%);
-  animation: coolOrbFloatA 18s ease-in-out infinite alternate-reverse;
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-orb--mint {
+  background: radial-gradient(circle, rgba(216, 180, 254, 0.36) 0%, rgba(245, 243, 255, 0) 70%);
+  animation: lgOrbFloatA 18s ease-in-out infinite alternate-reverse;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-dot-grid {
-  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
-  background-size: 20px 20px;
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-dot-grid {
+  background-image: radial-gradient(rgba(30, 58, 138, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
-@keyframes coolOrbFloatA {
+@keyframes lgOrbFloatA {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(28px, -22px, 0) scale(1.06); }
+  100% { transform: translate3d(26px, -20px, 0) scale(1.06); }
 }
 
-@keyframes coolOrbFloatB {
+@keyframes lgOrbFloatB {
   0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-24px, 26px, 0) scale(1.08); }
+  100% { transform: translate3d(-22px, 24px, 0) scale(1.08); }
 }
 
-/* ─── Typography & Shimmer Focal Highlights ───────────────────────────── */
-:is(.sage-redesign-scope, .neo-pastel-scope) .sage-eyebrow,
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-eyebrow {
+/* ─── Typography & Gradient Focal Words ───────────────────────────────── */
+:is(.lg-glass-scope, .neo-pastel-scope) .sage-eyebrow,
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -142,230 +151,233 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--cool-indigo);
+  color: #4F46E5;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .sage-eyebrow::after,
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-eyebrow::after {
+:is(.lg-glass-scope, .neo-pastel-scope) .sage-eyebrow::after,
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-eyebrow::after {
   content: "";
   display: inline-block;
   width: 36px;
   height: 1.5px;
-  background: linear-gradient(90deg, rgba(99, 102, 241, 0.6), rgba(56, 189, 248, 0.15));
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.65), rgba(59, 130, 246, 0.15));
   border-radius: 9999px;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-title {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-title {
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
   font-size: clamp(2rem, 4.1vw, 3.05rem);
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.025em;
-  color: var(--cool-ink);
+  color: var(--lg-ink);
   margin: 0;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-gradient-text {
-  background: linear-gradient(120deg, #0284C7 0%, #4F46E5 50%, #0EA5E9 100%);
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-gradient-text {
+  background: linear-gradient(120deg, #2563EB 0%, #6366F1 50%, #7C3AED 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: coolGradientShift 8s ease-in-out infinite;
+  animation: lgGradientShift 8s ease-in-out infinite;
 }
 
-@keyframes coolGradientShift {
+@keyframes lgGradientShift {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-subtitle {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-subtitle {
   font-size: clamp(1rem, 1.7vw, 1.12rem);
   font-weight: 400;
   line-height: 1.65;
-  color: var(--cool-body);
+  color: var(--lg-body);
   margin: 0;
   max-width: 640px;
 }
 
-/* ─── Cool Link Underline Sweep ───────────────────────────────────────── */
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-link {
+/* ─── Link Underline Sweep ────────────────────────────────────────────── */
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-link {
   position: relative;
-  color: var(--cool-indigo);
+  color: #4F46E5;
   font-weight: 600;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-link::after {
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-link::after {
   content: "";
   position: absolute;
   left: 0;
   bottom: -2px;
   width: 100%;
   height: 1.5px;
-  background: linear-gradient(90deg, var(--cool-sky), var(--cool-indigo));
+  background: linear-gradient(90deg, #3B82F6, #6366F1);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.26s var(--ease-spring);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-link:hover {
-  color: var(--cool-sky);
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-link:hover {
+  color: #2563EB;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-link:hover::after {
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-link:hover::after {
   transform: scaleX(1);
   transform-origin: left;
 }
 
-/* ─── Pill Badges ─────────────────────────────────────────────────────── */
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill {
+/* ─── Frosted Glass Pill Badges ───────────────────────────────────────── */
+:is(.lg-glass-scope, .neo-pastel-scope) .np-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 6px 14px;
-  border: var(--cool-border);
+  border: var(--lg-border);
   border-radius: 9999px;
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--cool-ink);
-  background-color: var(--cool-surface-glass);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  color: var(--lg-ink);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 12px -4px rgba(30, 58, 138, 0.08);
   line-height: 1.2;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--yellow,
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--lavender {
-  background-color: var(--cool-indigo-bg);
-  border-color: rgba(99, 102, 241, 0.22);
-  color: #3730A3;
+:is(.lg-glass-scope, .neo-pastel-scope) .np-pill--yellow,
+:is(.lg-glass-scope, .neo-pastel-scope) .np-pill--lavender {
+  background: rgba(237, 233, 254, 0.72);
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #4C1D95;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--mint {
-  background-color: var(--cool-mint-bg);
-  border-color: rgba(16, 185, 129, 0.25);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-pill--mint {
+  background: rgba(209, 250, 229, 0.68);
+  border-color: rgba(255, 255, 255, 0.85);
   color: #065F46;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--sky {
-  background-color: var(--cool-sky-bg);
-  border-color: rgba(56, 189, 248, 0.3);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-pill--sky {
+  background: rgba(224, 242, 254, 0.75);
+  border-color: rgba(255, 255, 255, 0.85);
   color: #075985;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--peach,
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--blush {
-  background-color: var(--cool-lavender-bg);
-  border-color: rgba(139, 92, 246, 0.22);
-  color: #5B21B6;
+:is(.lg-glass-scope, .neo-pastel-scope) .np-pill--peach,
+:is(.lg-glass-scope, .neo-pastel-scope) .np-pill--blush {
+  background: rgba(238, 242, 255, 0.75);
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #3730A3;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--white {
-  background-color: var(--cool-surface);
-  border-color: rgba(15, 23, 42, 0.1);
-  color: var(--cool-ink);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-pill--white {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(255, 255, 255, 0.9);
+  color: var(--lg-ink);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-pill--dark {
-  background-color: var(--cool-ink);
-  border-color: var(--cool-ink);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-pill--dark {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgba(255, 255, 255, 0.24);
   color: #F8FAFC;
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.28);
 }
 
-/* ─── Elevated Cool Light Cards ───────────────────────────────────────── */
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card {
-  background-color: var(--cool-surface);
-  border: var(--cool-border);
-  border-radius: 22px;
-  box-shadow: var(--cool-shadow-card);
-  transition: transform 0.28s var(--ease-spring),
-    box-shadow 0.28s var(--ease-spring),
+/* ─── Frosted Glass Panel Cards ───────────────────────────────────────── */
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card {
+  background: var(--lg-glass-primary);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: var(--lg-border);
+  border-radius: 26px;
+  box-shadow: var(--lg-shadow-glass);
+  transition: transform 0.3s var(--ease-spring),
+    box-shadow 0.3s var(--ease-spring),
     border-color 0.24s ease,
     background-color 0.24s ease;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--major {
-  background-color: var(--cool-surface);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 28px;
-  box-shadow: var(--cool-shadow-card);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card--major {
+  background: var(--lg-glass-elevated);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 32px;
+  box-shadow: var(--lg-shadow-glass);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--glass {
-  background-color: var(--cool-surface-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card--glass {
+  background: var(--lg-glass-elevated);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--interactive:hover {
-  transform: translate3d(0, -4px, 0);
-  box-shadow: var(--cool-shadow-hover);
-  border-color: var(--cool-border-hover);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card--interactive:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: var(--lg-shadow-hover);
+  border-color: var(--lg-border-hover);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--interactive:active {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card--interactive:active {
   transform: translate3d(0, -1px, 0);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--yellow,
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--cream-yellow {
-  background: linear-gradient(155deg, #FFFFFF 0%, #EEF2FF 100%);
-  border-color: rgba(99, 102, 241, 0.14);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card--yellow,
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card--cream-yellow {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.75) 0%, var(--lg-glass-ice) 100%);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--mint {
-  background: linear-gradient(155deg, #FFFFFF 0%, #ECFDF5 100%);
-  border-color: rgba(16, 185, 129, 0.16);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card--mint {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, var(--lg-glass-sky) 100%);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--sky {
-  background: linear-gradient(155deg, #FFFFFF 0%, #E0F2FE 100%);
-  border-color: rgba(56, 189, 248, 0.2);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card--sky {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, var(--lg-glass-ice) 100%);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--lavender,
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--peach,
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--blush {
-  background: linear-gradient(155deg, #FFFFFF 0%, #F5F3FF 100%);
-  border-color: rgba(139, 92, 246, 0.15);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card--lavender,
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card--peach,
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card--blush {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, var(--lg-glass-lavender) 100%);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--white {
-  background-color: var(--cool-surface);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card--white {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, var(--lg-glass-pearl) 100%);
 }
 
-/* ─── Icon Badges with Hover Micro-Motion ─────────────────────────────── */
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background-color: var(--cool-surface-mist);
-  border: 1px solid rgba(15, 23, 42, 0.08);
+/* ─── Frosted Glass Icon Chips ────────────────────────────────────────── */
+:is(.lg-glass-scope, .neo-pastel-scope) .np-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 6px 16px -6px rgba(59, 130, 246, 0.2);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--cool-indigo);
+  color: #4F46E5;
   flex-shrink: 0;
   transition: transform 0.28s var(--ease-spring),
     background-color 0.24s ease,
-    border-color 0.24s ease,
     box-shadow 0.24s ease;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-card--interactive:hover .np-icon-box,
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-bento-mini:hover .np-icon-box {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-card--interactive:hover .np-icon-box,
+:is(.lg-glass-scope, .neo-pastel-scope) .np-bento-mini:hover .np-icon-box {
   transform: scale(1.08) rotate(-3deg);
-  background-color: var(--cool-indigo-bg);
-  border-color: rgba(99, 102, 241, 0.28);
-  box-shadow: 0 6px 14px -4px rgba(99, 102, 241, 0.25);
+  background: rgba(238, 242, 255, 0.92);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 10px 22px -6px rgba(99, 102, 241, 0.3);
 }
 
-/* ─── Tactile Cool Light Pill Buttons ─────────────────────────────────── */
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn {
+/* ─── Liquid Glass Pill Buttons ───────────────────────────────────────── */
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn {
   position: relative;
   overflow: hidden;
   display: inline-flex;
@@ -374,13 +386,15 @@
   gap: 8px;
   min-height: 44px;
   padding: 11px 22px;
-  border: 1px solid var(--cool-indigo);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 9999px;
   font-size: 0.94rem;
   font-weight: 600;
   color: #FFFFFF;
-  background: linear-gradient(135deg, #4F46E5 0%, #3B82F6 100%);
-  box-shadow: 0 6px 18px -6px rgba(79, 70, 229, 0.45);
+  background: linear-gradient(135deg, #3B82F6 0%, #6366F1 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 8px 20px -6px rgba(59, 130, 246, 0.42);
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.22s var(--ease-spring),
@@ -390,108 +404,115 @@
     color 0.2s ease;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn::before {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn::before {
   content: "";
   position: absolute;
   top: 0;
   left: -120%;
   width: 75%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
   transform: skewX(-20deg);
   transition: left 0.55s var(--ease-spring);
   pointer-events: none;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn:hover {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn:hover {
   transform: translate3d(0, -2px, 0) scale(1.02);
-  box-shadow: 0 12px 24px -8px rgba(79, 70, 229, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 14px 28px -8px rgba(79, 70, 229, 0.5);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn:hover::before {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn:hover::before {
   left: 140%;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn:active {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn:active {
   transform: translate3d(0, 0, 0) scale(0.97);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn:focus-visible,
-:is(.sage-redesign-scope, .neo-pastel-scope) button:focus-visible,
-:is(.sage-redesign-scope, .neo-pastel-scope) a:focus-visible,
-:is(.sage-redesign-scope, .neo-pastel-scope) input:focus-visible {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn:focus-visible,
+:is(.lg-glass-scope, .neo-pastel-scope) button:focus-visible,
+:is(.lg-glass-scope, .neo-pastel-scope) a:focus-visible,
+:is(.lg-glass-scope, .neo-pastel-scope) input:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn .btn-icon-slide {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn .btn-icon-slide {
   transition: transform 0.22s var(--ease-spring);
 }
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn:hover .btn-icon-slide {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn:hover .btn-icon-slide {
   transform: translateX(3px);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn .btn-icon-bounce {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn .btn-icon-bounce {
   transition: transform 0.22s var(--ease-spring);
 }
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn:hover .btn-icon-bounce {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn:hover .btn-icon-bounce {
   transform: translateY(2px);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--white {
-  background: var(--cool-surface);
-  border-color: rgba(15, 23, 42, 0.12);
-  color: var(--cool-ink);
-  box-shadow: var(--cool-shadow-sm);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn--white {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.88);
+  color: var(--lg-ink);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 6px 18px -6px rgba(30, 58, 138, 0.12);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--white:hover {
-  background: var(--cool-surface-mist);
-  border-color: var(--cool-border-hover);
-  color: var(--cool-ink);
-  box-shadow: var(--cool-shadow-card);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn--white:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: #FFFFFF;
+  color: var(--lg-ink);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 12px 24px -8px rgba(59, 130, 246, 0.18);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--mint {
-  background: var(--cool-mint-bg);
-  border-color: rgba(16, 185, 129, 0.28);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn--mint {
+  background: rgba(209, 250, 229, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.85);
   color: #065F46;
-  box-shadow: var(--cool-shadow-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px -6px rgba(16, 185, 129, 0.2);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--mint:hover {
-  background: #D1FAE5;
-  border-color: rgba(16, 185, 129, 0.45);
-  box-shadow: 0 10px 20px -8px rgba(16, 185, 129, 0.25);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn--mint:hover {
+  background: rgba(209, 250, 229, 0.88);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 12px 24px -8px rgba(16, 185, 129, 0.28);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--lavender {
-  background: var(--cool-lavender-bg);
-  border-color: rgba(139, 92, 246, 0.25);
-  color: #5B21B6;
-  box-shadow: var(--cool-shadow-sm);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn--lavender {
+  background: rgba(237, 233, 254, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #4C1D95;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px -6px rgba(124, 58, 237, 0.18);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--lavender:hover {
-  background: #EDE9FE;
-  border-color: rgba(139, 92, 246, 0.45);
-  box-shadow: 0 10px 20px -8px rgba(139, 92, 246, 0.25);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn--lavender:hover {
+  background: rgba(237, 233, 254, 0.92);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 12px 24px -8px rgba(124, 58, 237, 0.26);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--sky {
-  background: var(--cool-sky-bg);
-  border-color: rgba(56, 189, 248, 0.35);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn--sky {
+  background: rgba(224, 242, 254, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.88);
   color: #075985;
-  box-shadow: var(--cool-shadow-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 6px 18px -6px rgba(2, 132, 199, 0.2);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn--sky:hover {
-  background: #BAE6FD;
-  border-color: rgba(56, 189, 248, 0.55);
-  box-shadow: 0 10px 20px -8px rgba(56, 189, 248, 0.3);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn--sky:hover {
+  background: rgba(224, 242, 254, 0.95);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 12px 24px -8px rgba(2, 132, 199, 0.28);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-btn-icon {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-btn-icon {
   width: 44px;
   height: 44px;
   padding: 0;
@@ -499,7 +520,7 @@
 }
 
 /* ─── Scroll-Triggered 60 FPS Choreography ────────────────────────────── */
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-reveal {
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-reveal {
   opacity: 0;
   transform: translate3d(0, 22px, 0) scale(0.985);
   transition: opacity 0.65s var(--ease-spring), transform 0.65s var(--ease-spring);
@@ -507,46 +528,46 @@
   will-change: opacity, transform;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-reveal.is-revealed {
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-reveal.is-revealed {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* ─── Smooth Accordion Expansion (FAQ) ────────────────────────────────── */
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-accordion-body {
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-accordion-body {
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
   transition: grid-template-rows 0.32s var(--ease-spring), opacity 0.26s ease;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-accordion-body[data-open="true"] {
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-accordion-body[data-open="true"] {
   grid-template-rows: 1fr;
   opacity: 1;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-accordion-inner {
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-accordion-inner {
   overflow: hidden;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-accordion-icon {
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-accordion-icon {
   transition: transform 0.28s var(--ease-spring), background-color 0.24s ease, color 0.24s ease;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .cool-accordion-icon[data-open="true"] {
+:is(.lg-glass-scope, .neo-pastel-scope) .cool-accordion-icon[data-open="true"] {
   transform: rotate(45deg);
 }
 
 /* ─── Slim-Bezel Tilted Phone Mockup & rAF Marquee (Screenshot Showcase) ─ */
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-marquee-viewport {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-marquee-viewport {
   position: relative;
   width: 100%;
   overflow: hidden;
   padding: 48px 0 56px 0;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-marquee-fade-left,
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-marquee-fade-right {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-marquee-fade-left,
+:is(.lg-glass-scope, .neo-pastel-scope) .np-marquee-fade-right {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -555,17 +576,17 @@
   pointer-events: none;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-marquee-fade-left {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-marquee-fade-left {
   left: 0;
-  background: linear-gradient(to right, #F4F7FB 0%, rgba(244, 247, 251, 0) 100%);
+  background: linear-gradient(to right, #F4F7FC 0%, rgba(244, 247, 252, 0) 100%);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-marquee-fade-right {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-marquee-fade-right {
   right: 0;
-  background: linear-gradient(to left, #F4F7FB 0%, rgba(244, 247, 251, 0) 100%);
+  background: linear-gradient(to left, #F4F7FC 0%, rgba(244, 247, 252, 0) 100%);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-marquee-track {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-marquee-track {
   display: flex;
   align-items: center;
   gap: 28px;
@@ -573,30 +594,30 @@
   will-change: transform;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-phone-slim {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-phone-slim {
   position: relative;
   flex: 0 0 auto;
   width: 228px;
   background-color: #0F172A;
   padding: 6px;
   border-radius: 32px;
-  border: 1.5px solid rgba(148, 163, 184, 0.35);
-  box-shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.2), 0 4px 12px -4px rgba(59, 130, 246, 0.1);
-  transform: rotate(-3.5deg) scale(1);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 20px 40px -12px rgba(30, 58, 138, 0.22), 0 6px 16px -4px rgba(99, 102, 241, 0.14);
+  transform: rotate(-4deg) scale(1);
   transition: transform 0.34s var(--ease-spring), box-shadow 0.34s var(--ease-spring), border-color 0.28s ease;
   z-index: 1;
   cursor: pointer;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-phone-slim:hover,
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-phone-slim.is-hovered {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-phone-slim:hover,
+:is(.lg-glass-scope, .neo-pastel-scope) .np-phone-slim.is-hovered {
   transform: rotate(0deg) scale(1.08);
-  border-color: rgba(99, 102, 241, 0.55);
-  box-shadow: 0 28px 50px -14px rgba(59, 130, 246, 0.25), 0 12px 24px -8px rgba(15, 23, 42, 0.18);
+  border-color: rgba(147, 197, 253, 0.9);
+  box-shadow: 0 28px 56px -14px rgba(59, 130, 246, 0.32), 0 12px 24px -8px rgba(15, 23, 42, 0.18);
   z-index: 30;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-phone-slim-screen {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-phone-slim-screen {
   position: relative;
   width: 100%;
   aspect-ratio: 9 / 19.5;
@@ -605,7 +626,7 @@
   background-color: #0F172A;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-phone-punchhole {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-phone-punchhole {
   position: absolute;
   top: 10px;
   left: 50%;
@@ -620,7 +641,7 @@
 }
 
 /* ─── Responsive Grids ────────────────────────────────────────────────── */
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-intro-grid {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-intro-grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: 32px;
@@ -628,95 +649,97 @@
 }
 
 @media (min-width: 1024px) {
-  :is(.sage-redesign-scope, .neo-pastel-scope) .np-intro-grid {
+  :is(.lg-glass-scope, .neo-pastel-scope) .np-intro-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
-  :is(.sage-redesign-scope, .neo-pastel-scope) .np-intro-left {
+  :is(.lg-glass-scope, .neo-pastel-scope) .np-intro-left {
     grid-column: span 7 / span 7;
   }
-  :is(.sage-redesign-scope, .neo-pastel-scope) .np-intro-right {
+  :is(.lg-glass-scope, .neo-pastel-scope) .np-intro-right {
     grid-column: span 5 / span 5;
   }
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-bento-2x2 {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-bento-2x2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-bento-mini {
-  border: var(--cool-border);
-  border-radius: 20px;
-  background-color: var(--cool-surface);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-bento-mini {
+  border: var(--lg-border);
+  border-radius: 22px;
+  background: var(--lg-glass-primary);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
   padding: 18px;
-  box-shadow: var(--cool-shadow-sm);
+  box-shadow: var(--lg-shadow-glass);
   transition: transform 0.26s var(--ease-spring), border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-bento-mini:hover {
-  transform: translate3d(0, -3px, 0);
-  border-color: var(--cool-border-hover);
-  box-shadow: var(--cool-shadow-hover);
+:is(.lg-glass-scope, .neo-pastel-scope) .np-bento-mini:hover {
+  transform: translate3d(0, -4px, 0);
+  border-color: var(--lg-border-hover);
+  box-shadow: var(--lg-shadow-hover);
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-features-grid {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-features-grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: 20px;
 }
 
 @media (min-width: 640px) {
-  :is(.sage-redesign-scope, .neo-pastel-scope) .np-features-grid {
+  :is(.lg-glass-scope, .neo-pastel-scope) .np-features-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
-  :is(.sage-redesign-scope, .neo-pastel-scope) .np-features-grid {
+  :is(.lg-glass-scope, .neo-pastel-scope) .np-features-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-:is(.sage-redesign-scope, .neo-pastel-scope) .np-support-grid {
+:is(.lg-glass-scope, .neo-pastel-scope) .np-support-grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: 24px;
 }
 
 @media (min-width: 960px) {
-  :is(.sage-redesign-scope, .neo-pastel-scope) .np-support-grid {
+  :is(.lg-glass-scope, .neo-pastel-scope) .np-support-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 /* ─── Responsive Adjustments ──────────────────────────────────────────── */
 @media (max-width: 768px) {
-  :is(.sage-redesign-scope, .neo-pastel-scope) .np-section {
+  :is(.lg-glass-scope, .neo-pastel-scope) .np-section {
     padding: 56px 16px;
   }
-  :is(.sage-redesign-scope, .neo-pastel-scope) .np-section--first {
+  :is(.lg-glass-scope, .neo-pastel-scope) .np-section--first {
     padding-top: 64px;
   }
-  :is(.sage-redesign-scope, .neo-pastel-scope) .np-phone-frame {
+  :is(.lg-glass-scope, .neo-pastel-scope) .np-phone-frame {
     width: 215px;
   }
 }
 
 /* ─── Reduced Motion Accessibility ────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  :is(.sage-redesign-scope, .neo-pastel-scope) .cool-orb,
-  :is(.sage-redesign-scope, .neo-pastel-scope) .cool-gradient-text {
+  :is(.lg-glass-scope, .neo-pastel-scope) .cool-orb,
+  :is(.lg-glass-scope, .neo-pastel-scope) .cool-gradient-text {
     animation: none !important;
   }
-  :is(.sage-redesign-scope, .neo-pastel-scope) .cool-reveal {
+  :is(.lg-glass-scope, .neo-pastel-scope) .cool-reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
-  :is(.sage-redesign-scope, .neo-pastel-scope) *,
-  :is(.sage-redesign-scope, .neo-pastel-scope) *::before,
-  :is(.sage-redesign-scope, .neo-pastel-scope) *::after {
+  :is(.lg-glass-scope, .neo-pastel-scope) *,
+  :is(.lg-glass-scope, .neo-pastel-scope) *::before,
+  :is(.lg-glass-scope, .neo-pastel-scope) *::after {
     transition-duration: 0.01ms !important;
   }
 }

@@ -5,11 +5,14 @@ import Link from "next/link";
 export function GlobalFooter() {
   return (
     <footer
-      className="sage-redesign-scope neo-pastel-scope"
+      className="lg-glass-scope neo-pastel-scope"
       role="contentinfo"
       style={{
-        backgroundColor: "#FFFFFF",
-        borderTop: "1px solid rgba(15, 23, 42, 0.08)",
+        background: "rgba(255, 255, 255, 0.68)",
+        backdropFilter: "blur(22px) saturate(180%)",
+        WebkitBackdropFilter: "blur(22px) saturate(180%)",
+        borderTop: "1px solid rgba(255, 255, 255, 0.85)",
+        boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.9)",
         padding: "28px 24px",
         width: "100%",
       }}
@@ -53,14 +56,6 @@ export function GlobalFooter() {
             Blog
           </Link>
           <Link
-            href="/virustotal"
-            prefetch={true}
-            className="np-btn np-btn--white"
-            style={{ padding: "8px 16px", fontSize: "0.86rem" }}
-          >
-            VirusTotal
-          </Link>
-          <Link
             href="/privacy"
             prefetch={true}
             className="np-btn np-btn--white"
@@ -75,6 +70,14 @@ export function GlobalFooter() {
             style={{ padding: "8px 16px", fontSize: "0.86rem" }}
           >
             Terms &amp; Conditions
+          </Link>
+          <Link
+            href="/virustotal"
+            prefetch={true}
+            className="np-btn np-btn--sky"
+            style={{ padding: "8px 16px", fontSize: "0.86rem" }}
+          >
+            VirusTotal
           </Link>
         </nav>
       </div>

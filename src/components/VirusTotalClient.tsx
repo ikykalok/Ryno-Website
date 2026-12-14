@@ -60,8 +60,8 @@ export function VirusTotalClient() {
   return (
     <>
       <SiteNav />
-      <main
-        className="neo-pastel-scope cool-ambient-wrap"
+      <div
+        className="lg-glass-scope neo-pastel-scope cool-ambient-wrap"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -305,7 +305,7 @@ export function VirusTotalClient() {
             </div>
           </CoolReveal>
         </div>
-      </main>
+      </div>
     </>
   );
 }

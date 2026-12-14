@@ -154,8 +154,8 @@ export default async function BlogPostPage({
   return (
     <>
       <SiteNav />
-      <main
-        className="neo-pastel-scope cool-ambient-wrap"
+      <div
+        className="lg-glass-scope neo-pastel-scope cool-ambient-wrap"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -377,7 +377,7 @@ export default async function BlogPostPage({
             </section>
           )}
         </div>
-      </main>
+      </div>
     </>
   );
 }
