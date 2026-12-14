@@ -5,14 +5,14 @@ import Link from "next/link";
 export function GlobalFooter() {
   return (
     <footer
-      className="lg-glass-scope neo-pastel-scope"
+      className="liquid-glass-scope"
       role="contentinfo"
       style={{
-        background: "rgba(255, 255, 255, 0.68)",
-        backdropFilter: "blur(22px) saturate(180%)",
-        WebkitBackdropFilter: "blur(22px) saturate(180%)",
+        background: "linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(240, 248, 255, 0.78) 100%)",
+        backdropFilter: "blur(20px) saturate(165%)",
+        WebkitBackdropFilter: "blur(20px) saturate(165%)",
         borderTop: "1px solid rgba(255, 255, 255, 0.85)",
-        boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+        boxShadow: "inset 0 1px 0 rgba(147, 197, 253, 0.3)",
         padding: "28px 24px",
         width: "100%",
       }}
@@ -28,11 +28,12 @@ export function GlobalFooter() {
         }}
       >
         <p
+          suppressHydrationWarning
           style={{
             margin: 0,
             fontSize: "0.9rem",
             fontWeight: 600,
-            color: "#0F172A",
+            color: "#1E293B",
           }}
         >
           © {new Date().getFullYear()} Ryno Music. All rights reserved.
@@ -56,6 +57,14 @@ export function GlobalFooter() {
             Blog
           </Link>
           <Link
+            href="/virustotal"
+            prefetch={true}
+            className="np-btn np-btn--white"
+            style={{ padding: "8px 16px", fontSize: "0.86rem" }}
+          >
+            VirusTotal
+          </Link>
+          <Link
             href="/privacy"
             prefetch={true}
             className="np-btn np-btn--white"
@@ -70,14 +79,6 @@ export function GlobalFooter() {
             style={{ padding: "8px 16px", fontSize: "0.86rem" }}
           >
             Terms &amp; Conditions
-          </Link>
-          <Link
-            href="/virustotal"
-            prefetch={true}
-            className="np-btn np-btn--sky"
-            style={{ padding: "8px 16px", fontSize: "0.86rem" }}
-          >
-            VirusTotal
           </Link>
         </nav>
       </div>

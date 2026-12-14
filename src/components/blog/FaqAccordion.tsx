@@ -19,10 +19,10 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
           return (
             <div
               key={idx}
-              className={`np-card ${isOpen ? "np-card--yellow" : "np-card--white"}`}
+              className={`np-card ${isOpen ? "np-card--sky" : "np-card--white"}`}
               style={{
                 overflow: "hidden",
-                borderColor: isOpen ? "rgba(99, 102, 241, 0.35)" : undefined,
+                outlineColor: isOpen ? "rgba(59, 130, 246, 0.42)" : undefined,
               }}
             >
               <button
@@ -54,9 +54,10 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
                     width: "30px",
                     height: "30px",
                     borderRadius: "9999px",
-                    border: "1px solid rgba(15, 23, 42, 0.12)",
-                    backgroundColor: isOpen ? "#4F46E5" : "#F8FAFC",
-                    color: isOpen ? "#FFFFFF" : "#0F172A",
+                    border: "1px solid rgba(255, 255, 255, 0.85)",
+                    backgroundColor: isOpen ? "#2563EB" : "rgba(255, 255, 255, 0.85)",
+                    color: isOpen ? "#FFFFFF" : "#1E293B",
+                    boxShadow: "0 2px 8px rgba(37, 99, 235, 0.12)",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",

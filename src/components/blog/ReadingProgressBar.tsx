@@ -55,7 +55,7 @@ export function ReadingProgressBar() {
           height: "100%",
           transformOrigin: "left",
           transform: `scaleX(${progress})`,
-          background: "linear-gradient(90deg, #38BDF8 0%, #4F46E5 60%, #8B5CF6 100%)",
+          background: "linear-gradient(90deg, #38BDF8 0%, #3B82F6 55%, #2563EB 100%)",
           transition: "transform 80ms linear",
         }}
       />

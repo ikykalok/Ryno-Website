@@ -1,5 +1,5 @@
-import { LgNavbar } from "@/components/LgNavbar";
+import React from "react";
 
 export function SiteNav() {
-  return <LgNavbar />;
+  return React.createElement("site-nav");
 }

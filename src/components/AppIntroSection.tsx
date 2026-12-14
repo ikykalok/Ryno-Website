@@ -56,10 +56,11 @@ export function AppIntroSection() {
                       width: "68px",
                       height: "68px",
                       borderRadius: "18px",
-                      border: "1px solid rgba(15, 23, 42, 0.1)",
+                      border: "1px solid rgba(255, 255, 255, 0.9)",
+                      outline: "1px solid rgba(147, 197, 253, 0.38)",
                       overflow: "hidden",
-                      backgroundColor: "#FFFFFF",
-                      boxShadow: "0 8px 20px -6px rgba(15, 23, 42, 0.12)",
+                      backgroundColor: "rgba(255, 255, 255, 0.85)",
+                      boxShadow: "0 10px 24px -6px rgba(37, 99, 235, 0.16)",
                       flexShrink: 0,
                     }}
                   >
@@ -72,10 +73,10 @@ export function AppIntroSection() {
                     />
                   </div>
                   <div>
-                    <span className="cool-eyebrow" style={{ marginBottom: "6px" }}>
+                    <span className="np-pill np-pill--sky" style={{ marginBottom: "6px" }}>
                       Open-Source Android Client
                     </span>
-                    <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#0F172A", marginTop: "4px" }}>
+                    <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#1E293B", marginTop: "4px" }}>
                       Ryno Music · Zero Ads · Offline Ready
                     </div>
                   </div>

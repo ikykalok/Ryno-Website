@@ -77,20 +77,22 @@ export function BlogIndexClient({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "36px" }}>
       {/* Search & Category Filter Bar */}
-      <div className="np-card np-card--white" style={{ padding: "22px" }}>
+      <div className="np-card np-card--glass" style={{ padding: "22px" }}>
         <div
           style={{
             display: "flex",
             alignItems: "center",
             gap: "12px",
-            border: "1px solid rgba(120, 149, 117, 0.5)",
+            border: "1px solid rgba(255, 255, 255, 0.92)",
+            outline: "1px solid rgba(147, 197, 253, 0.42)",
             borderRadius: "9999px",
             padding: "10px 18px",
-            backgroundColor: "#F7F8EE",
+            background: "rgba(255, 255, 255, 0.84)",
+            boxShadow: "0 4px 14px -4px rgba(37, 99, 235, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.9)",
             marginBottom: "18px",
           }}
         >
-          <Search size={18} strokeWidth={2.2} style={{ flexShrink: 0, color: "#789575" }} />
+          <Search size={18} strokeWidth={2.2} style={{ flexShrink: 0, color: "#2563EB" }} />
           <input
             type="search"
             value={query}
@@ -104,7 +106,7 @@ export function BlogIndexClient({
               background: "transparent",
               fontSize: "0.96rem",
               fontWeight: 500,
-              color: "#1F291E",
+              color: "#0F172A",
             }}
           />
         </div>

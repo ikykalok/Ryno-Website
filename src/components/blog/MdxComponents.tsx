@@ -82,9 +82,9 @@ export const mdxComponents = {
       style={{
         margin: "24px 0",
         padding: "18px 22px",
-        backgroundColor: "#EEF2FF",
-        border: "1px solid rgba(99, 102, 241, 0.22)",
-        borderLeft: "3px solid #4F46E5",
+        backgroundColor: "rgba(240, 249, 255, 0.85)",
+        border: "1px solid rgba(147, 197, 253, 0.45)",
+        borderLeft: "3px solid #2563EB",
         borderRadius: "14px",
         color: "#0F172A",
         fontWeight: 500,
@@ -113,9 +113,9 @@ export const mdxComponents = {
       style={{
         textAlign: "left",
         padding: "12px 14px",
-        backgroundColor: "#EEF2FF",
-        borderBottom: "1px solid rgba(15, 23, 42, 0.1)",
-        borderRight: "1px solid rgba(15, 23, 42, 0.06)",
+        backgroundColor: "rgba(239, 246, 255, 0.9)",
+        borderBottom: "1px solid rgba(147, 197, 253, 0.35)",
+        borderRight: "1px solid rgba(147, 197, 253, 0.2)",
         fontWeight: 700,
         color: "#0F172A",
       }}
@@ -141,7 +141,7 @@ export const mdxComponents = {
           {...rest}
           className="cool-link"
           style={{
-            color: "#4F46E5",
+            color: "#2563EB",
             fontWeight: 600,
           }}
         >

@@ -113,8 +113,8 @@ export default function PrivacyPolicyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(privacyJsonLd) }}
       />
       <SiteNav />
-      <div
-        className="lg-glass-scope neo-pastel-scope cool-ambient-wrap"
+      <main
+        className="liquid-glass-scope cool-ambient-wrap"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -218,7 +218,7 @@ export default function PrivacyPolicyPage() {
             ))}
           </div>
         </div>
-      </div>
+      </main>
     </>
   );
 }

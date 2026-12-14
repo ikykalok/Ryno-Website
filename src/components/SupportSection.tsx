@@ -141,7 +141,7 @@ export function SupportSection({ className = "" }: { className?: string }) {
               }}
             >
               <div>
-                <span className="np-pill np-pill--sky" style={{ marginBottom: "14px" }}>
+                <span className="np-pill np-pill--mint" style={{ marginBottom: "14px" }}>
                   <Heart size={14} strokeWidth={2.2} />
                   Ready To Listen?
                 </span>

@@ -113,10 +113,10 @@ export default async function Home() {
         <StorySection />
       </div>
 
-      {/* STAGE 2: LIQUID GLASS GLASSMORPHISM HOMEPAGE STREAM */}
-      {/* Immediately follows DVD section in normal document flow, strictly scoped inside .lg-glass-scope */}
+      {/* STAGE 2: LIQUID GLASS / FROSTED GLASSMORPHISM HOMEPAGE STREAM */}
+      {/* Immediately follows DVD section in normal document flow, strictly scoped inside .liquid-glass-scope */}
       <div
-        className="homepage-content-stream lg-glass-scope neo-pastel-scope"
+        className="homepage-content-stream liquid-glass-scope"
         style={{
           position: "relative",
           zIndex: 20,
