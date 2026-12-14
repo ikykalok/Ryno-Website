@@ -19,10 +19,9 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
           return (
             <div
               key={idx}
-              className={`np-card ${isOpen ? "np-card--mint" : "np-card--white"}`}
+              className={`np-card ${isOpen ? "np-card--cream-yellow" : "np-card--white"}`}
               style={{
                 overflow: "hidden",
-                borderColor: isOpen ? "#789575" : undefined,
               }}
             >
               <button
@@ -40,21 +39,22 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
                   border: "none",
                   cursor: "pointer",
                   textAlign: "left",
-                  color: "#1F291E",
+                  color: "#111111",
                 }}
               >
-                <span style={{ fontSize: "1rem", fontWeight: 600, lineHeight: 1.4 }}>
+                <span style={{ fontSize: "1rem", fontWeight: 700, lineHeight: 1.4 }}>
                   {faq.question}
                 </span>
                 <span
                   aria-hidden="true"
                   style={{
-                    width: "30px",
-                    height: "30px",
+                    width: "32px",
+                    height: "32px",
                     borderRadius: "9999px",
-                    border: "1px solid rgba(120, 149, 117, 0.55)",
-                    backgroundColor: isOpen ? "#789575" : "#F7F8EE",
-                    color: isOpen ? "#F7F8EE" : "#1F291E",
+                    border: "2px solid #111111",
+                    backgroundColor: isOpen ? "#FFE14D" : "#FFFFFF",
+                    color: "#111111",
+                    boxShadow: "1.5px 2px 0px #111111",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",

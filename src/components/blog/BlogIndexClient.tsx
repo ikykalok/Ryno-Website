@@ -75,37 +75,58 @@ export function BlogIndexClient({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "36px" }}>
-      {/* Search & Category Filter Bar */}
+      {/* Search & Category Filter Bar (Reference-inspired Pill Search + Circular Action) */}
       <div className="np-card np-card--white" style={{ padding: "22px" }}>
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "12px",
-            border: "1px solid rgba(120, 149, 117, 0.5)",
-            borderRadius: "9999px",
-            padding: "10px 18px",
-            backgroundColor: "#F7F8EE",
+            gap: "10px",
             marginBottom: "18px",
           }}
         >
-          <Search size={18} strokeWidth={2.2} style={{ flexShrink: 0, color: "#789575" }} />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => handleSearchChange(e.target.value)}
-            placeholder={`Search ${posts.length} guides, codecs, Android fixes, APK safety...`}
-            aria-label="Search blog posts"
+          <div
             style={{
-              width: "100%",
-              border: "none",
-              outline: "none",
-              background: "transparent",
-              fontSize: "0.96rem",
-              fontWeight: 500,
-              color: "#1F291E",
+              flex: 1,
+              display: "flex",
+              alignItems: "center",
+              gap: "12px",
+              border: "2px solid #111111",
+              borderRadius: "9999px",
+              padding: "10px 18px",
+              backgroundColor: "#FCFBF7",
+              boxShadow: "2px 3px 0px #111111",
             }}
-          />
+          >
+            <Search size={18} strokeWidth={2.4} style={{ flexShrink: 0, color: "#111111" }} />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              placeholder={`Search ${posts.length} guides, codecs, Android fixes...`}
+              aria-label="Search blog posts"
+              style={{
+                width: "100%",
+                border: "none",
+                outline: "none",
+                background: "transparent",
+                fontSize: "0.96rem",
+                fontWeight: 600,
+                color: "#111111",
+              }}
+            />
+          </div>
+          {query.trim() && (
+            <button
+              type="button"
+              onClick={() => handleSearchChange("")}
+              aria-label="Clear search"
+              className="np-btn np-btn-icon"
+              style={{ flexShrink: 0 }}
+            >
+              ×
+            </button>
+          )}
         </div>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -254,12 +275,12 @@ export function BlogIndexClient({
                 </p>
               </div>
 
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "10px", borderTop: "1px solid rgba(120,149,117,0.28)", fontSize: "0.78rem", fontWeight: 600, color: "#4A5848" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "12px", borderTop: "2px solid #111111", fontSize: "0.78rem", fontWeight: 700, color: "#3A3A40" }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                  <Calendar size={13} strokeWidth={2.2} />
+                  <Calendar size={13} strokeWidth={2.3} />
                   {post.date}
                 </span>
-                <span style={{ color: "#627E5F", display: "inline-flex", alignItems: "center", gap: "4px", fontWeight: 700 }}>
+                <span style={{ color: "#111111", display: "inline-flex", alignItems: "center", gap: "4px", fontWeight: 800 }}>
                   Read <ArrowRight size={13} strokeWidth={2.5} />
                 </span>
               </div>

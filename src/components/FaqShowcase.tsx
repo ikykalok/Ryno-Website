@@ -73,14 +73,15 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
                       width: "34px",
                       height: "34px",
                       borderRadius: "9999px",
-                      border: "1px solid rgba(120, 149, 117, 0.55)",
-                      backgroundColor: isOpen ? "#789575" : "#F7F8EE",
-                      color: isOpen ? "#F7F8EE" : "#1F291E",
+                      border: "2px solid #111111",
+                      backgroundColor: isOpen ? "#FFE14D" : "#FFFFFF",
+                      color: "#111111",
+                      boxShadow: "1.5px 2px 0px #111111",
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
                       flexShrink: 0,
-                      transition: "background-color 0.2s ease, color 0.2s ease",
+                      transition: "background-color 0.2s ease, transform 0.16s ease",
                     }}
                   >
                     {isOpen ? (

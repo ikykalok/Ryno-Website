@@ -120,7 +120,7 @@ export function VirusTotalClient() {
                 href="https://www.virustotal.com/gui/home/upload"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="np-btn np-btn--mint"
+                className="np-btn np-btn--white"
                 style={{ padding: "12px 22px" }}
               >
                 <ExternalLink size={16} strokeWidth={2.2} />

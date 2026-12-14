@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
+import { Manrope, Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 
 const manrope = Manrope({
@@ -8,11 +8,27 @@ const manrope = Manrope({
   display: "swap",
   variable: "--font-ui-sans",
 });
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+  variable: "--font-neo-display",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-neo-body",
+});
+
 import "./globals.css";
 import "@/styles/site.css";
 import "@/styles/sections.css";
 import "@/styles/dvd-section.css";
 import "@/styles/liquid-glass.css";
+import "@/styles/neo-brutalism.css";
 import { TrailerLightbox } from "@/components/TrailerLightbox";
 import { RuntimeLoader } from "@/components/RuntimeLoader";
 import { CustomScrollbar } from "@/components/CustomScrollbar";
@@ -62,7 +78,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`w-mod-js ${manrope.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`w-mod-js ${manrope.variable} ${outfit.variable} ${plusJakartaSans.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
         <link rel="icon" type="image/png" sizes="48x48" href="/assets/app-icon.png" />
