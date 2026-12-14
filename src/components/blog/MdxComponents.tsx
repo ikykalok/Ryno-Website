@@ -82,13 +82,12 @@ export const mdxComponents = {
       style={{
         margin: "24px 0",
         padding: "18px 22px",
-        backgroundColor: "#FFF3E6",
-        border: "2px solid #111111",
-        borderLeft: "6px solid #FFE14D",
+        backgroundColor: "#F8FAFC",
+        border: "1px solid #E2E8F0",
+        borderLeft: "3px solid #60A5FA",
         borderRadius: "16px",
-        boxShadow: "2px 3px 0px #111111",
-        color: "#111111",
-        fontWeight: 600,
+        color: "#1E293B",
+        fontWeight: 500,
       }}
     />
   ),
@@ -100,7 +99,7 @@ export const mdxComponents = {
           width: "100%",
           borderCollapse: "collapse",
           backgroundColor: "#FFFFFF",
-          border: "2px solid #111111",
+          border: "1px solid #E7E5E0",
           borderRadius: "16px",
           overflow: "hidden",
           fontSize: "0.92rem",
@@ -114,11 +113,11 @@ export const mdxComponents = {
       style={{
         textAlign: "left",
         padding: "12px 14px",
-        backgroundColor: "#FFE14D",
-        borderBottom: "2px solid #111111",
-        borderRight: "1.5px solid #111111",
-        fontWeight: 800,
-        color: "#111111",
+        backgroundColor: "#EFF6FF",
+        borderBottom: "1px solid #E7E5E0",
+        borderRight: "1px solid #E7E5E0",
+        fontWeight: 700,
+        color: "#111827",
       }}
     />
   ),

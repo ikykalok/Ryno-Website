@@ -75,7 +75,7 @@ export function BlogIndexClient({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "36px" }}>
-      {/* Search & Category Filter Bar (Reference-inspired Pill Search + Circular Action) */}
+      {/* Search & Category Filter Bar */}
       <div className="np-card np-card--white" style={{ padding: "22px" }}>
         <div
           style={{
@@ -91,14 +91,13 @@ export function BlogIndexClient({
               display: "flex",
               alignItems: "center",
               gap: "12px",
-              border: "2px solid #111111",
+              border: "1px solid #D6D3CD",
               borderRadius: "9999px",
               padding: "10px 18px",
-              backgroundColor: "#FCFBF7",
-              boxShadow: "2px 3px 0px #111111",
+              backgroundColor: "#FAF9F5",
             }}
           >
-            <Search size={18} strokeWidth={2.4} style={{ flexShrink: 0, color: "#111111" }} />
+            <Search size={18} strokeWidth={2.2} style={{ flexShrink: 0, color: "#4B5563" }} />
             <input
               type="search"
               value={query}
@@ -111,8 +110,8 @@ export function BlogIndexClient({
                 outline: "none",
                 background: "transparent",
                 fontSize: "0.96rem",
-                fontWeight: 600,
-                color: "#111111",
+                fontWeight: 500,
+                color: "#111827",
               }}
             />
           </div>
@@ -121,7 +120,7 @@ export function BlogIndexClient({
               type="button"
               onClick={() => handleSearchChange("")}
               aria-label="Clear search"
-              className="np-btn np-btn-icon"
+              className="np-btn np-btn--white np-btn-icon"
               style={{ flexShrink: 0 }}
             >
               ×
@@ -275,13 +274,13 @@ export function BlogIndexClient({
                 </p>
               </div>
 
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "12px", borderTop: "2px solid #111111", fontSize: "0.78rem", fontWeight: 700, color: "#3A3A40" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "12px", borderTop: "1px solid #E7E5E0", fontSize: "0.78rem", fontWeight: 600, color: "#4B5563" }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                  <Calendar size={13} strokeWidth={2.3} />
+                  <Calendar size={13} strokeWidth={2.1} />
                   {post.date}
                 </span>
-                <span style={{ color: "#111111", display: "inline-flex", alignItems: "center", gap: "4px", fontWeight: 800 }}>
-                  Read <ArrowRight size={13} strokeWidth={2.5} />
+                <span style={{ color: "#111827", display: "inline-flex", alignItems: "center", gap: "4px", fontWeight: 700 }}>
+                  Read <ArrowRight size={13} strokeWidth={2.3} />
                 </span>
               </div>
             </Link>

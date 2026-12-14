@@ -113,10 +113,10 @@ export default async function Home() {
         <StorySection />
       </div>
 
-      {/* STAGE 2: PALE SAGE IVORY & MUTED FOREST SAGE HOMEPAGE STREAM */}
-      {/* Immediately follows DVD section in normal document flow, strictly scoped inside .sage-redesign-scope */}
+      {/* STAGE 2: ULTRA-LIGHT PASTEL HOMEPAGE STREAM */}
+      {/* Immediately follows DVD section in normal document flow, strictly scoped inside .neo-pastel-scope */}
       <div
-        className="homepage-content-stream sage-redesign-scope neo-pastel-scope"
+        className="homepage-content-stream neo-pastel-scope"
         style={{
           position: "relative",
           zIndex: 20,

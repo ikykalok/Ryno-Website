@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Plus, Minus, HelpCircle, ShieldCheck } from "lucide-react";
-
+import { Plus, Minus, ShieldCheck } from "lucide-react";
 import { HOMEPAGE_FAQS } from "@/data/faqs";
 
 export function FaqShowcase({ className = "" }: { className?: string }) {
@@ -12,30 +11,28 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
   return (
     <section
       id="faq"
-      className={`np-section np-section--alt ${className}`}
+      className={`np-section ${className}`}
       aria-label="Frequently Asked Questions"
     >
       <div className="np-container np-container--narrow">
-        {/* Heading */}
-        <div style={{ marginBottom: "36px" }}>
-          <span className="np-pill np-pill--lavender" style={{ marginBottom: "14px" }}>
-            <HelpCircle size={14} strokeWidth={2.4} />
-            FAQ
-          </span>
+        {/* Clean Centered Heading */}
+        <div style={{ marginBottom: "32px", textAlign: "center" }}>
           <h2 className="np-title">Straight answers</h2>
         </div>
 
-        {/* Stacked Accordion Cards */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+        {/* Stacked Minimalist Accordion Cards (Matching 3rd & 4th Reference Images) */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
           {HOMEPAGE_FAQS.map((item) => {
             const isOpen = openId === item.id;
             return (
               <div
                 key={item.id}
-                className={`np-card ${isOpen ? "np-card--mint" : "np-card--white"}`}
                 style={{
+                  borderRadius: "16px",
+                  backgroundColor: isOpen ? "#FBF8F0" : "#FFFFFF",
+                  border: isOpen ? "1.5px solid #18181B" : "1px solid #E7E5E0",
                   overflow: "hidden",
-                  borderColor: isOpen ? "#789575" : undefined,
+                  transition: "background-color 180ms ease, border-color 180ms ease",
                 }}
               >
                 <button
@@ -48,18 +45,18 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
                     alignItems: "center",
                     justifyContent: "space-between",
                     gap: "16px",
-                    padding: "20px 24px",
+                    padding: "18px 22px",
                     background: "transparent",
                     border: "none",
                     cursor: "pointer",
                     textAlign: "left",
-                    color: "#1F291E",
+                    color: "#111827",
                   }}
                 >
                   <span
                     style={{
-                      fontSize: "1.05rem",
-                      fontWeight: 600,
+                      fontSize: "1rem",
+                      fontWeight: 700,
                       lineHeight: 1.4,
                       letterSpacing: "-0.01em",
                     }}
@@ -70,24 +67,17 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
                   <span
                     aria-hidden="true"
                     style={{
-                      width: "34px",
-                      height: "34px",
-                      borderRadius: "9999px",
-                      border: "2px solid #111111",
-                      backgroundColor: isOpen ? "#FFE14D" : "#FFFFFF",
-                      color: "#111111",
-                      boxShadow: "1.5px 2px 0px #111111",
                       display: "inline-flex",
                       alignItems: "center",
                       justifyContent: "center",
                       flexShrink: 0,
-                      transition: "background-color 0.2s ease, transform 0.16s ease",
+                      color: isOpen ? "#111827" : "#4B5563",
                     }}
                   >
                     {isOpen ? (
-                      <Minus size={16} strokeWidth={2.6} />
+                      <Minus size={18} strokeWidth={2} />
                     ) : (
-                      <Plus size={16} strokeWidth={2.6} />
+                      <Plus size={18} strokeWidth={2} />
                     )}
                   </span>
                 </button>
@@ -95,11 +85,11 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
                 {isOpen && (
                   <div
                     style={{
-                      padding: "0 24px 22px 24px",
-                      fontSize: "0.96rem",
+                      padding: "0 22px 20px 22px",
+                      fontSize: "0.95rem",
                       fontWeight: 400,
-                      lineHeight: 1.68,
-                      color: "#4A5848",
+                      lineHeight: 1.65,
+                      color: "#4B5563",
                     }}
                   >
                     <p style={{ margin: 0 }}>{item.answer}</p>
@@ -110,7 +100,7 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
                           className="np-btn np-btn--mint"
                           style={{ padding: "8px 16px", fontSize: "0.85rem" }}
                         >
-                          <ShieldCheck size={15} strokeWidth={2.4} />
+                          <ShieldCheck size={15} strokeWidth={2.2} />
                           View VirusTotal Scan Report
                         </Link>
                       </div>

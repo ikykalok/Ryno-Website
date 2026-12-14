@@ -111,9 +111,8 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
             <h2 className="np-title">See it in action.</h2>
           </div>
 
-          {/* Chunky Neo-Brutalist Circular Arrow Buttons */}
           <div
-            style={{ display: "flex", alignItems: "center", gap: "12px" }}
+            style={{ display: "flex", alignItems: "center", gap: "10px" }}
             onMouseEnter={() => { isArrowHoveredRef.current = true; }}
             onMouseLeave={() => { isArrowHoveredRef.current = false; }}
           >
@@ -123,15 +122,15 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
               aria-label="Previous screenshot"
               className="np-btn np-btn--white np-btn-icon"
             >
-              <ChevronLeft size={20} strokeWidth={2.5} />
+              <ChevronLeft size={19} strokeWidth={2.2} />
             </button>
             <button
               type="button"
               onClick={() => handleStep("next")}
               aria-label="Next screenshot"
-              className="np-btn np-btn-icon"
+              className="np-btn np-btn--white np-btn-icon"
             >
-              <ChevronRight size={20} strokeWidth={2.5} />
+              <ChevronRight size={19} strokeWidth={2.2} />
             </button>
           </div>
         </div>
@@ -146,24 +145,27 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
           {MARQUEE_ITEMS.map((shot, idx) => (
             <div
               key={`${shot.id}-${idx}`}
-              className="np-phone-slim"
+              className="np-phone-item"
               onMouseEnter={() => { isPausedRef.current = true; }}
               onMouseLeave={() => { isPausedRef.current = false; }}
               onTouchStart={() => { isPausedRef.current = true; }}
               onTouchEnd={() => { isPausedRef.current = false; }}
             >
-              <div className="np-phone-slim-screen">
-                <div className="np-phone-punchhole" aria-hidden="true" />
-                <Image
-                  src={shot.src}
-                  alt={shot.name}
-                  fill
-                  sizes="228px"
-                  loading="lazy"
-                  decoding="async"
-                  style={{ objectFit: "cover" }}
-                />
+              <div className="np-phone-slim">
+                <div className="np-phone-slim-screen">
+                  <div className="np-phone-punchhole" aria-hidden="true" />
+                  <Image
+                    src={shot.src}
+                    alt={`${shot.name} screen in Ryno Music Android app`}
+                    fill
+                    sizes="(max-width: 640px) 165px, (max-width: 1024px) 224px, 244px"
+                    loading="lazy"
+                    decoding="async"
+                    style={{ objectFit: "cover" }}
+                  />
+                </div>
               </div>
+              <span className="np-phone-caption">{shot.name}</span>
             </div>
           ))}
         </div>

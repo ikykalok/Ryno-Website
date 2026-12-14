@@ -8,8 +8,8 @@ export function GlobalFooter() {
       className="neo-pastel-scope"
       role="contentinfo"
       style={{
-        backgroundColor: "#FAF8F2",
-        borderTop: "2px solid #111111",
+        backgroundColor: "#FAF9F5",
+        borderTop: "1px solid #E7E5E0",
         padding: "28px 24px",
         width: "100%",
       }}
@@ -27,9 +27,9 @@ export function GlobalFooter() {
         <p
           style={{
             margin: 0,
-            fontSize: "0.92rem",
-            fontWeight: 700,
-            color: "#111111",
+            fontSize: "0.9rem",
+            fontWeight: 600,
+            color: "#111827",
           }}
         >
           © {new Date().getFullYear()} Ryno Music. All rights reserved.
@@ -47,7 +47,7 @@ export function GlobalFooter() {
           <Link
             href="/blog"
             prefetch={true}
-            className="np-btn"
+            className="np-btn np-btn--white"
             style={{ padding: "8px 18px", fontSize: "0.86rem" }}
           >
             Blog

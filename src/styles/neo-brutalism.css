@@ -1,36 +1,34 @@
 /* ════════════════════════════════════════════════════════════════════════
-   RYNO MUSIC — SOFT PASTEL NEO-BRUTALISM DESIGN SYSTEM
+   RYNO MUSIC — ULTRA-LIGHT AIRY PASTEL DESIGN SYSTEM
    Strictly scoped to .neo-pastel-scope.
+   Zero right/bottom hard offset shadows. Uniform 4-sided borders only.
    Never leaks to Loading Screen, Navigation Bar, Hero, or DVD Section.
    ════════════════════════════════════════════════════════════════════════ */
 
 .neo-pastel-scope {
-  --np-canvas: #FCFBF7;
+  --np-canvas: #FAF9F5;
   --np-surface: #FFFFFF;
-  --np-surface-warm: #FAF8F2;
-  --np-yellow: #FFE14D;
-  --np-yellow-soft: #FDE66B;
-  --np-yellow-hover: #FFD41F;
-  --np-sky: #E3F5FC;
-  --np-sky-pill: #8AD6EE;
-  --np-lavender: #F1ECFF;
-  --np-mint: #E5F9EE;
-  --np-mint-hover: #CCF4DF;
-  --np-blush: #FFEBF2;
-  --np-peach: #FFF3E6;
-  --np-coral: #FF6B6B;
-  --np-ink: #111111;
-  --np-body: #3A3A40;
-  --np-muted: #52525B;
+  --np-surface-warm: #FAF9F5;
+  --np-surface-ivory: #FFFDF5;
+  --np-yellow: #FEFCE8;
+  --np-yellow-soft: #FEF9C3;
+  --np-yellow-hover: #FEF08A;
+  --np-sky: #EFF6FF;
+  --np-sky-pill: #E0ECFF;
+  --np-lavender: #F3EEFF;
+  --np-mint: #EAF9F0;
+  --np-mint-hover: #D8F3E3;
+  --np-blush: #FFF1F2;
+  --np-peach: #FFF5EB;
+  --np-coral: #E11D48;
+  --np-ink: #111827;
+  --np-body: #4B5563;
+  --np-muted: #6B7280;
 
-  --np-border: 2px solid #111111;
-  --np-border-major: 2.5px solid #111111;
-  --np-shadow-card: 3px 4px 0px #111111;
-  --np-shadow-card-hover: 4px 5px 0px #111111;
-  --np-shadow-btn: 2px 3px 0px #111111;
-  --np-shadow-btn-hover: 4px 5px 0px #111111;
-  --np-shadow-btn-active: 1px 1px 0px #111111;
-  --np-shadow-lip: 0px 4px 0px #111111;
+  --np-border: 1px solid #E7E5E0;
+  --np-border-strong: 1.5px solid #18181B;
+  --np-shadow-ambient: 0 2px 10px rgba(17, 24, 39, 0.03);
+  --np-shadow-hover: 0 8px 24px rgba(17, 24, 39, 0.06);
 
   background-color: var(--np-canvas);
   color: var(--np-ink);
@@ -44,17 +42,14 @@
   --np-canvas: #141417;
   --np-surface: #1E1E24;
   --np-surface-warm: #19191E;
+  --np-surface-ivory: #1E1E24;
   --np-ink: #F4F4F5;
   --np-body: #D4D4D8;
   --np-muted: #A1A1AA;
-  --np-border: 2px solid #E4E4E7;
-  --np-border-major: 2.5px solid #E4E4E7;
-  --np-shadow-card: 3px 4px 0px #000000;
-  --np-shadow-card-hover: 4px 5px 0px #000000;
-  --np-shadow-btn: 2px 3px 0px #000000;
-  --np-shadow-btn-hover: 4px 5px 0px #000000;
-  --np-shadow-btn-active: 1px 1px 0px #000000;
-  --np-shadow-lip: 0px 4px 0px #000000;
+  --np-border: 1px solid #2E2E36;
+  --np-border-strong: 1.5px solid #E4E4E7;
+  --np-shadow-ambient: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --np-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .neo-pastel-scope *,
@@ -82,7 +77,7 @@
   position: relative;
   width: 100%;
   background-color: var(--np-canvas);
-  padding: 68px 24px;
+  padding: 64px 24px;
   overflow-x: clip;
   scroll-margin-top: 96px;
 }
@@ -96,18 +91,18 @@
 }
 
 .neo-pastel-scope .np-section--first {
-  padding-top: 84px;
+  padding-top: 76px;
 }
 
 .neo-pastel-scope .np-container {
   max-width: 1200px;
   margin: 0 auto;
   width: 100%;
-  padding: 6px;
+  padding: 4px;
 }
 
 .neo-pastel-scope .np-container--narrow {
-  max-width: 920px;
+  max-width: 900px;
 }
 
 /* ─── Typography ──────────────────────────────────────────────────────── */
@@ -116,33 +111,33 @@
   align-items: center;
   gap: 10px;
   font-size: 0.74rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--np-ink);
+  color: var(--np-body);
 }
 
 .neo-pastel-scope .sage-eyebrow::after {
   content: "";
   display: inline-block;
-  width: 32px;
-  height: 2px;
-  background-color: #111111;
+  width: 28px;
+  height: 1.5px;
+  background-color: #CBD5E1;
   border-radius: 9999px;
 }
 
 .neo-pastel-scope .np-title {
-  font-size: clamp(1.95rem, 4.1vw, 3rem);
+  font-size: clamp(1.9rem, 4vw, 2.85rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
   color: var(--np-ink);
   margin: 0;
 }
 
 .neo-pastel-scope .np-subtitle {
-  font-size: clamp(0.98rem, 1.75vw, 1.1rem);
-  font-weight: 500;
+  font-size: clamp(0.98rem, 1.7vw, 1.08rem);
+  font-weight: 400;
   line-height: 1.65;
   color: var(--np-body);
   margin: 0;
@@ -153,292 +148,245 @@
   color: var(--np-coral);
 }
 
-/* ─── Playful Geometric Micro-Accents ─────────────────────────────────── */
-.neo-pastel-scope .np-dots-bg {
-  background-image: radial-gradient(rgba(17, 17, 17, 0.11) 1.35px, transparent 1.35px);
-  background-size: 16px 16px;
-}
-
-.neo-pastel-scope .np-geo-plus {
-  position: relative;
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  pointer-events: none;
-  flex-shrink: 0;
-}
-
-.neo-pastel-scope .np-geo-plus::before,
-.neo-pastel-scope .np-geo-plus::after {
-  content: "";
-  position: absolute;
-  background-color: #111111;
-  border-radius: 2px;
-}
-
-.neo-pastel-scope .np-geo-plus::before {
-  top: 6px;
-  left: 0;
-  width: 14px;
-  height: 2px;
-}
-
-.neo-pastel-scope .np-geo-plus::after {
-  left: 6px;
-  top: 0;
-  width: 2px;
-  height: 14px;
-}
-
-/* ─── Pill Badges ─────────────────────────────────────────────────────── */
+/* ─── Pill Badges (Uniform 4-Sided Border, Zero Offset Shadows) ──────── */
 .neo-pastel-scope .np-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 6px 14px;
-  border: var(--np-border);
+  border: 1px solid #E7E5E0;
   border-radius: 9999px;
-  box-shadow: 2px 2px 0px #111111;
   font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #111111;
+  color: #1E293B;
   background-color: #FFFFFF;
   line-height: 1.2;
 }
 
 .neo-pastel-scope .np-pill--yellow {
-  background-color: var(--np-yellow);
-  color: #111111;
+  background-color: #FEFCE8;
+  border-color: #E5DFC5;
+  color: #1E293B;
 }
 
 .neo-pastel-scope .np-pill--mint {
-  background-color: var(--np-mint);
-  color: #111111;
+  background-color: #E6F7EE;
+  border-color: #CDEBD9;
+  color: #1E293B;
 }
 
 .neo-pastel-scope .np-pill--lavender {
-  background-color: var(--np-lavender);
-  color: #111111;
+  background-color: #F1ECFF;
+  border-color: #DDD4FA;
+  color: #1E293B;
 }
 
 .neo-pastel-scope .np-pill--sky {
-  background-color: var(--np-sky-pill);
-  color: #111111;
+  background-color: #E8F2FF;
+  border-color: #CFE0FA;
+  color: #1E293B;
 }
 
 .neo-pastel-scope .np-pill--peach {
-  background-color: var(--np-peach);
-  color: #111111;
+  background-color: #FFF5EB;
+  border-color: #F5E0CC;
+  color: #1E293B;
 }
 
 .neo-pastel-scope .np-pill--blush {
-  background-color: var(--np-blush);
-  color: #111111;
+  background-color: #FFF1F2;
+  border-color: #FAD8DC;
+  color: #1E293B;
 }
 
 .neo-pastel-scope .np-pill--white {
   background-color: #FFFFFF;
-  color: #111111;
+  border-color: #E7E5E0;
+  color: #1E293B;
 }
 
 .neo-pastel-scope .np-pill--dark {
-  background-color: #111111;
-  border-color: #111111;
-  color: #FFE14D;
-  box-shadow: 2px 2px 0px #FFE14D;
+  background-color: #E6F7EE;
+  border-color: #CDEBD9;
+  color: #1E293B;
 }
 
-/* ─── Neo-Brutalist Cards ─────────────────────────────────────────────── */
+/* ─── Clean Cards (Uniform 4-Sided Borders, Zero Offset Shadows) ──────── */
 .neo-pastel-scope .np-card {
   position: relative;
   background-color: var(--np-surface);
   border: var(--np-border);
-  border-radius: 22px;
-  box-shadow: var(--np-shadow-card);
+  border-radius: 24px;
+  box-shadow: var(--np-shadow-ambient);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
     background-color 180ms ease;
 }
 
 .neo-pastel-scope .np-card--major {
-  border: var(--np-border-major);
+  border: 1px solid #E7E5E0;
   border-radius: 28px;
-  box-shadow: 4px 5px 0px #111111;
+  box-shadow: var(--np-shadow-ambient);
 }
 
 .neo-pastel-scope .np-card--interactive:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: var(--np-shadow-card-hover);
-}
-
-.neo-pastel-scope .np-card--interactive:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #111111;
+  transform: translateY(-2px);
+  box-shadow: var(--np-shadow-hover);
+  border-color: #D6D3CD;
 }
 
 .neo-pastel-scope .np-card--yellow {
-  background-color: var(--np-yellow-soft);
+  background-color: #FFFDF5;
 }
 
 .neo-pastel-scope .np-card--cream-yellow {
-  background-color: #FFFBEB;
+  background-color: #FBF8F0;
 }
 
 .neo-pastel-scope .np-card--mint {
-  background-color: var(--np-mint);
+  background-color: #EAF9F0;
+  border-color: #D4EEDF;
 }
 
 .neo-pastel-scope .np-card--peach {
-  background-color: var(--np-peach);
+  background-color: #FFF5EB;
+  border-color: #F6E3D0;
 }
 
 .neo-pastel-scope .np-card--blush {
-  background-color: var(--np-blush);
+  background-color: #FFF1F2;
+  border-color: #FADBE0;
 }
 
 .neo-pastel-scope .np-card--sky {
-  background-color: var(--np-sky);
+  background-color: #EFF6FF;
+  border-color: #D9E8FC;
 }
 
 .neo-pastel-scope .np-card--lavender {
-  background-color: var(--np-lavender);
+  background-color: #F3EEFF;
+  border-color: #E3DAFC;
 }
 
 .neo-pastel-scope .np-card--white {
   background-color: var(--np-surface);
 }
 
-/* ─── Chunky Icon Badges ──────────────────────────────────────────────── */
+/* ─── Clean Icon Badges (Uniform Border, Zero Offset Shadows) ─────────── */
 .neo-pastel-scope .np-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
   background-color: #FFFFFF;
-  border: 2px solid #111111;
-  box-shadow: 2px 2px 0px #111111;
+  border: 1px solid #E7E5E0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #111111;
+  color: #111827;
   flex-shrink: 0;
 }
 
-/* ─── Tactile Neo-Brutalist Pill Buttons ──────────────────────────────── */
+/* ─── Refined Light Pill Buttons (Uniform 4-Sided Border, Zero Offset) ─── */
 .neo-pastel-scope .np-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 11px 22px;
-  border: 2px solid #111111;
+  padding: 10px 22px;
+  border: 1.5px solid #1E293B;
   border-radius: 9999px;
-  font-size: 0.94rem;
-  font-weight: 800;
-  color: #111111;
-  background-color: var(--np-yellow);
-  box-shadow: var(--np-shadow-lip);
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: #0F172A;
+  background-color: #E0ECFF;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms ease;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .neo-pastel-scope .np-btn:hover {
-  transform: translate(-1px, -1px);
-  background-color: var(--np-yellow-hover);
-  box-shadow: 3px 5px 0px #111111;
+  transform: translateY(-1px);
+  background-color: #D0E2FF;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
 .neo-pastel-scope .np-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #111111;
-}
-
-.neo-pastel-scope .np-btn--dark {
-  background-color: #111111;
-  color: #FFFFFF;
-  border-color: #111111;
-  box-shadow: 3px 3px 0px #FFE14D;
-}
-
-.neo-pastel-scope .np-btn--dark:hover {
-  background-color: #27272A;
-  box-shadow: 4px 4px 0px #FFE14D;
+  transform: translateY(0);
 }
 
 .neo-pastel-scope .np-btn--white {
   background-color: #FFFFFF;
-  color: #111111;
-  box-shadow: var(--np-shadow-btn);
+  border: 1px solid #D6D3CD;
+  color: #111827;
 }
 
 .neo-pastel-scope .np-btn--white:hover {
-  background-color: #FAF8F2;
-  box-shadow: var(--np-shadow-btn-hover);
+  background-color: #F8FAFC;
+  border-color: #9CA3AF;
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.05);
 }
 
 .neo-pastel-scope .np-btn--mint {
-  background-color: var(--np-mint);
-  color: #111111;
-  box-shadow: var(--np-shadow-btn);
+  background-color: #E6F7EE;
+  border: 1.5px solid #1E293B;
+  color: #0F172A;
 }
 
 .neo-pastel-scope .np-btn--mint:hover {
-  background-color: var(--np-mint-hover);
-  box-shadow: var(--np-shadow-btn-hover);
+  background-color: #D1F0E0;
 }
 
 .neo-pastel-scope .np-btn--coffee {
-  background-color: var(--np-yellow-soft);
-  color: #111111;
-  box-shadow: var(--np-shadow-btn);
+  background-color: #FEFCE8;
+  border: 1.5px solid #1E293B;
+  color: #111827;
 }
 
 .neo-pastel-scope .np-btn--coffee:hover {
-  background-color: var(--np-yellow);
-  box-shadow: var(--np-shadow-btn-hover);
+  background-color: #FEF9C3;
 }
 
 .neo-pastel-scope .np-btn--sky {
-  background-color: var(--np-sky);
-  color: #111111;
-  box-shadow: var(--np-shadow-btn);
+  background-color: #EFF6FF;
+  border: 1.5px solid #1E293B;
+  color: #0F172A;
 }
 
 .neo-pastel-scope .np-btn--sky:hover {
-  background-color: #CBEBFB;
-  box-shadow: var(--np-shadow-btn-hover);
+  background-color: #DBEAFE;
 }
 
 .neo-pastel-scope .np-btn--lavender {
-  background-color: var(--np-lavender);
-  color: #111111;
-  box-shadow: var(--np-shadow-btn);
+  background-color: #F5F3FF;
+  border: 1.5px solid #1E293B;
+  color: #111827;
 }
 
 .neo-pastel-scope .np-btn--lavender:hover {
-  background-color: #E4DCFF;
-  box-shadow: var(--np-shadow-btn-hover);
+  background-color: #EDE9FE;
 }
 
 .neo-pastel-scope .np-btn-icon {
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
   padding: 0;
   border-radius: 9999px;
 }
 
-/* ─── Slim-Bezel Tilted Phone Mockup & rAF Marquee (Screenshot Showcase) ─ */
+/* ─── Tilted Slim-Bezel Phone Mockup & rAF Marquee (2nd Reference Image) ─ */
 .neo-pastel-scope .np-marquee-viewport {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 48px 0 56px 0;
+  padding: 40px 0 48px 0;
 }
 
 .neo-pastel-scope .np-marquee-fade-left,
@@ -446,39 +394,45 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: clamp(28px, 6vw, 96px);
+  width: clamp(24px, 5vw, 88px);
   z-index: 20;
   pointer-events: none;
 }
 
 .neo-pastel-scope .np-marquee-fade-left {
   left: 0;
-  background: linear-gradient(to right, var(--np-surface-warm) 0%, rgba(250, 248, 242, 0) 100%);
+  background: linear-gradient(to right, var(--np-canvas) 0%, rgba(250, 249, 245, 0) 100%);
 }
 
 .neo-pastel-scope .np-marquee-fade-right {
   right: 0;
-  background: linear-gradient(to left, var(--np-surface-warm) 0%, rgba(250, 248, 242, 0) 100%);
+  background: linear-gradient(to left, var(--np-canvas) 0%, rgba(250, 249, 245, 0) 100%);
 }
 
 .neo-pastel-scope .np-marquee-track {
   display: flex;
-  align-items: center;
-  gap: 28px;
+  align-items: flex-start;
+  gap: 24px;
   width: max-content;
   will-change: transform;
 }
 
+.neo-pastel-scope .np-phone-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  flex: 0 0 auto;
+}
+
 .neo-pastel-scope .np-phone-slim {
   position: relative;
-  flex: 0 0 auto;
-  width: 228px;
-  background-color: #111111;
-  padding: 6px;
-  border-radius: 30px;
-  border: 2px solid #111111;
-  box-shadow: 5px 6px 0px #111111;
-  transform: rotate(-4deg) scale(1);
+  width: 165px;
+  background-color: #14171A;
+  padding: 5px;
+  border-radius: 32px;
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.08);
+  transform: rotate(2.5deg) scale(1);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
   z-index: 1;
   cursor: pointer;
@@ -486,8 +440,8 @@
 
 .neo-pastel-scope .np-phone-slim:hover,
 .neo-pastel-scope .np-phone-slim.is-hovered {
-  transform: rotate(0deg) scale(1.08);
-  box-shadow: 7px 9px 0px #111111;
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 0 18px 38px rgba(17, 24, 39, 0.13);
   z-index: 30;
 }
 
@@ -495,23 +449,55 @@
   position: relative;
   width: 100%;
   aspect-ratio: 9 / 19.5;
-  border-radius: 24px;
+  border-radius: 26px;
   overflow: hidden;
-  background-color: #111111;
+  background-color: #14171A;
 }
 
 .neo-pastel-scope .np-phone-punchhole {
   position: absolute;
-  top: 10px;
+  top: 9px;
   left: 50%;
   transform: translateX(-50%);
-  width: 11px;
-  height: 11px;
+  width: 10px;
+  height: 10px;
   border-radius: 9999px;
-  background-color: #111111;
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  background-color: #14171A;
   z-index: 10;
   pointer-events: none;
+}
+
+.neo-pastel-scope .np-phone-caption {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--np-body);
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 640px) {
+  .neo-pastel-scope .np-phone-slim {
+    width: 200px;
+    padding: 6px;
+  }
+  .neo-pastel-scope .np-marquee-viewport {
+    padding: 48px 0 56px 0;
+  }
+  .neo-pastel-scope .np-marquee-track {
+    gap: 28px;
+  }
+}
+
+@media (min-width: 768px) {
+  .neo-pastel-scope .np-phone-slim {
+    width: 224px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .neo-pastel-scope .np-phone-slim {
+    width: 244px;
+  }
 }
 
 /* ─── Responsive Grids ────────────────────────────────────────────────── */
@@ -537,38 +523,65 @@
 .neo-pastel-scope .np-bento-2x2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
 }
 
 .neo-pastel-scope .np-bento-mini {
-  border: 2px solid #111111;
+  border: 1px solid #E7E5E0;
   border-radius: 18px;
   background-color: #FFFFFF;
-  box-shadow: 2px 3px 0px #111111;
   padding: 16px;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
 }
 
 .neo-pastel-scope .np-bento-mini:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 4px 0px #111111;
+  transform: translateY(-2px);
+  box-shadow: var(--np-shadow-hover);
 }
 
-.neo-pastel-scope .np-features-grid {
+/* Asymmetric Multi-Size Bento Feature Grid (5th Reference Image) */
+.neo-pastel-scope .np-bento-features {
   display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
-@media (min-width: 640px) {
-  .neo-pastel-scope .np-features-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.neo-pastel-scope .np-bento-feature-card {
+  border-radius: 26px;
+  border: 1px solid rgba(17, 24, 39, 0.05);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+}
+
+.neo-pastel-scope .np-bento-feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(17, 24, 39, 0.05);
+}
+
+.neo-pastel-scope .np-bento-span-2 {
+  grid-column: span 2 / span 2;
+}
+
+.neo-pastel-scope .np-bento-span-1 {
+  grid-column: span 1 / span 1;
 }
 
 @media (min-width: 1024px) {
-  .neo-pastel-scope .np-features-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .neo-pastel-scope .np-bento-features {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .neo-pastel-scope .np-bento-feature-card {
+    padding: 26px 24px;
+  }
+  .neo-pastel-scope .np-lg-span-6 {
+    grid-column: span 6 / span 6;
+  }
+  .neo-pastel-scope .np-lg-span-3 {
+    grid-column: span 3 / span 3;
   }
 }
 
@@ -587,11 +600,11 @@
 /* ─── Responsive Adjustments ──────────────────────────────────────────── */
 @media (max-width: 768px) {
   .neo-pastel-scope .np-section {
-    padding: 52px 16px;
+    padding: 48px 16px;
     scroll-margin-top: 80px;
   }
   .neo-pastel-scope .np-section--first {
-    padding-top: 60px;
+    padding-top: 56px;
   }
 }
 
@@ -602,17 +615,11 @@
   .neo-pastel-scope .np-bento-mini {
     padding: 13px;
   }
-  .neo-pastel-scope .np-marquee-viewport {
-    padding: 36px 0 44px 0;
-  }
-  .neo-pastel-scope .np-phone-slim {
-    width: 196px;
-  }
 }
 
 @media (max-width: 360px) {
   .neo-pastel-scope .np-section {
-    padding: 44px 12px;
+    padding: 40px 12px;
   }
   .neo-pastel-scope .np-bento-2x2 {
     grid-template-columns: 1fr;

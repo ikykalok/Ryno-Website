@@ -2,21 +2,22 @@
 
 import React from "react";
 import {
-  Download,
+  CloudDownload,
   Mic2,
   Ban,
   Users,
   Headphones,
   ListMusic,
   Search,
-  Sparkles,
+  Code2,
 } from "lucide-react";
 
 interface FeatureItem {
   id: string;
   title: string;
   desc: string;
-  toneClass: string;
+  bgColor: string;
+  spanClass: string;
   icon: React.ReactNode;
 }
 
@@ -25,57 +26,65 @@ const FEATURES: FeatureItem[] = [
     id: "offline",
     title: "Offline Playback",
     desc: "Save tracks, albums, and playlists to your phone so your music plays without Wi-Fi or mobile data.",
-    toneClass: "np-card--mint",
-    icon: <Download size={22} strokeWidth={2.2} />,
+    bgColor: "#ECE6FF",
+    spanClass: "np-bento-span-2 np-lg-span-6",
+    icon: <CloudDownload size={26} strokeWidth={2} />,
   },
   {
     id: "lyrics",
     title: "Synced Lyrics",
-    desc: "Follow time-synced lyrics and fullscreen karaoke mode locked to every beat.",
-    toneClass: "np-card--peach",
-    icon: <Mic2 size={22} strokeWidth={2.2} />,
+    desc: "Real-time lyrics that scroll along as the song plays. Never miss a word.",
+    bgColor: "#FFE4EE",
+    spanClass: "np-bento-span-1 np-lg-span-3",
+    icon: <Mic2 size={26} strokeWidth={2} />,
   },
   {
     id: "ad-free",
-    title: "Zero Ads. Ever.",
-    desc: "Play full albums back to back with zero audio interruptions, video pop-ups, or paywalls.",
-    toneClass: "np-card--sky",
-    icon: <Ban size={22} strokeWidth={2.2} />,
+    title: "Zero Ads, Forever",
+    desc: "No banners. No pre-rolls. No interruptions. Music the way it should be.",
+    bgColor: "#E0F0FF",
+    spanClass: "np-bento-span-1 np-lg-span-3",
+    icon: <Ban size={26} strokeWidth={2} />,
   },
   {
     id: "listen-together",
     title: "Listen Together",
-    desc: "Host or join live listening rooms with friends using a room code, synced to the millisecond.",
-    toneClass: "np-card--lavender",
-    icon: <Users size={22} strokeWidth={2.2} />,
+    desc: "Host or join live listening rooms with friends using a code, synced to the millisecond.",
+    bgColor: "#FFEBDC",
+    spanClass: "np-bento-span-1 np-lg-span-3",
+    icon: <Users size={26} strokeWidth={2} />,
+  },
+  {
+    id: "open-source",
+    title: "Open Source",
+    desc: "Every line of code is inspectable, tracker-free, and VirusTotal-verified.",
+    bgColor: "#FEF4CC",
+    spanClass: "np-bento-span-1 np-lg-span-3",
+    icon: <Code2 size={26} strokeWidth={2} />,
   },
   {
     id: "background",
     title: "Background Play",
     desc: "Keep audio running reliably with your screen locked or while switching between other apps.",
-    toneClass: "np-card--cream-yellow",
-    icon: <Headphones size={22} strokeWidth={2.2} />,
+    bgColor: "#E2F8EC",
+    spanClass: "np-bento-span-2 np-lg-span-6",
+    icon: <Headphones size={26} strokeWidth={2} />,
   },
   {
     id: "playlists",
     title: "Smart Playlists",
-    desc: "Organize local downloads and streamed tracks into custom playlists with instant queue control.",
-    toneClass: "np-card--blush",
-    icon: <ListMusic size={22} strokeWidth={2.2} />,
+    desc: "Organize local downloads and streamed tracks into custom collections with instant queue control.",
+    bgColor: "#E9EDFF",
+    spanClass: "np-bento-span-1 np-lg-span-6",
+    icon: <ListMusic size={26} strokeWidth={2} />,
   },
   {
     id: "search",
     title: "Instant Search",
     desc: "Find any song, artist, album, or top chart in milliseconds with live suggestions.",
-    toneClass: "np-card--yellow",
-    icon: <Search size={22} strokeWidth={2.2} />,
-  },
-  {
-    id: "open-source",
-    title: "Open Source & Clean",
-    desc: "Inspectable Android client with zero analytics trackers and VirusTotal-verified APK builds.",
-    toneClass: "np-card--white",
-    icon: <Sparkles size={22} strokeWidth={2.2} />,
+    bgColor: "#F6F3EA",
+    spanClass: "np-bento-span-1 np-lg-span-6",
+    icon: <Search size={26} strokeWidth={2} />,
   },
 ];
 
@@ -87,7 +96,6 @@ export function FeaturesShowcase({ className = "" }: { className?: string }) {
       aria-label="Core Features"
     >
       <div className="np-container">
-        {/* Header Row with BY CATEGORY pill */}
         <div
           style={{
             display: "flex",
@@ -95,7 +103,7 @@ export function FeaturesShowcase({ className = "" }: { className?: string }) {
             alignItems: "flex-end",
             justifyContent: "space-between",
             gap: "16px",
-            marginBottom: "36px",
+            marginBottom: "32px",
           }}
         >
           <div>
@@ -112,41 +120,37 @@ export function FeaturesShowcase({ className = "" }: { className?: string }) {
           </span>
         </div>
 
-        {/* 8 Pastel Feature Cards Grid (4x2 on Desktop) */}
-        <div className="np-features-grid">
+        {/* Asymmetric Multi-Size Light Pastel Bento Grid */}
+        <div className="np-bento-features">
           {FEATURES.map((feat) => (
             <div
               key={feat.id}
-              className={`np-card np-card--interactive ${feat.toneClass}`}
-              style={{
-                padding: "24px",
-                display: "flex",
-                flexDirection: "column",
-                gap: "16px",
-              }}
+              className={`np-bento-feature-card ${feat.spanClass}`}
+              style={{ backgroundColor: feat.bgColor }}
             >
-              <div className="np-icon-box" aria-hidden="true">
+              <div style={{ color: "#111827", display: "inline-flex" }} aria-hidden="true">
                 {feat.icon}
               </div>
 
               <div>
                 <h3
                   style={{
-                    fontSize: "1.14rem",
+                    fontSize: "1.18rem",
                     fontWeight: 700,
-                    color: "#1F291E",
-                    margin: "0 0 8px 0",
-                    letterSpacing: "-0.015em",
+                    color: "#111827",
+                    margin: "0 0 6px 0",
+                    letterSpacing: "-0.02em",
+                    lineHeight: 1.25,
                   }}
                 >
                   {feat.title}
                 </h3>
                 <p
                   style={{
-                    fontSize: "0.92rem",
+                    fontSize: "0.93rem",
                     fontWeight: 400,
-                    lineHeight: 1.6,
-                    color: "#4A5848",
+                    lineHeight: 1.55,
+                    color: "#374151",
                     margin: 0,
                   }}
                 >

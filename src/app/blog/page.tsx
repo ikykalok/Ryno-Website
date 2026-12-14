@@ -80,7 +80,7 @@ export default function BlogIndexPage() {
     <>
       <SiteNav />
       <main
-        className="sky-atelier-scope"
+        className="neo-pastel-scope"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -107,6 +107,7 @@ export default function BlogIndexPage() {
             style={{
               padding: "clamp(24px, 4vw, 44px)",
               marginBottom: "32px",
+              background: "linear-gradient(135deg, #FFFDF4 0%, #F9FAFF 50%, #F3FBF7 100%)",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "14px" }}>

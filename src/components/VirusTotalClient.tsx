@@ -59,7 +59,7 @@ export function VirusTotalClient() {
     <>
       <SiteNav />
       <main
-        className="sky-atelier-scope"
+        className="neo-pastel-scope"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -202,14 +202,14 @@ export function VirusTotalClient() {
               <div
                 className="np-mono"
                 style={{
-                  backgroundColor: "#F7F8EE",
-                  border: "1px solid rgba(120, 149, 117, 0.5)",
+                  backgroundColor: "#FAF9F5",
+                  border: "1px solid #D6D3CD",
                   borderRadius: "12px",
                   padding: "12px",
                   fontSize: "0.78rem",
                   fontWeight: 500,
                   wordBreak: "break-all",
-                  color: "#1F291E",
+                  color: "#111827",
                   marginBottom: "14px",
                 }}
               >
