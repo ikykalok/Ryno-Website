@@ -5,17 +5,17 @@ import Link from "next/link";
 export function GlobalFooter() {
   return (
     <footer
-      className="neo-pastel-scope"
+      className="notype-editorial-scope"
       role="contentinfo"
       style={{
-        backgroundColor: "#FAF9F5",
-        borderTop: "1px solid #E7E5E0",
+        backgroundColor: "#efeadf",
+        borderTop: "1px solid rgba(124, 124, 116, 0.4)",
         padding: "28px 24px",
         width: "100%",
       }}
     >
       <div
-        className="np-container"
+        className="nt-container"
         style={{
           display: "flex",
           flexWrap: "wrap",
@@ -25,11 +25,10 @@ export function GlobalFooter() {
         }}
       >
         <p
+          className="nt-label-md"
           style={{
             margin: 0,
-            fontSize: "0.9rem",
-            fontWeight: 600,
-            color: "#111827",
+            color: "#7c7c74",
           }}
         >
           © {new Date().getFullYear()} Ryno Music. All rights reserved.
@@ -47,24 +46,24 @@ export function GlobalFooter() {
           <Link
             href="/blog"
             prefetch={true}
-            className="np-btn np-btn--white"
-            style={{ padding: "8px 18px", fontSize: "0.86rem" }}
+            className="nt-btn-secondary"
+            style={{ height: "38px", minHeight: "38px", padding: "0 16px", fontSize: "13.5px" }}
           >
             Blog
           </Link>
           <Link
             href="/privacy"
             prefetch={true}
-            className="np-btn np-btn--white"
-            style={{ padding: "8px 16px", fontSize: "0.86rem" }}
+            className="nt-btn-secondary"
+            style={{ height: "38px", minHeight: "38px", padding: "0 16px", fontSize: "13.5px" }}
           >
             Privacy Policy
           </Link>
           <Link
             href="/terms"
             prefetch={true}
-            className="np-btn np-btn--white"
-            style={{ padding: "8px 16px", fontSize: "0.86rem" }}
+            className="nt-btn-secondary"
+            style={{ height: "38px", minHeight: "38px", padding: "0 16px", fontSize: "13.5px" }}
           >
             Terms &amp; Conditions
           </Link>

@@ -10,7 +10,7 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
 
   return (
     <section style={{ marginTop: "42px" }} aria-label="Frequently Asked Questions">
-      <h2 style={{ fontSize: "1.48rem", fontWeight: 700, marginBottom: "18px", color: "#111827" }}>
+      <h2 className="nt-headline-md" style={{ marginBottom: "18px" }}>
         Frequently Asked Questions
       </h2>
       <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
@@ -20,9 +20,11 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
             <div
               key={idx}
               style={{
-                borderRadius: "16px",
-                backgroundColor: isOpen ? "#FBF8F0" : "#FFFFFF",
-                border: isOpen ? "1.5px solid #18181B" : "1px solid #E7E5E0",
+                borderRadius: "20px",
+                backgroundColor: isOpen ? "#f7f4ec" : "#ffffff",
+                border: isOpen
+                  ? "1.5px solid #034f46"
+                  : "1px solid rgba(124, 124, 116, 0.35)",
                 overflow: "hidden",
                 transition: "background-color 180ms ease, border-color 180ms ease",
               }}
@@ -42,27 +44,27 @@ export function FaqAccordion({ faqs }: { faqs: BlogFaq[] }) {
                   border: "none",
                   cursor: "pointer",
                   textAlign: "left",
-                  color: "#111827",
+                  color: "#2a2825",
                 }}
               >
-                <span style={{ fontSize: "1rem", fontWeight: 700, lineHeight: 1.4 }}>
+                <span style={{ fontSize: "15.5px", fontWeight: 700, lineHeight: 1.4 }}>
                   {faq.question}
                 </span>
                 <span
                   aria-hidden="true"
                   style={{
-                    color: isOpen ? "#111827" : "#4B5563",
+                    color: isOpen ? "#034f46" : "#7c7c74",
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
                   }}
                 >
-                  {isOpen ? <Minus size={18} strokeWidth={2} /> : <Plus size={18} strokeWidth={2} />}
+                  {isOpen ? <Minus size={18} strokeWidth={2.2} /> : <Plus size={18} strokeWidth={2.2} />}
                 </span>
               </button>
               {isOpen && (
-                <div style={{ padding: "0 20px 18px 20px", fontSize: "0.94rem", fontWeight: 400, lineHeight: 1.68, color: "#4B5563" }}>
+                <div className="nt-body-md" style={{ padding: "0 20px 18px 20px", color: "#4a4742", lineHeight: 1.65 }}>
                   {faq.answer}
                 </div>
               )}

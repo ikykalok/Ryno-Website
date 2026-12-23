@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import { Courier_Prime, Manrope, Special_Elite } from "next/font/google";
 import Script from "next/script";
+import { SITE_NAME, SITE_URL } from "@/lib/site-config";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -9,18 +10,18 @@ const manrope = Manrope({
   variable: "--font-ui-sans",
 });
 
-const outfit = Outfit({
+const courierPrime = Courier_Prime({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["400", "700"],
   display: "swap",
-  variable: "--font-neo-display",
+  variable: "--font-notype-body",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const specialElite = Special_Elite({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400",
   display: "swap",
-  variable: "--font-neo-body",
+  variable: "--font-notype-display",
 });
 
 import "./globals.css";
@@ -28,7 +29,7 @@ import "@/styles/site.css";
 import "@/styles/sections.css";
 import "@/styles/dvd-section.css";
 import "@/styles/liquid-glass.css";
-import "@/styles/neo-brutalism.css";
+import "@/styles/notype-editorial.css";
 import { TrailerLightbox } from "@/components/TrailerLightbox";
 import { RuntimeLoader } from "@/components/RuntimeLoader";
 import { CustomScrollbar } from "@/components/CustomScrollbar";
@@ -41,10 +42,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tera-music-website.vercel.app"),
-  title: "Ryno Music — Your World of Sound",
+  metadataBase: new URL(SITE_URL),
+  title: "Ryno Music — Free Ad-Free Offline Android Music App",
   description:
-    "An open-source third-party YouTube Music client with offline playback, synchronized lyrics, zero ads, and real-time audio experiences.",
+    "Stream music ad-free on Android with Ryno Music. Download tracks for offline playback, follow synced lyrics, and join Listen Together rooms. Free & open source.",
+  alternates: {
+    canonical: SITE_URL,
+  },
   icons: {
     icon: [
       { url: "/assets/app-icon.png", sizes: "any", type: "image/png" },
@@ -54,17 +58,19 @@ export const metadata: Metadata = {
     apple: "/assets/app-icon.png",
   },
   openGraph: {
-    title: "Ryno Music — Your World of Sound",
+    type: "website",
+    url: SITE_URL,
+    title: "Ryno Music — Free Ad-Free Offline Android Music App",
     description:
-      "An open-source third-party YouTube Music client with offline playback, synchronized lyrics, zero ads, and real-time audio experiences.",
-    siteName: "Ryno Music",
+      "Stream music ad-free on Android with Ryno Music. Download tracks for offline playback, follow synced lyrics, and join Listen Together rooms. Free & open source.",
+    siteName: SITE_NAME,
     images: [{ url: "/assets/app-icon.png", width: 512, height: 512, alt: "Ryno Music" }],
   },
   twitter: {
-    card: "summary",
-    title: "Ryno Music — Your World of Sound",
+    card: "summary_large_image",
+    title: "Ryno Music — Free Ad-Free Offline Android Music App",
     description:
-      "An open-source third-party YouTube Music client with offline playback, synchronized lyrics, zero ads, and real-time audio experiences.",
+      "Stream music ad-free on Android with Ryno Music. Download tracks for offline playback, follow synced lyrics, and join Listen Together rooms. Free & open source.",
     images: ["/assets/app-icon.png"],
   },
   verification: {
@@ -78,7 +84,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`w-mod-js ${manrope.variable} ${outfit.variable} ${plusJakartaSans.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`w-mod-js ${manrope.variable} ${courierPrime.variable} ${specialElite.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
         <link rel="icon" type="image/png" sizes="48x48" href="/assets/app-icon.png" />

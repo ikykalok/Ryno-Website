@@ -37,20 +37,20 @@ const QUICK_GLANCE = [
   {
     title: "Zero Ad Trackers",
     desc: "No third-party ad networks, no analytics SDKs, and no behavioral profiling.",
-    tone: "np-card--mint",
-    icon: <Shield size={20} strokeWidth={2.2} />,
+    cardClass: "nt-card--fjord",
+    icon: <Shield size={19} strokeWidth={2.1} />,
   },
   {
     title: "On-Device Storage",
     desc: "Playlists, favorites, and offline songs stay strictly on your Android device.",
-    tone: "np-card--sky",
-    icon: <HardDrive size={20} strokeWidth={2.2} />,
+    cardClass: "nt-card--paper",
+    icon: <HardDrive size={19} strokeWidth={2.1} />,
   },
   {
     title: "Official GitHub Releases",
     desc: "Verified APKs distributed exclusively from ikykalok/Ryno-App Releases.",
-    tone: "np-card--peach",
-    icon: <Download size={20} strokeWidth={2.2} />,
+    cardClass: "nt-card--fjord",
+    icon: <Download size={19} strokeWidth={2.1} />,
   },
 ];
 
@@ -135,7 +135,7 @@ export default function PrivacyPolicyPage() {
       />
       <SiteNav />
       <main
-        className="neo-pastel-scope"
+        className="notype-editorial-scope"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -144,35 +144,35 @@ export default function PrivacyPolicyPage() {
           paddingRight: "16px",
         }}
       >
-        <div className="np-container np-container--narrow">
+        <div className="nt-container nt-container--narrow">
           <div style={{ marginBottom: "24px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
-            <Link href="/" prefetch={true} className="np-btn np-btn--white" style={{ padding: "8px 16px", fontSize: "0.86rem" }}>
-              <ArrowLeft size={16} strokeWidth={2.4} />
+            <Link href="/" prefetch={true} className="nt-btn-secondary" style={{ height: "38px", minHeight: "38px", padding: "0 16px", fontSize: "13.5px" }}>
+              <ArrowLeft size={15} strokeWidth={2.1} />
               Back to Home
             </Link>
-            <nav aria-label="Breadcrumb" style={{ fontSize: "0.84rem", fontWeight: 700, color: "#3F3F46" }}>
-              <Link href="/" style={{ color: "#111111", textDecoration: "none" }}>Home</Link>
+            <nav aria-label="Breadcrumb" style={{ fontSize: "13.5px", fontWeight: 700, color: "#7c7c74" }}>
+              <Link href="/" style={{ color: "#034f46", textDecoration: "none" }}>Home</Link>
               <span style={{ margin: "0 8px" }}>/</span>
               <span>Privacy Policy</span>
             </nav>
           </div>
 
-          {/* Pastel Hero Banner */}
+          {/* Editorial Hero Banner */}
           <div
-            className="np-card np-card--major np-card--lavender"
+            className="nt-card nt-card--fjord"
             style={{ padding: "clamp(22px, 4vw, 44px)", marginBottom: "28px" }}
           >
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px", marginBottom: "18px" }}>
-              <div className="np-icon-box" aria-hidden="true">
-                <FileText size={22} strokeWidth={2.2} />
-              </div>
-              <span className="np-pill np-pill--mint">PRIVACY FIRST</span>
-              <span className="np-pill np-pill--white">Effective / Last Updated: {EFFECTIVE_DATE}</span>
+              <span className="nt-pill nt-pill--fjord">
+                <FileText size={13} strokeWidth={2.1} />
+                PRIVACY FIRST
+              </span>
+              <span className="nt-pill">Effective / Last Updated: {EFFECTIVE_DATE}</span>
             </div>
-            <h1 className="np-title" style={{ marginBottom: "12px" }}>
+            <h1 className="nt-headline-lg" style={{ marginBottom: "12px" }}>
               Privacy Policy
             </h1>
-            <p className="np-subtitle">
+            <p className="nt-body-lg" style={{ color: "#4a4742" }}>
               Your listening belongs to you. Ryno Music is engineered from the ground up with zero invasive tracking, local-first storage, and transparent open-source APK builds.
             </p>
           </div>
@@ -189,17 +189,17 @@ export default function PrivacyPolicyPage() {
             {QUICK_GLANCE.map((item) => (
               <div
                 key={item.title}
-                className={`np-card ${item.tone}`}
+                className={`nt-card ${item.cardClass}`}
                 style={{ padding: "20px", display: "flex", flexDirection: "column", gap: "12px" }}
               >
-                <div className="np-icon-box" style={{ width: "40px", height: "40px" }}>
+                <div style={{ color: "#034f46", display: "inline-flex" }}>
                   {item.icon}
                 </div>
                 <div>
-                  <h2 style={{ fontSize: "1.02rem", fontWeight: 800, margin: "0 0 4px 0", color: "#111111" }}>
+                  <h2 style={{ fontSize: "16.5px", fontWeight: 700, margin: "0 0 4px 0", color: "#2a2825" }}>
                     {item.title}
                   </h2>
-                  <p style={{ fontSize: "0.88rem", fontWeight: 500, lineHeight: 1.5, margin: 0, color: "#27272A" }}>
+                  <p className="nt-body-sm" style={{ color: "#4a4742", lineHeight: 1.5 }}>
                     {item.desc}
                   </p>
                 </div>
@@ -210,10 +210,10 @@ export default function PrivacyPolicyPage() {
           {/* Jump-to-Section Table of Contents */}
           <nav
             aria-label="Privacy Policy Sections"
-            className="np-card np-card--white"
+            className="nt-card nt-card--paper"
             style={{ padding: "18px 22px", marginBottom: "24px" }}
           >
-            <div style={{ fontSize: "0.78rem", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "#4A5848", marginBottom: "12px" }}>
+            <div className="nt-label-sm" style={{ textTransform: "uppercase", letterSpacing: "0.08em", color: "#034f46", marginBottom: "12px" }}>
               Jump to Section
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -221,10 +221,10 @@ export default function PrivacyPolicyPage() {
                 <a
                   key={sec.num}
                   href={`#section-${sec.num}`}
-                  className="np-pill np-pill--white"
+                  className="nt-pill"
                   style={{
                     textDecoration: "none",
-                    fontSize: "0.74rem",
+                    fontSize: "12px",
                     padding: "6px 12px",
                     textTransform: "none",
                     letterSpacing: "0.01em",
@@ -242,18 +242,18 @@ export default function PrivacyPolicyPage() {
               <section
                 key={sec.num}
                 id={`section-${sec.num}`}
-                className="np-card np-card--white"
+                className="nt-card"
                 style={{ padding: "clamp(20px, 3vw, 28px)" }}
               >
                 <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", marginBottom: "10px" }}>
-                  <span className="np-pill np-pill--yellow" style={{ padding: "4px 12px", fontSize: "0.75rem" }}>
+                  <span className="nt-pill nt-pill--fjord-soft" style={{ padding: "4px 12px", fontSize: "12px" }}>
                     {sec.num}
                   </span>
-                  <h2 style={{ fontSize: "clamp(1.08rem, 2vw, 1.24rem)", fontWeight: 800, margin: 0, color: "#111111" }}>
+                  <h2 style={{ fontSize: "clamp(17px, 2vw, 20px)", fontWeight: 700, margin: 0, color: "#2a2825" }}>
                     {sec.title}
                   </h2>
                 </div>
-                <p style={{ fontSize: "0.96rem", fontWeight: 500, lineHeight: 1.7, margin: 0, color: "#27272A" }}>
+                <p className="nt-body-md" style={{ lineHeight: 1.7, color: "#4a4742" }}>
                   {sec.body}
                 </p>
               </section>
@@ -262,7 +262,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Helpful Action Footer Card */}
           <div
-            className="np-card np-card--mint"
+            className="nt-card nt-card--fjord"
             style={{
               padding: "22px 24px",
               display: "flex",
@@ -273,22 +273,22 @@ export default function PrivacyPolicyPage() {
             }}
           >
             <div>
-              <h2 style={{ fontSize: "1.08rem", fontWeight: 800, margin: "0 0 4px 0", color: "#111111" }}>
+              <h2 style={{ fontSize: "18px", fontWeight: 700, margin: "0 0 4px 0", color: "#2a2825" }}>
                 Verify before you install
               </h2>
-              <p style={{ fontSize: "0.9rem", fontWeight: 500, margin: 0, color: "#27272A" }}>
+              <p className="nt-body-sm" style={{ color: "#4a4742" }}>
                 Inspect VirusTotal scan results or download the official APK directly from GitHub Releases.
               </p>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-              <Link href="/virustotal" prefetch={true} className="np-btn np-btn--mint" style={{ padding: "10px 18px", fontSize: "0.88rem" }}>
-                <ShieldCheck size={16} strokeWidth={2.2} />
+              <Link href="/virustotal" prefetch={true} className="nt-btn-primary" style={{ height: "38px", minHeight: "38px", padding: "0 16px", fontSize: "13.5px" }}>
+                <ShieldCheck size={15} strokeWidth={2.1} />
                 VirusTotal Check
               </Link>
-              <a href={RELEASES_LATEST_URL} target="_blank" rel="noopener noreferrer" className="np-btn np-btn--white" style={{ padding: "10px 18px", fontSize: "0.88rem" }}>
+              <a href={RELEASES_LATEST_URL} target="_blank" rel="noopener noreferrer" className="nt-btn-secondary" style={{ height: "38px", minHeight: "38px", padding: "0 16px", fontSize: "13.5px" }}>
                 GitHub Releases
               </a>
-              <a href={APP_REPO_URL} target="_blank" rel="noopener noreferrer" className="np-btn np-btn--white" style={{ padding: "10px 18px", fontSize: "0.88rem" }}>
+              <a href={APP_REPO_URL} target="_blank" rel="noopener noreferrer" className="nt-btn-secondary" style={{ height: "38px", minHeight: "38px", padding: "0 16px", fontSize: "13.5px" }}>
                 Source Repo
               </a>
             </div>

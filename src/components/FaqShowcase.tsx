@@ -11,16 +11,14 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
   return (
     <section
       id="faq"
-      className={`np-section ${className}`}
+      className={`nt-section ${className}`}
       aria-label="Frequently Asked Questions"
     >
-      <div className="np-container np-container--narrow">
-        {/* Clean Centered Heading */}
-        <div style={{ marginBottom: "32px", textAlign: "center" }}>
-          <h2 className="np-title">Straight answers</h2>
+      <div className="nt-container nt-container--narrow">
+        <div style={{ marginBottom: "30px", textAlign: "center" }}>
+          <h2 className="nt-headline-md">Straight answers</h2>
         </div>
 
-        {/* Stacked Minimalist Accordion Cards (Matching 3rd & 4th Reference Images) */}
         <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
           {HOMEPAGE_FAQS.map((item) => {
             const isOpen = openId === item.id;
@@ -28,9 +26,11 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
               <div
                 key={item.id}
                 style={{
-                  borderRadius: "16px",
-                  backgroundColor: isOpen ? "#FBF8F0" : "#FFFFFF",
-                  border: isOpen ? "1.5px solid #18181B" : "1px solid #E7E5E0",
+                  borderRadius: "20px",
+                  backgroundColor: isOpen ? "#f7f4ec" : "#ffffff",
+                  border: isOpen
+                    ? "1.5px solid #034f46"
+                    : "1px solid rgba(124, 124, 116, 0.35)",
                   overflow: "hidden",
                   transition: "background-color 180ms ease, border-color 180ms ease",
                 }}
@@ -50,15 +50,14 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
                     border: "none",
                     cursor: "pointer",
                     textAlign: "left",
-                    color: "#111827",
+                    color: "#2a2825",
                   }}
                 >
                   <span
                     style={{
-                      fontSize: "1rem",
+                      fontSize: "16px",
                       fontWeight: 700,
                       lineHeight: 1.4,
-                      letterSpacing: "-0.01em",
                     }}
                   >
                     {item.question}
@@ -71,25 +70,24 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
                       alignItems: "center",
                       justifyContent: "center",
                       flexShrink: 0,
-                      color: isOpen ? "#111827" : "#4B5563",
+                      color: isOpen ? "#034f46" : "#7c7c74",
                     }}
                   >
                     {isOpen ? (
-                      <Minus size={18} strokeWidth={2} />
+                      <Minus size={18} strokeWidth={2.2} />
                     ) : (
-                      <Plus size={18} strokeWidth={2} />
+                      <Plus size={18} strokeWidth={2.2} />
                     )}
                   </span>
                 </button>
 
                 {isOpen && (
                   <div
+                    className="nt-body-md"
                     style={{
                       padding: "0 22px 20px 22px",
-                      fontSize: "0.95rem",
-                      fontWeight: 400,
+                      color: "#4a4742",
                       lineHeight: 1.65,
-                      color: "#4B5563",
                     }}
                   >
                     <p style={{ margin: 0 }}>{item.answer}</p>
@@ -97,10 +95,10 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
                       <div style={{ marginTop: "14px" }}>
                         <Link
                           href="/virustotal"
-                          className="np-btn np-btn--mint"
-                          style={{ padding: "8px 16px", fontSize: "0.85rem" }}
+                          className="nt-btn-secondary"
+                          style={{ height: "38px", minHeight: "38px", padding: "0 16px", fontSize: "13.5px" }}
                         >
-                          <ShieldCheck size={15} strokeWidth={2.2} />
+                          <ShieldCheck size={15} strokeWidth={2.1} />
                           View VirusTotal Scan Report
                         </Link>
                       </div>

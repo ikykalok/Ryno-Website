@@ -1,0 +1,851 @@
+/* ════════════════════════════════════════════════════════════════════════
+   RYNO MUSIC — NOTYPE EDITORIAL DESIGN SYSTEM
+   Strictly scoped to .notype-editorial-scope.
+   Never leaks to Loading Screen, Navigation Bar, Hero, or DVD Section.
+   ════════════════════════════════════════════════════════════════════════ */
+
+.notype-editorial-scope {
+  --nt-bg: #efeadf;
+  --nt-bg-inset: #e6e2d3;
+  --nt-bg-tint: #f7f4ec;
+  --nt-bg-fjord-tint: #e8ece9;
+  --nt-primary: #034f46;
+  --nt-secondary: #162f2b;
+  --nt-tertiary: #7c7c74;
+  --nt-surface: #ffffff;
+  --nt-on-surface: #2a2825;
+  --nt-text: #2a2825;
+  --nt-error: #a94442;
+
+  --nt-hairline: 1px solid rgba(124, 124, 116, 0.35);
+  --nt-hairline-strong: 1px solid rgba(42, 40, 37, 0.78);
+  --nt-font-body: var(--font-notype-body), "Courier Prime", "Courier New", monospace;
+  --nt-font-display: var(--font-notype-display), "Special Elite", "Courier Prime", monospace;
+
+  background-color: var(--nt-bg);
+  background-image: radial-gradient(rgba(42, 40, 37, 0.04) 0.75px, transparent 0.75px);
+  background-size: 14px 14px;
+  color: var(--nt-text);
+  font-family: var(--nt-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.notype-editorial-scope *,
+.notype-editorial-scope *::before,
+.notype-editorial-scope *::after {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* ─── Typography Scale (notype.io-DESIGN.md) ──────────────────────────── */
+.notype-editorial-scope .nt-headline-display {
+  font-family: var(--nt-font-body);
+  font-size: clamp(44px, 8vw, 80px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0px;
+  color: var(--nt-primary);
+  margin: 0;
+}
+
+.notype-editorial-scope .nt-headline-lg {
+  font-family: var(--nt-font-display);
+  font-size: clamp(30px, 4.8vw, 53px);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--nt-text);
+  margin: 0;
+}
+
+.notype-editorial-scope .nt-headline-md {
+  font-family: var(--nt-font-display);
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--nt-text);
+  margin: 0;
+}
+
+.notype-editorial-scope .nt-headline-sm {
+  font-family: var(--nt-font-body);
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 700;
+  line-height: 1.33;
+  letter-spacing: 0px;
+  color: var(--nt-text);
+  margin: 0;
+}
+
+.notype-editorial-scope .nt-body-lg {
+  font-family: var(--nt-font-body);
+  font-size: clamp(16px, 1.8vw, 18px);
+  font-weight: 400;
+  line-height: 1.56;
+  color: var(--nt-text);
+  margin: 0;
+}
+
+.notype-editorial-scope .nt-body-md {
+  font-family: var(--nt-font-body);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--nt-text);
+  margin: 0;
+}
+
+.notype-editorial-scope .nt-body-sm {
+  font-family: var(--nt-font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--nt-tertiary);
+  margin: 0;
+}
+
+.notype-editorial-scope .nt-label-lg {
+  font-family: var(--nt-font-body);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.notype-editorial-scope .nt-label-md {
+  font-family: var(--nt-font-body);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.notype-editorial-scope .nt-label-sm {
+  font-family: var(--nt-font-body);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.notype-editorial-scope code,
+.notype-editorial-scope pre,
+.notype-editorial-scope .nt-mono {
+  font-family: var(--nt-font-body);
+}
+
+/* ─── Sections & Containers ───────────────────────────────────────────── */
+.notype-editorial-scope .nt-section {
+  position: relative;
+  width: 100%;
+  padding: 68px 24px;
+  overflow-x: clip;
+  scroll-margin-top: 96px;
+}
+
+.notype-editorial-scope .nt-section--hero {
+  padding: 84px 20px 0 20px;
+}
+
+.notype-editorial-scope [id^="section-"] {
+  scroll-margin-top: 100px;
+}
+
+.notype-editorial-scope .nt-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.notype-editorial-scope .nt-container--narrow {
+  max-width: 880px;
+}
+
+/* ─── Buttons (notype.io-DESIGN.md) ──────────────────────────────────── */
+.notype-editorial-scope .nt-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  background-color: var(--nt-on-surface);
+  color: var(--nt-surface);
+  border: 1px solid var(--nt-on-surface);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.notype-editorial-scope .nt-btn-primary:hover {
+  background-color: var(--nt-secondary);
+  border-color: var(--nt-secondary);
+  transform: translateY(-1px);
+}
+
+.notype-editorial-scope .nt-btn-primary:active {
+  transform: translateY(0);
+}
+
+.notype-editorial-scope .nt-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: var(--nt-on-surface);
+  border: var(--nt-hairline-strong);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.notype-editorial-scope .nt-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.72);
+  border-color: var(--nt-primary);
+  color: var(--nt-primary);
+  transform: translateY(-1px);
+}
+
+.notype-editorial-scope .nt-btn-secondary:active {
+  transform: translateY(0);
+}
+
+.notype-editorial-scope .nt-btn-secondary--active {
+  background-color: var(--nt-primary);
+  border-color: var(--nt-primary);
+  color: var(--nt-surface);
+}
+
+.notype-editorial-scope .nt-btn-secondary--active:hover {
+  background-color: var(--nt-secondary);
+  border-color: var(--nt-secondary);
+  color: var(--nt-surface);
+}
+
+.notype-editorial-scope .nt-btn-tertiary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 0;
+  background-color: transparent;
+  border: none;
+  color: var(--nt-primary);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 20px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(3, 79, 70, 0.7);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.notype-editorial-scope .nt-btn-tertiary:hover {
+  color: var(--nt-secondary);
+  text-decoration-color: var(--nt-secondary);
+}
+
+.notype-editorial-scope .nt-btn-icon {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 9999px;
+}
+
+/* ─── Cards, Pills & Inputs ───────────────────────────────────────────── */
+.notype-editorial-scope .nt-card {
+  position: relative;
+  background-color: var(--nt-surface);
+  color: var(--nt-on-surface);
+  border-radius: 20px;
+  border: var(--nt-hairline);
+  padding: 20px;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.notype-editorial-scope .nt-card--interactive:hover {
+  border-color: rgba(3, 79, 70, 0.55);
+  transform: translateY(-2px);
+}
+
+.notype-editorial-scope .nt-card--paper {
+  background-color: var(--nt-bg-tint);
+}
+
+.notype-editorial-scope .nt-card--fjord {
+  background-color: var(--nt-bg-fjord-tint);
+  border-color: rgba(3, 79, 70, 0.25);
+}
+
+.notype-editorial-scope .nt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: var(--nt-hairline);
+  background-color: var(--nt-surface);
+  color: var(--nt-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.notype-editorial-scope .nt-pill--fjord {
+  background-color: var(--nt-primary);
+  border-color: var(--nt-primary);
+  color: var(--nt-surface);
+}
+
+.notype-editorial-scope .nt-pill--fjord-soft {
+  background-color: var(--nt-bg-fjord-tint);
+  border-color: rgba(3, 79, 70, 0.3);
+  color: var(--nt-primary);
+}
+
+.notype-editorial-scope .nt-input {
+  width: 100%;
+  background-color: var(--nt-surface);
+  color: var(--nt-on-surface);
+  border: 1px solid rgba(124, 124, 116, 0.45);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 15.5px;
+  line-height: 23.25px;
+  outline: none;
+  transition: border-color 160ms ease;
+}
+
+.notype-editorial-scope .nt-input:focus {
+  border-color: var(--nt-primary);
+}
+
+/* ─── Architectural Blueprint Hero (Matching Notype Reference Image) ──── */
+.notype-editorial-scope .nt-hero-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.notype-editorial-scope .nt-wordmark-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 36px;
+  margin-top: 8px;
+  margin-bottom: 10px;
+}
+
+.notype-editorial-scope .nt-guide-h {
+  position: absolute;
+  left: -24px;
+  right: -24px;
+  height: 1px;
+  background-color: rgba(124, 124, 116, 0.32);
+  pointer-events: none;
+}
+
+.notype-editorial-scope .nt-guide-h--top {
+  top: 12px;
+}
+
+.notype-editorial-scope .nt-guide-h--bottom {
+  bottom: 12px;
+}
+
+.notype-editorial-scope .nt-guide-v {
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  width: 1px;
+  background-color: rgba(124, 124, 116, 0.32);
+  pointer-events: none;
+}
+
+.notype-editorial-scope .nt-guide-v--left {
+  left: 20px;
+}
+
+.notype-editorial-scope .nt-guide-v--right {
+  right: 20px;
+}
+
+.notype-editorial-scope .nt-corner-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background-color: var(--nt-tertiary);
+  pointer-events: none;
+}
+
+.notype-editorial-scope .nt-wordmark-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2px, 0.6vw, 6px);
+  font-family: var(--nt-font-body);
+  font-weight: 700;
+  font-size: clamp(56px, 12vw, 118px);
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: var(--nt-primary);
+  user-select: none;
+}
+
+.notype-editorial-scope .nt-wordmark-o {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.82em;
+  height: 0.82em;
+  border-radius: 9999px;
+  background-color: var(--nt-primary);
+  color: var(--nt-bg);
+  margin: 0 0.02em;
+  flex-shrink: 0;
+}
+
+.notype-editorial-scope .nt-stamp-tile {
+  position: absolute;
+  top: -6px;
+  right: -12px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(124, 124, 116, 0.45);
+  background-color: rgba(239, 234, 223, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(6deg);
+}
+
+.notype-editorial-scope .nt-stamp-tile-inner {
+  width: 26px;
+  height: 22px;
+  border-radius: 5px;
+  background-color: var(--nt-primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notype-editorial-scope .nt-tagline-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 26px;
+  border: 1px solid rgba(124, 124, 116, 0.34);
+  margin-bottom: 26px;
+}
+
+.notype-editorial-scope .nt-tagline-badge {
+  position: absolute;
+  left: -32px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-7deg);
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(124, 124, 116, 0.45);
+  background-color: var(--nt-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notype-editorial-scope .nt-tagline-badge-inner {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background-color: var(--nt-secondary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Bottom Curved Fan-of-Icons & Tactile Keycap Stage ───────────────── */
+.notype-editorial-scope .nt-analog-stage {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  margin: 44px auto 0 auto;
+  padding-top: 74px;
+  padding-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.notype-editorial-scope .nt-oval-base {
+  position: relative;
+  width: min(760px, 96%);
+  padding: 58px 20px 30px 20px;
+  background-color: var(--nt-bg-inset);
+  border-radius: 50% 50% 24px 24px / 70px 70px 24px 24px;
+  border-top: 1px solid rgba(124, 124, 116, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.notype-editorial-scope .nt-icon-arc {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 18px);
+  margin-top: -88px;
+  margin-bottom: 24px;
+  flex-wrap: nowrap;
+}
+
+.notype-editorial-scope .nt-arc-tile {
+  width: clamp(38px, 6vw, 48px);
+  height: clamp(38px, 6vw, 48px);
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(42, 40, 37, 0.22);
+  transform: translateY(var(--arc-y, 0px)) rotate(var(--arc-r, 0deg));
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+  cursor: default;
+  flex-shrink: 0;
+}
+
+.notype-editorial-scope .nt-arc-tile:hover {
+  transform: translateY(calc(var(--arc-y, 0px) - 5px)) rotate(0deg) scale(1.08);
+  z-index: 10;
+}
+
+.notype-editorial-scope .nt-arc-tile--fjord {
+  background-color: var(--nt-primary);
+  border-color: var(--nt-primary);
+  color: #ffffff;
+}
+
+.notype-editorial-scope .nt-arc-tile--lacquer {
+  background-color: var(--nt-secondary);
+  border-color: var(--nt-secondary);
+  color: #ffffff;
+}
+
+.notype-editorial-scope .nt-arc-tile--charcoal {
+  background-color: var(--nt-text);
+  border-color: var(--nt-text);
+  color: #ffffff;
+}
+
+.notype-editorial-scope .nt-arc-tile--paper {
+  background-color: var(--nt-surface);
+  border-color: rgba(42, 40, 37, 0.55);
+  color: var(--nt-text);
+}
+
+/* Tactile Dotted-Bevel Keycap Centerpiece */
+.notype-editorial-scope .nt-keycap {
+  position: relative;
+  width: 148px;
+  height: 126px;
+  border-radius: 26px;
+  background-color: #d8d1c2;
+  background-image: radial-gradient(rgba(42, 40, 37, 0.42) 1px, transparent 1px);
+  background-size: 6px 6px;
+  border: 1.5px solid var(--nt-text);
+  padding: 13px 13px 18px 13px;
+  box-shadow: 0 7px 0 var(--nt-text);
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.notype-editorial-scope .nt-keycap:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 0 var(--nt-text);
+}
+
+.notype-editorial-scope .nt-keycap:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 var(--nt-text);
+}
+
+.notype-editorial-scope .nt-keycap-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  background-color: var(--nt-bg);
+  border: 1px solid rgba(124, 124, 116, 0.45);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+/* ─── Tilted Slim-Bezel Phone Mockup & rAF Marquee ────────────────────── */
+.notype-editorial-scope .nt-marquee-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 36px 0 44px 0;
+}
+
+.notype-editorial-scope .nt-marquee-fade-left,
+.notype-editorial-scope .nt-marquee-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(24px, 5vw, 88px);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.notype-editorial-scope .nt-marquee-fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--nt-bg) 0%, rgba(239, 234, 223, 0) 100%);
+}
+
+.notype-editorial-scope .nt-marquee-fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--nt-bg) 0%, rgba(239, 234, 223, 0) 100%);
+}
+
+.notype-editorial-scope .nt-marquee-track {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  width: max-content;
+  will-change: transform;
+}
+
+.notype-editorial-scope .nt-phone-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.notype-editorial-scope .nt-phone-slim {
+  position: relative;
+  width: 165px;
+  background-color: var(--nt-secondary);
+  padding: 5px;
+  border-radius: 30px;
+  border: 1px solid rgba(42, 40, 37, 0.35);
+  transform: rotate(2.5deg) scale(1);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+  cursor: pointer;
+}
+
+.notype-editorial-scope .nt-phone-slim:hover {
+  transform: rotate(0deg) scale(1.05);
+  z-index: 30;
+}
+
+.notype-editorial-scope .nt-phone-slim-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 25px;
+  overflow: hidden;
+  background-color: #162f2b;
+}
+
+.notype-editorial-scope .nt-phone-punchhole {
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #162f2b;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.notype-editorial-scope .nt-phone-caption {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--nt-tertiary);
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .notype-editorial-scope .nt-phone-slim {
+    width: 200px;
+    padding: 6px;
+  }
+  .notype-editorial-scope .nt-marquee-track {
+    gap: 28px;
+  }
+}
+
+@media (min-width: 768px) {
+  .notype-editorial-scope .nt-phone-slim {
+    width: 220px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .notype-editorial-scope .nt-phone-slim {
+    width: 240px;
+  }
+}
+
+/* ─── Multi-Size Editorial Bento Features Grid ────────────────────────── */
+.notype-editorial-scope .nt-bento-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.notype-editorial-scope .nt-bento-card {
+  border-radius: 20px;
+  border: var(--nt-hairline);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.notype-editorial-scope .nt-bento-card:hover {
+  border-color: rgba(3, 79, 70, 0.55);
+  transform: translateY(-2px);
+}
+
+.notype-editorial-scope .nt-span-2 {
+  grid-column: span 2 / span 2;
+}
+
+.notype-editorial-scope .nt-span-1 {
+  grid-column: span 1 / span 1;
+}
+
+@media (min-width: 1024px) {
+  .notype-editorial-scope .nt-bento-features {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .notype-editorial-scope .nt-bento-card {
+    padding: 24px;
+  }
+  .notype-editorial-scope .nt-lg-span-6 {
+    grid-column: span 6 / span 6;
+  }
+  .notype-editorial-scope .nt-lg-span-3 {
+    grid-column: span 3 / span 3;
+  }
+}
+
+.notype-editorial-scope .nt-support-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 22px;
+}
+
+@media (min-width: 960px) {
+  .notype-editorial-scope .nt-support-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ─── Mobile Adjustments (320px–768px) ────────────────────────────────── */
+@media (max-width: 768px) {
+  .notype-editorial-scope .nt-section {
+    padding: 50px 16px;
+    scroll-margin-top: 80px;
+  }
+  .notype-editorial-scope .nt-section--hero {
+    padding: 64px 16px 0 16px;
+  }
+  .notype-editorial-scope .nt-tagline-badge {
+    display: none;
+  }
+  .notype-editorial-scope .nt-stamp-tile {
+    right: -4px;
+    width: 34px;
+    height: 34px;
+  }
+  .notype-editorial-scope .nt-stamp-tile-inner {
+    width: 20px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .notype-editorial-scope .nt-wordmark-stage {
+    padding: 12px 18px;
+  }
+  .notype-editorial-scope .nt-guide-h {
+    left: -8px;
+    right: -8px;
+  }
+  .notype-editorial-scope .nt-guide-v--left {
+    left: 8px;
+  }
+  .notype-editorial-scope .nt-guide-v--right {
+    right: 8px;
+  }
+  .notype-editorial-scope .nt-icon-arc {
+    gap: 6px;
+    margin-top: -78px;
+  }
+  .notype-editorial-scope .nt-arc-tile {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+  .notype-editorial-scope .nt-keycap {
+    width: 132px;
+    height: 112px;
+  }
+}
+
+@media (max-width: 360px) {
+  .notype-editorial-scope .nt-section {
+    padding: 42px 12px;
+  }
+  .notype-editorial-scope .nt-bento-features {
+    grid-template-columns: 1fr;
+  }
+  .notype-editorial-scope .nt-span-2,
+  .notype-editorial-scope .nt-span-1 {
+    grid-column: span 1 / span 1;
+  }
+  .notype-editorial-scope .nt-arc-tile {
+    width: 30px;
+    height: 30px;
+  }
+}

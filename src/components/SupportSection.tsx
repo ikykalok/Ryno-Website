@@ -61,17 +61,17 @@ export function SupportSection({ className = "" }: { className?: string }) {
     <section
       id="about"
       data-anchor="support"
-      className={`np-section ${className}`}
+      className={`nt-section ${className}`}
       aria-label="About Alok and Support Ryno Music"
     >
       <div id="support" style={{ position: "relative", top: "-90px" }} aria-hidden="true" />
-      <div className="np-container">
-        <div className="np-support-grid">
+      <div className="nt-container">
+        <div className="nt-support-grid">
           {/* Card 1 (LEFT): About Alok */}
           <div
-            className="np-card np-card--major np-card--lavender"
+            className="nt-card"
             style={{
-              padding: "clamp(26px, 4vw, 40px)",
+              padding: "clamp(24px, 4vw, 38px)",
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
@@ -79,17 +79,17 @@ export function SupportSection({ className = "" }: { className?: string }) {
             }}
           >
             <div>
-              <span className="np-pill np-pill--white" style={{ marginBottom: "14px" }}>
-                <Sparkles size={14} strokeWidth={2.4} />
+              <span className="nt-pill" style={{ marginBottom: "14px" }}>
+                <Sparkles size={13} strokeWidth={2.1} />
                 Built By A Student
               </span>
               <h2
-                className="np-title"
-                style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.35rem)", marginBottom: "12px" }}
+                className="nt-headline-md"
+                style={{ marginBottom: "12px" }}
               >
                 Hi, I&apos;m Alok.
               </h2>
-              <p className="np-subtitle" style={{ fontSize: "0.98rem" }}>
+              <p className="nt-body-md" style={{ color: "#4a4742", lineHeight: 1.65 }}>
                 I&apos;m a student and independent Android developer building Ryno Music for listeners who want fast, ad-free playback, offline downloads, and open-source transparency without tracking SDKs.
               </p>
             </div>
@@ -99,8 +99,7 @@ export function SupportSection({ className = "" }: { className?: string }) {
                 href="https://github.com/ikykalok"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="np-btn np-btn--white"
-                style={{ padding: "11px 20px", fontSize: "0.92rem" }}
+                className="nt-btn-secondary"
               >
                 <GithubIcon />
                 GitHub
@@ -110,11 +109,7 @@ export function SupportSection({ className = "" }: { className?: string }) {
                 href="https://www.instagram.com/ikyk.alok?cnvx=aW5xdm51YTF4Yjh3"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="np-btn np-btn--lavender"
-                style={{
-                  padding: "11px 20px",
-                  fontSize: "0.92rem",
-                }}
+                className="nt-btn-secondary"
               >
                 <InstagramIcon />
                 Instagram
@@ -124,9 +119,9 @@ export function SupportSection({ className = "" }: { className?: string }) {
 
           {/* Card 2 (RIGHT): Download & Support */}
           <div
-            className="np-card np-card--major np-card--mint"
+            className="nt-card nt-card--fjord"
             style={{
-              padding: "clamp(26px, 4vw, 40px)",
+              padding: "clamp(24px, 4vw, 38px)",
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
@@ -134,17 +129,17 @@ export function SupportSection({ className = "" }: { className?: string }) {
             }}
           >
             <div>
-              <span className="np-pill np-pill--white" style={{ marginBottom: "14px" }}>
-                <Heart size={14} strokeWidth={2.4} />
+              <span className="nt-pill nt-pill--fjord-soft" style={{ marginBottom: "14px" }}>
+                <Heart size={13} strokeWidth={2.1} />
                 Ready To Listen?
               </span>
               <h2
-                className="np-title"
-                style={{ fontSize: "clamp(1.75rem, 3.2vw, 2.35rem)", marginBottom: "12px" }}
+                className="nt-headline-md"
+                style={{ marginBottom: "12px" }}
               >
                 Get Ryno Music on Android.
               </h2>
-              <p className="np-subtitle" style={{ fontSize: "0.98rem" }}>
+              <p className="nt-body-md" style={{ color: "#4a4742", lineHeight: 1.65 }}>
                 Download the latest verified APK release directly, or fuel independent open-source development.
               </p>
             </div>
@@ -156,10 +151,9 @@ export function SupportSection({ className = "" }: { className?: string }) {
                 target={hasApk ? undefined : "_blank"}
                 rel={hasApk ? undefined : "noopener noreferrer"}
                 data-download-apk
-                className="np-btn"
-                style={{ padding: "12px 22px", fontSize: "0.94rem" }}
+                className="nt-btn-primary"
               >
-                <Download size={17} strokeWidth={2.2} />
+                <Download size={16} strokeWidth={2.2} />
                 Download App
               </a>
 
@@ -167,23 +161,19 @@ export function SupportSection({ className = "" }: { className?: string }) {
                 href="https://buymeacoffee.com/ikyk"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="np-btn np-btn--coffee"
-                style={{
-                  padding: "12px 20px",
-                  fontSize: "0.92rem",
-                }}
+                className="nt-btn-secondary"
               >
-                <Coffee size={17} strokeWidth={2.4} />
+                <Coffee size={16} strokeWidth={2.1} />
                 Buy Me a Coffee
               </a>
 
               <button
                 type="button"
                 onClick={handleCopyUpi}
-                className={`np-btn ${copied ? "np-btn--mint" : "np-btn--sky"}`}
-                style={{ padding: "11px 18px", fontSize: "0.88rem" }}
+                className={`nt-btn-secondary ${copied ? "nt-btn-secondary--active" : ""}`}
+                style={{ fontSize: "13.5px" }}
               >
-                {copied ? <Check size={15} strokeWidth={2.5} /> : <Copy size={15} strokeWidth={2.4} />}
+                {copied ? <Check size={15} strokeWidth={2.3} /> : <Copy size={15} strokeWidth={2.1} />}
                 {copied ? "UPI Copied!" : `Support (${upiId})`}
               </button>
             </div>

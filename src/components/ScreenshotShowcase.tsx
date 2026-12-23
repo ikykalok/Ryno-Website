@@ -88,12 +88,12 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
   return (
     <section
       id="screenshots"
-      className={`np-section np-section--alt ${className}`}
+      className={`nt-section ${className}`}
       style={{ paddingLeft: 0, paddingRight: 0 }}
       aria-label="App Screenshots Showcase"
     >
-      {/* Header Row with Chunky Circular Arrow Buttons */}
-      <div className="np-container" style={{ paddingLeft: "24px", paddingRight: "24px", marginBottom: "8px" }}>
+      {/* Header Row with Circular Outline Arrow Buttons */}
+      <div className="nt-container" style={{ paddingLeft: "24px", paddingRight: "24px", marginBottom: "8px" }}>
         <div
           style={{
             display: "flex",
@@ -104,11 +104,13 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
           }}
         >
           <div>
-            <span className="np-pill np-pill--sky" style={{ marginBottom: "14px" }}>
-              <Smartphone size={14} strokeWidth={2.4} />
+            <span className="nt-pill nt-pill--fjord-soft" style={{ marginBottom: "12px" }}>
+              <Smartphone size={13} strokeWidth={2.2} />
               Inside The App
             </span>
-            <h2 className="np-title">See it in action.</h2>
+            <h2 className="nt-headline-md" style={{ borderBottom: "1px solid rgba(124, 124, 116, 0.35)", paddingBottom: "8px" }}>
+              See it in action.
+            </h2>
           </div>
 
           <div
@@ -120,52 +122,52 @@ export function ScreenshotShowcase({ className = "" }: { className?: string }) {
               type="button"
               onClick={() => handleStep("prev")}
               aria-label="Previous screenshot"
-              className="np-btn np-btn--white np-btn-icon"
+              className="nt-btn-secondary nt-btn-icon"
             >
-              <ChevronLeft size={19} strokeWidth={2.2} />
+              <ChevronLeft size={19} strokeWidth={2.1} />
             </button>
             <button
               type="button"
               onClick={() => handleStep("next")}
               aria-label="Next screenshot"
-              className="np-btn np-btn--white np-btn-icon"
+              className="nt-btn-secondary nt-btn-icon"
             >
-              <ChevronRight size={19} strokeWidth={2.2} />
+              <ChevronRight size={19} strokeWidth={2.1} />
             </button>
           </div>
         </div>
       </div>
 
       {/* Edge-to-Edge rAF Marquee Viewport */}
-      <div className="np-marquee-viewport">
-        <div className="np-marquee-fade-left" aria-hidden="true" />
-        <div className="np-marquee-fade-right" aria-hidden="true" />
+      <div className="nt-marquee-viewport">
+        <div className="nt-marquee-fade-left" aria-hidden="true" />
+        <div className="nt-marquee-fade-right" aria-hidden="true" />
 
-        <div ref={trackRef} className="np-marquee-track">
+        <div ref={trackRef} className="nt-marquee-track">
           {MARQUEE_ITEMS.map((shot, idx) => (
             <div
               key={`${shot.id}-${idx}`}
-              className="np-phone-item"
+              className="nt-phone-item"
               onMouseEnter={() => { isPausedRef.current = true; }}
               onMouseLeave={() => { isPausedRef.current = false; }}
               onTouchStart={() => { isPausedRef.current = true; }}
               onTouchEnd={() => { isPausedRef.current = false; }}
             >
-              <div className="np-phone-slim">
-                <div className="np-phone-slim-screen">
-                  <div className="np-phone-punchhole" aria-hidden="true" />
+              <div className="nt-phone-slim">
+                <div className="nt-phone-slim-screen">
+                  <div className="nt-phone-punchhole" aria-hidden="true" />
                   <Image
                     src={shot.src}
                     alt={`${shot.name} screen in Ryno Music Android app`}
                     fill
-                    sizes="(max-width: 640px) 165px, (max-width: 1024px) 224px, 244px"
+                    sizes="(max-width: 640px) 165px, (max-width: 1024px) 220px, 240px"
                     loading="lazy"
                     decoding="async"
                     style={{ objectFit: "cover" }}
                   />
                 </div>
               </div>
-              <span className="np-phone-caption">{shot.name}</span>
+              <span className="nt-phone-caption">{shot.name}</span>
             </div>
           ))}
         </div>

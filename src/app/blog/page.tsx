@@ -80,7 +80,7 @@ export default function BlogIndexPage() {
     <>
       <SiteNav />
       <main
-        className="neo-pastel-scope"
+        className="notype-editorial-scope"
         style={{
           minHeight: "100vh",
           paddingTop: "110px",
@@ -93,34 +93,33 @@ export default function BlogIndexPage() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(blogIndexJsonLd) }}
         />
-        <div className="np-container">
+        <div className="nt-container">
           <div style={{ marginBottom: "22px" }}>
-            <Link href="/" className="np-btn np-btn--white" style={{ padding: "8px 16px", fontSize: "0.86rem" }}>
-              <ArrowLeft size={16} strokeWidth={2.4} />
+            <Link href="/" prefetch={true} className="nt-btn-secondary" style={{ height: "38px", minHeight: "38px", padding: "0 16px", fontSize: "13.5px" }}>
+              <ArrowLeft size={15} strokeWidth={2.1} />
               Back to Home
             </Link>
           </div>
 
-          {/* Blog Hero Banner */}
+          {/* Editorial Blog Hero Banner */}
           <div
-            className="np-card np-card--major"
+            className="nt-card nt-card--fjord"
             style={{
               padding: "clamp(24px, 4vw, 44px)",
               marginBottom: "32px",
-              background: "linear-gradient(135deg, #FFFDF4 0%, #F9FAFF 50%, #F3FBF7 100%)",
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "14px" }}>
-              <span className="np-pill np-pill--white">
-                <BookOpen size={14} strokeWidth={2.4} />
+            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px", marginBottom: "14px" }}>
+              <span className="nt-pill">
+                <BookOpen size={13} strokeWidth={2.1} />
                 Ryno Music Editorial
               </span>
-              <span className="np-pill np-pill--mint">{posts.length} Guides</span>
+              <span className="nt-pill nt-pill--fjord">{posts.length} Guides</span>
             </div>
-            <h1 className="np-title" style={{ marginBottom: "10px" }}>
+            <h1 className="nt-headline-lg" style={{ marginBottom: "10px" }}>
               The Android Audio &amp; Offline Music Library
             </h1>
-            <p className="np-subtitle">
+            <p className="nt-body-lg" style={{ color: "#4a4742", maxWidth: "700px" }}>
               Step-by-step guides on offline Android playback, synced karaoke lyrics, Listen Together rooms, battery fixes, and VirusTotal APK verification.
             </p>
           </div>

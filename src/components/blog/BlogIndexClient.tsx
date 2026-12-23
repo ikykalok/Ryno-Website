@@ -7,17 +7,6 @@ import type { BlogPostMeta } from "@/lib/blog";
 
 const POSTS_PER_PAGE = 12;
 
-const CATEGORY_TONES: Record<string, string> = {
-  "Offline & Ad-Free": "np-card--mint",
-  "Audio Quality & Codecs": "np-card--sky",
-  "Lyrics & Playlists": "np-card--lavender",
-  "APK Safety & Privacy": "np-card--yellow",
-  "Android Optimization": "np-card--peach",
-  "App Guides & Comparisons": "np-card--blush",
-  "Study & Lifestyle Audio": "np-card--mint",
-  "Music Tech & Trends": "np-card--sky",
-};
-
 export function BlogIndexClient({
   posts,
   categories,
@@ -76,7 +65,7 @@ export function BlogIndexClient({
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "36px" }}>
       {/* Search & Category Filter Bar */}
-      <div className="np-card np-card--white" style={{ padding: "22px" }}>
+      <div className="nt-card" style={{ padding: "22px" }}>
         <div
           style={{
             display: "flex",
@@ -85,34 +74,20 @@ export function BlogIndexClient({
             marginBottom: "18px",
           }}
         >
-          <div
-            style={{
-              flex: 1,
-              display: "flex",
-              alignItems: "center",
-              gap: "12px",
-              border: "1px solid #D6D3CD",
-              borderRadius: "9999px",
-              padding: "10px 18px",
-              backgroundColor: "#FAF9F5",
-            }}
-          >
-            <Search size={18} strokeWidth={2.2} style={{ flexShrink: 0, color: "#4B5563" }} />
+          <div style={{ position: "relative", flex: 1, display: "flex", alignItems: "center" }}>
+            <Search
+              size={17}
+              strokeWidth={2}
+              style={{ position: "absolute", left: "14px", color: "#7c7c74", pointerEvents: "none" }}
+            />
             <input
               type="search"
               value={query}
               onChange={(e) => handleSearchChange(e.target.value)}
               placeholder={`Search ${posts.length} guides, codecs, Android fixes...`}
               aria-label="Search blog posts"
-              style={{
-                width: "100%",
-                border: "none",
-                outline: "none",
-                background: "transparent",
-                fontSize: "0.96rem",
-                fontWeight: 500,
-                color: "#111827",
-              }}
+              className="nt-input"
+              style={{ paddingLeft: "40px" }}
             />
           </div>
           {query.trim() && (
@@ -120,7 +95,7 @@ export function BlogIndexClient({
               type="button"
               onClick={() => handleSearchChange("")}
               aria-label="Clear search"
-              className="np-btn np-btn--white np-btn-icon"
+              className="nt-btn-secondary nt-btn-icon"
               style={{ flexShrink: 0 }}
             >
               ×
@@ -132,8 +107,8 @@ export function BlogIndexClient({
           <button
             type="button"
             onClick={() => handleCategoryChange("All")}
-            className={`np-btn ${selectedCategory === "All" ? "" : "np-btn--white"}`}
-            style={{ padding: "6px 14px", fontSize: "0.82rem" }}
+            className={`nt-btn-secondary ${selectedCategory === "All" ? "nt-btn-secondary--active" : ""}`}
+            style={{ height: "34px", minHeight: "34px", padding: "0 14px", fontSize: "13px" }}
           >
             All ({posts.length})
           </button>
@@ -142,8 +117,8 @@ export function BlogIndexClient({
               key={cat}
               type="button"
               onClick={() => handleCategoryChange(cat)}
-              className={`np-btn ${selectedCategory === cat ? "" : "np-btn--white"}`}
-              style={{ padding: "6px 14px", fontSize: "0.82rem" }}
+              className={`nt-btn-secondary ${selectedCategory === cat ? "nt-btn-secondary--active" : ""}`}
+              style={{ height: "34px", minHeight: "34px", padding: "0 14px", fontSize: "13px" }}
             >
               {cat}
             </button>
@@ -151,31 +126,31 @@ export function BlogIndexClient({
         </div>
       </div>
 
-      {/* Featured Strip (only when no search/filter active on page 1) */}
+      {/* Featured Strip */}
       {selectedCategory === "All" && !query.trim() && safePage === 1 && featuredPosts.length > 0 && (
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "16px" }}>
-            <span className="np-pill np-pill--yellow">
-              <Sparkles size={13} strokeWidth={2.4} />
+            <span className="nt-pill nt-pill--fjord-soft">
+              <Sparkles size={13} strokeWidth={2.1} />
               Featured Guides
             </span>
           </div>
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
               gap: "20px",
             }}
           >
-            {featuredPosts.map((post) => (
+            {featuredPosts.map((post, idx) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className={`np-card np-card--interactive ${CATEGORY_TONES[post.category] || "np-card--yellow"}`}
+                className={`nt-card nt-card--interactive ${idx === 0 ? "nt-card--fjord" : "nt-card--paper"}`}
                 style={{
                   padding: "24px",
                   textDecoration: "none",
-                  color: "#1F291E",
+                  color: "#2a2825",
                   display: "flex",
                   flexDirection: "column",
                   justifyContent: "space-between",
@@ -183,20 +158,20 @@ export function BlogIndexClient({
                 }}
               >
                 <div>
-                  <span className="np-pill np-pill--white" style={{ padding: "4px 10px", fontSize: "0.72rem", marginBottom: "12px" }}>
+                  <span className="nt-pill" style={{ padding: "4px 10px", fontSize: "11px", marginBottom: "12px" }}>
                     {post.category}
                   </span>
-                  <h2 style={{ fontSize: "1.2rem", fontWeight: 700, lineHeight: 1.32, margin: "0 0 8px 0", color: "#1F291E" }}>
+                  <h2 style={{ fontSize: "19px", fontWeight: 700, lineHeight: 1.35, margin: "0 0 8px 0", color: "#2a2825" }}>
                     {post.title}
                   </h2>
-                  <p style={{ fontSize: "0.9rem", fontWeight: 400, lineHeight: 1.6, color: "#4A5848", margin: 0 }}>
+                  <p className="nt-body-sm" style={{ color: "#4a4742", lineHeight: 1.55 }}>
                     {post.description}
                   </p>
                 </div>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "0.8rem", fontWeight: 700 }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: "13px", fontWeight: 700, color: "#034f46" }}>
                   <span>{post.readingTime}</span>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                    Read Guide <ArrowRight size={14} strokeWidth={2.5} />
+                    Read Guide <ArrowRight size={14} strokeWidth={2.2} />
                   </span>
                 </div>
               </Link>
@@ -207,18 +182,18 @@ export function BlogIndexClient({
 
       {/* Results Count */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "#4A5848" }}>
+        <span className="nt-body-sm" style={{ fontWeight: 700 }}>
           Showing {paginatedPosts.length} of {filteredPosts.length} articles
         </span>
-        <span style={{ fontSize: "0.86rem", fontWeight: 600, color: "#4A5848" }}>
+        <span className="nt-body-sm">
           Page {safePage} of {totalPages}
         </span>
       </div>
 
       {/* Main Post Grid */}
       {paginatedPosts.length === 0 ? (
-        <div className="np-card np-card--white" style={{ padding: "40px", textAlign: "center" }}>
-          <p style={{ fontSize: "1.05rem", fontWeight: 700, margin: "0 0 12px 0" }}>
+        <div className="nt-card" style={{ padding: "40px", textAlign: "center" }}>
+          <p className="nt-body-lg" style={{ fontWeight: 700, marginBottom: "16px" }}>
             No articles matched &ldquo;{query}&rdquo;.
           </p>
           <button
@@ -228,7 +203,7 @@ export function BlogIndexClient({
               setSelectedCategory("All");
               setPage(1);
             }}
-            className="np-btn"
+            className="nt-btn-primary"
           >
             Reset Filters
           </button>
@@ -237,7 +212,7 @@ export function BlogIndexClient({
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))",
             gap: "20px",
           }}
         >
@@ -245,11 +220,11 @@ export function BlogIndexClient({
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="np-card np-card--interactive np-card--white"
+              className="nt-card nt-card--interactive"
               style={{
                 padding: "22px",
                 textDecoration: "none",
-                color: "#1F291E",
+                color: "#2a2825",
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "space-between",
@@ -258,29 +233,29 @@ export function BlogIndexClient({
             >
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "10px" }}>
-                  <span className="np-pill np-pill--sky" style={{ padding: "3px 10px", fontSize: "0.7rem" }}>
+                  <span className="nt-pill nt-pill--fjord-soft" style={{ padding: "3px 10px", fontSize: "11px" }}>
                     {post.category}
                   </span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "0.76rem", fontWeight: 500, color: "#4A5848" }}>
-                    <Clock size={13} strokeWidth={2.2} />
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "12px", fontWeight: 700, color: "#7c7c74" }}>
+                    <Clock size={12} strokeWidth={2.1} />
                     {post.readingTime}
                   </span>
                 </div>
-                <h2 style={{ fontSize: "1.12rem", fontWeight: 700, lineHeight: 1.35, margin: "0 0 8px 0", color: "#1F291E" }}>
+                <h2 style={{ fontSize: "18px", fontWeight: 700, lineHeight: 1.35, margin: "0 0 8px 0", color: "#2a2825" }}>
                   {post.title}
                 </h2>
-                <p style={{ fontSize: "0.88rem", fontWeight: 400, lineHeight: 1.6, color: "#4A5848", margin: 0 }}>
+                <p className="nt-body-sm" style={{ color: "#4a4742", lineHeight: 1.55 }}>
                   {post.description}
                 </p>
               </div>
 
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "12px", borderTop: "1px solid #E7E5E0", fontSize: "0.78rem", fontWeight: 600, color: "#4B5563" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "12px", borderTop: "1px solid rgba(124, 124, 116, 0.28)", fontSize: "12.5px", fontWeight: 700, color: "#7c7c74" }}>
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
-                  <Calendar size={13} strokeWidth={2.1} />
+                  <Calendar size={12} strokeWidth={2.1} />
                   {post.date}
                 </span>
-                <span style={{ color: "#111827", display: "inline-flex", alignItems: "center", gap: "4px", fontWeight: 700 }}>
-                  Read <ArrowRight size={13} strokeWidth={2.3} />
+                <span style={{ color: "#034f46", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                  Read <ArrowRight size={13} strokeWidth={2.2} />
                 </span>
               </div>
             </Link>
@@ -298,14 +273,14 @@ export function BlogIndexClient({
               setPage((p) => Math.max(1, p - 1));
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="np-btn np-btn--white"
-            style={{ padding: "9px 16px", opacity: safePage <= 1 ? 0.5 : 1 }}
+            className="nt-btn-secondary"
+            style={{ opacity: safePage <= 1 ? 0.5 : 1 }}
           >
-            <ChevronLeft size={16} strokeWidth={2.5} />
+            <ChevronLeft size={16} strokeWidth={2.2} />
             Prev
           </button>
 
-          <span className="np-pill np-pill--yellow" style={{ padding: "8px 16px" }}>
+          <span className="nt-pill nt-pill--fjord">
             {safePage} / {totalPages}
           </span>
 
@@ -316,11 +291,11 @@ export function BlogIndexClient({
               setPage((p) => Math.min(totalPages, p + 1));
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-            className="np-btn np-btn--white"
-            style={{ padding: "9px 16px", opacity: safePage >= totalPages ? 0.5 : 1 }}
+            className="nt-btn-secondary"
+            style={{ opacity: safePage >= totalPages ? 0.5 : 1 }}
           >
             Next
-            <ChevronRight size={16} strokeWidth={2.5} />
+            <ChevronRight size={16} strokeWidth={2.2} />
           </button>
         </div>
       )}

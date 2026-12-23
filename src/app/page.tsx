@@ -113,10 +113,10 @@ export default async function Home() {
         <StorySection />
       </div>
 
-      {/* STAGE 2: ULTRA-LIGHT PASTEL HOMEPAGE STREAM */}
-      {/* Immediately follows DVD section in normal document flow, strictly scoped inside .neo-pastel-scope */}
+      {/* STAGE 2: NOTYPE EDITORIAL HOMEPAGE STREAM */}
+      {/* Immediately follows DVD section in normal document flow, strictly scoped inside .notype-editorial-scope */}
       <div
-        className="homepage-content-stream neo-pastel-scope"
+        className="homepage-content-stream notype-editorial-scope"
         style={{
           position: "relative",
           zIndex: 20,

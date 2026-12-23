@@ -5,14 +5,13 @@ export const mdxComponents = {
   h2: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
       {...props}
+      className="nt-headline-md"
       style={{
-        fontSize: "clamp(1.45rem, 2.5vw, 1.85rem)",
-        fontWeight: 700,
-        letterSpacing: "-0.02em",
-        color: "#1F291E",
+        fontSize: "clamp(22px, 2.5vw, 28px)",
+        color: "#034f46",
         marginTop: "38px",
         marginBottom: "14px",
-        lineHeight: 1.25,
+        lineHeight: 1.3,
         scrollMarginTop: "100px",
       }}
     />
@@ -21,12 +20,12 @@ export const mdxComponents = {
     <h3
       {...props}
       style={{
-        fontSize: "clamp(1.15rem, 2vw, 1.35rem)",
+        fontSize: "clamp(18px, 2vw, 21px)",
         fontWeight: 700,
-        color: "#1F291E",
+        color: "#2a2825",
         marginTop: "26px",
         marginBottom: "10px",
-        lineHeight: 1.3,
+        lineHeight: 1.35,
         scrollMarginTop: "100px",
       }}
     />
@@ -35,10 +34,10 @@ export const mdxComponents = {
     <p
       {...props}
       style={{
-        fontSize: "1.02rem",
+        fontSize: "15.5px",
         fontWeight: 400,
-        lineHeight: 1.75,
-        color: "#4A5848",
+        lineHeight: 1.72,
+        color: "#2a2825",
         marginTop: 0,
         marginBottom: "18px",
       }}
@@ -54,9 +53,9 @@ export const mdxComponents = {
         display: "flex",
         flexDirection: "column",
         gap: "8px",
-        fontSize: "1rem",
-        lineHeight: 1.68,
-        color: "#4A5848",
+        fontSize: "15.5px",
+        lineHeight: 1.65,
+        color: "#2a2825",
       }}
     />
   ),
@@ -70,9 +69,9 @@ export const mdxComponents = {
         display: "flex",
         flexDirection: "column",
         gap: "8px",
-        fontSize: "1rem",
-        lineHeight: 1.68,
-        color: "#4A5848",
+        fontSize: "15.5px",
+        lineHeight: 1.65,
+        color: "#2a2825",
       }}
     />
   ),
@@ -81,13 +80,13 @@ export const mdxComponents = {
       {...props}
       style={{
         margin: "24px 0",
-        padding: "18px 22px",
-        backgroundColor: "#F8FAFC",
-        border: "1px solid #E2E8F0",
-        borderLeft: "3px solid #60A5FA",
-        borderRadius: "16px",
-        color: "#1E293B",
-        fontWeight: 500,
+        padding: "16px 20px",
+        backgroundColor: "#f7f4ec",
+        border: "1px solid rgba(124, 124, 116, 0.35)",
+        borderLeft: "3px solid #034f46",
+        borderRadius: "12px",
+        color: "#2a2825",
+        fontWeight: 400,
       }}
     />
   ),
@@ -98,11 +97,11 @@ export const mdxComponents = {
         style={{
           width: "100%",
           borderCollapse: "collapse",
-          backgroundColor: "#FFFFFF",
-          border: "1px solid #E7E5E0",
-          borderRadius: "16px",
+          backgroundColor: "#ffffff",
+          border: "1px solid rgba(124, 124, 116, 0.35)",
+          borderRadius: "12px",
           overflow: "hidden",
-          fontSize: "0.92rem",
+          fontSize: "14px",
         }}
       />
     </div>
@@ -113,11 +112,11 @@ export const mdxComponents = {
       style={{
         textAlign: "left",
         padding: "12px 14px",
-        backgroundColor: "#EFF6FF",
-        borderBottom: "1px solid #E7E5E0",
-        borderRight: "1px solid #E7E5E0",
+        backgroundColor: "#e8ece9",
+        borderBottom: "1px solid rgba(124, 124, 116, 0.35)",
+        borderRight: "1px solid rgba(124, 124, 116, 0.2)",
         fontWeight: 700,
-        color: "#111827",
+        color: "#034f46",
       }}
     />
   ),
@@ -126,9 +125,9 @@ export const mdxComponents = {
       {...props}
       style={{
         padding: "11px 14px",
-        borderBottom: "1px solid rgba(120, 149, 117, 0.25)",
-        borderRight: "1px solid rgba(120, 149, 117, 0.18)",
-        color: "#4A5848",
+        borderBottom: "1px solid rgba(124, 124, 116, 0.25)",
+        borderRight: "1px solid rgba(124, 124, 116, 0.16)",
+        color: "#2a2825",
         fontWeight: 400,
       }}
     />
@@ -140,8 +139,8 @@ export const mdxComponents = {
           href={href}
           {...rest}
           style={{
-            color: "#627E5F",
-            fontWeight: 600,
+            color: "#034f46",
+            fontWeight: 700,
             textDecoration: "underline",
             textUnderlineOffset: "3px",
           }}
@@ -157,8 +156,8 @@ export const mdxComponents = {
         rel="noopener noreferrer"
         {...rest}
         style={{
-          color: "#627E5F",
-          fontWeight: 600,
+          color: "#034f46",
+          fontWeight: 700,
           textDecoration: "underline",
           textUnderlineOffset: "3px",
         }}
@@ -170,14 +169,14 @@ export const mdxComponents = {
   code: (props: React.HTMLAttributes<HTMLElement>) => (
     <code
       {...props}
-      className="np-mono"
+      className="nt-mono"
       style={{
-        backgroundColor: "#E8EDDA",
-        border: "1px solid rgba(120, 149, 117, 0.35)",
+        backgroundColor: "#f7f4ec",
+        border: "1px solid rgba(124, 124, 116, 0.35)",
         borderRadius: "6px",
         padding: "2px 6px",
-        fontSize: "0.86em",
-        color: "#1F291E",
+        fontSize: "0.88em",
+        color: "#034f46",
       }}
     />
   ),
