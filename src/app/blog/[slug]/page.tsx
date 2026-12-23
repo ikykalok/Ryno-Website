@@ -332,7 +332,7 @@ export default async function BlogPostPage({
                 </div>
               )}
 
-              <Link href="/blog" className="nt-btn-secondary" style={{ width: "100%" }}>
+              <Link href="/blog" prefetch={true} className="nt-btn-secondary" style={{ width: "100%" }}>
                 <ArrowLeft size={16} strokeWidth={2.2} />
                 All Blog Guides
               </Link>

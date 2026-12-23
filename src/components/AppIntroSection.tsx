@@ -103,7 +103,7 @@ export function AppIntroSection() {
   }, []);
 
   const handleKeycapTap = () => {
-    const target = document.getElementById("screenshots");
+    const target = document.getElementById("features");
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -216,7 +216,7 @@ export function AppIntroSection() {
             GitHub
           </a>
 
-          <a href="#screenshots" className="nt-btn-tertiary" style={{ paddingLeft: "6px", paddingRight: "6px" }}>
+          <a href="#features" className="nt-btn-tertiary" style={{ paddingLeft: "6px", paddingRight: "6px" }}>
             See how it works
           </a>
         </div>
@@ -251,7 +251,7 @@ export function AppIntroSection() {
               type="button"
               onClick={handleKeycapTap}
               className="nt-keycap"
-              aria-label="Scroll to Ryno Music screenshots"
+              aria-label="Scroll to Ryno Music features"
             >
               <div className="nt-keycap-face">
                 <span

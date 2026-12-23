@@ -3,7 +3,6 @@ import { RouteCurtain } from "@/components/RouteCurtain";
 import { ZainabLandingPage } from "@/components/ZainabLandingPage";
 import { StorySection } from "@/components/StorySection";
 import { AppIntroSection } from "@/components/AppIntroSection";
-import { ScreenshotShowcase } from "@/components/ScreenshotShowcase";
 import { FeaturesShowcase } from "@/components/FeaturesShowcase";
 import { FaqShowcase } from "@/components/FaqShowcase";
 import { SupportSection } from "@/components/SupportSection";
@@ -54,12 +53,6 @@ export default async function Home() {
         codeRepository: APP_REPO_URL,
         isAccessibleForFree: true,
         image: `${SITE_URL}/assets/app-icon.png`,
-        screenshot: [
-          `${SITE_URL}/screenshots/app/home-feed-discover.png`,
-          `${SITE_URL}/screenshots/app/now-playing-player.png`,
-          `${SITE_URL}/screenshots/app/synced-lyrics-view.png`,
-          `${SITE_URL}/screenshots/app/fullscreen-lyrics.png`,
-        ],
         description:
           "An open-source, ad-free Android music player with offline downloads, real-time synced lyrics, Listen Together rooms, background playback, and smart playlists.",
         featureList: [
@@ -123,11 +116,9 @@ export default async function Home() {
           width: "100%",
         }}
       >
-        {/* 2.5. APP LOGO & INTRO BLOCK (Exact starting point below DVD section) */}
+        {/* 2.5. NOTYPE EDITORIAL HERO & INTRO BLOCK (Exact starting point below DVD section) */}
         <AppIntroSection />
-        {/* 3. SEE IT IN ACTION — Real Android Screenshots Showcase */}
-        <ScreenshotShowcase />
-        {/* 4. WHY RYNO — Eight Refined Feature Cards */}
+        {/* 3. WHY RYNO — Multi-Size Editorial Bento Features */}
         <FeaturesShowcase />
         {/* 5. QUESTIONS — Straight Answers FAQ Accordion */}
         <FaqShowcase />

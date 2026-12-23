@@ -24,7 +24,7 @@
 
 ## Core Pages
 
-- [Home & APK Download](https://music.itsalok.in/): Overview, interactive audio preview, app screenshots, features, FAQs, and direct APK download.
+- [Home & APK Download](https://music.itsalok.in/): Overview, interactive audio preview, features, FAQs, and direct APK download.
 - [VirusTotal Security Verification](https://music.itsalok.in/virustotal): 0/60+ antivirus scan status, SHA-256 verification instructions, and safe Android installation steps.
 - [Android Audio & Offline Music Blog](https://music.itsalok.in/blog): 10 technical and user guides covering Ryno Music setup, offline audio, lyrics, battery optimization, and APK safety.
 - [Privacy Policy](https://music.itsalok.in/privacy): Local-first storage architecture and zero-tracking commitment.

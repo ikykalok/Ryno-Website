@@ -124,6 +124,7 @@ export function VirusTotalClient() {
               </a>
               <Link
                 href="/blog/safe-apk-installation-virustotal-verification-ryno-music"
+                prefetch={true}
                 className="nt-btn-tertiary"
                 style={{ paddingLeft: "6px", paddingRight: "6px" }}
               >

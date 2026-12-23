@@ -95,6 +95,7 @@ export function FaqShowcase({ className = "" }: { className?: string }) {
                       <div style={{ marginTop: "14px" }}>
                         <Link
                           href="/virustotal"
+                          prefetch={true}
                           className="nt-btn-secondary"
                           style={{ height: "38px", minHeight: "38px", padding: "0 16px", fontSize: "13.5px" }}
                         >
